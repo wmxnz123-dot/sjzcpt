@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 资产分类管理</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="relative group cursor-pointer">
+                <div class="flex items-center gap-2 hover:text-gray-200 transition-colors">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                    <span>admin</span>
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </div>
+                <div class="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg py-1 hidden group-hover:block z-50">
+                    <a href="admin_workbench.html" class="block px-4 py-1.5 text-sm text-gray-700 hover:bg-gray-50">进入后台</a>
+                    <a href="#" class="block px-4 py-1.5 text-sm text-gray-700 hover:bg-gray-50">退出登录</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20261209c"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <nav aria-label="当前位置" class="flex h-[38px] shrink-0 items-center gap-2 overflow-x-auto whitespace-nowrap border-b border-gray-100 bg-white px-6 text-[13px] text-[#909399]">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1]">工作台</a><span class="text-gray-300">/</span>
+                <span>数据资产管理</span><span class="text-gray-300">/</span><span class="text-[#303133]" aria-current="page">资产分类管理</span>
+            </nav>
+            <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
+                <form id="category-filter" class="flex shrink-0 flex-wrap items-center gap-4 rounded-lg bg-white px-5 py-3 shadow-sm">
+                    <label class="flex items-center gap-2">分类名称或代码
+                        <input name="keyword" class="h-8 w-48 rounded-md border border-gray-200 px-3" placeholder="请输入">
+                    </label>
+                    <label class="flex items-center gap-2">资产小类
+                        <select name="category" class="h-8 rounded-md border border-gray-200 px-3"><option value="">全部</option></select>
+                    </label>
+                    <label class="flex items-center gap-2">来源
+                        <select name="source" class="h-8 rounded-md border border-gray-200 px-3">
+                            <option value="">全部</option><option value="national">国标</option><option value="extension">企业扩展</option>
+                        </select>
+                    </label>
+                    <div class="ml-auto flex gap-2">
+                        <button type="reset" class="rounded-md border border-gray-200 px-4 py-1.5 hover:bg-gray-50">重置</button>
+                        <button type="submit" class="rounded-md bg-[#194AD1] px-4 py-1.5 text-white hover:bg-[#143FB2]">查询</button>
+                    </div>
+                </form>
+                <section class="flex min-h-[300px] flex-1 flex-col rounded-lg bg-white shadow-sm">
+                    <div class="mx-3 flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 py-4">
+                        <div><h1 class="text-[16px] font-bold text-[#303133]">资产分类列表</h1>
+                            <p class="mt-1 text-xs text-[#909399]">国标分类依据 GB/T 47949—2026。企业扩展可在资产登记时选用。</p>
+                        </div>
+                        <button id="add-category" type="button" class="rounded-md bg-[#194AD1] px-4 py-1.5 text-white hover:bg-[#143FB2]">
+                            <i class="fa-solid fa-plus mr-1" aria-hidden="true"></i>新增企业分类
+                        </button>
+                    </div>
+                    <p id="category-status" class="px-5 pt-2 text-sm" role="status" hidden></p>
+                    <div class="flex-1 overflow-auto px-3">
+                        <table class="w-full whitespace-nowrap text-left text-sm">
+                            <thead class="bg-gray-50 font-medium text-[#606266]"><tr>
+                                <th class="px-5 py-3">序号</th><th class="px-5 py-3">资产小类</th><th class="px-5 py-3">资产细类</th>
+                                <th class="px-5 py-3">分类代码</th><th class="px-5 py-3">来源</th><th class="px-5 py-3">操作</th>
+                            </tr></thead>
+                            <tbody id="category-rows"></tbody>
+                        </table>
+                    </div>
+                    <p class="mx-3 border-t border-gray-100 px-5 py-4 text-[#606266]">共 <span id="category-count" class="font-medium">0</span> 条</p>
+                </section>
+            </div>
+        </main>
+    </div>
+    <dialog id="category-dialog" class="m-auto w-[min(500px,92vw)] rounded-lg p-0 shadow-xl backdrop:bg-black/30">
+        <form id="category-form" class="bg-white">
+            <h2 id="category-dialog-title" class="border-b px-5 py-4 text-base font-semibold"></h2>
+            <div id="category-fields" class="grid gap-4 p-5">
+                <label class="grid gap-1.5">资产小类<select name="category" required class="rounded-md border border-gray-200 px-3 py-2"></select></label>
+                <label class="grid gap-1.5">资产细类<input name="name" required maxlength="40" class="rounded-md border border-gray-200 px-3 py-2"></label>
+                <label class="grid gap-1.5">企业分类代码<input name="code" required maxlength="28" placeholder="例如 EXT-DEVICE-01" class="rounded-md border border-gray-200 px-3 py-2"></label>
+            </div>
+            <p id="category-delete-message" class="p-5" hidden></p>
+            <p id="category-error" class="px-5 pb-3 text-sm text-red-700" role="alert" hidden></p>
+            <div class="flex justify-end gap-2 border-t px-5 py-4">
+                <button id="cancel-category" type="button" class="rounded-md border border-gray-200 px-4 py-1.5 hover:bg-gray-50">取消</button>
+                <button id="confirm-category" type="submit" class="rounded-md bg-[#194AD1] px-4 py-1.5 text-white hover:bg-[#143FB2]">确认</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="./asset_store.js?v=20261209b"></script>
+    <script src="./asset_category.js"></script>
+</body>
+</html>

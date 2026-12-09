@@ -184,7 +184,8 @@
     statusNode.classList.add(...(status === '已通过' ? ['bg-green-50', 'text-green-700'] :
         ['待审核', '已退回'].includes(status) ? ['bg-amber-50', 'text-amber-700'] : ['bg-gray-100', 'text-gray-600']));
     addField(overview, '资产编号', asset.code);
-    addField(overview, '资产分类', [asset.category, asset.categoryCode].filter(Boolean).join(' · '));
+    addField(overview, '资产分类', [asset.category, asset.categoryDetail].filter(Boolean).join(' / ') || '—');
+    if (asset.categoryCode) addField(overview, '资产分类代码', asset.categoryCode);
     addField(overview, '数据形式', asset.type);
     addField(overview, '管理部门', asset.department);
     addField(overview, '管理人', asset.owner);

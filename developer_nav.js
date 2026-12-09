@@ -51,7 +51,7 @@
 const developerTopNavItems = [
     { id: 'workbench', label: '工作台', href: 'admin_workbench.html' },
     { id: 'resource_mgmt', label: '数据资源管理', href: 'catalog_manage.html?nav=resource-catalog' },
-    { id: 'supply_demand', label: '数据资源共享', href: 'scene_center.html?nav=demand-scene' },
+    { id: 'supply_demand', label: '数据资源共享', href: 'service_register.html?nav=resource-service' },
     { id: 'asset_mgmt', label: '数据资产管理', href: 'asset_management.html?nav=asset-registration' },
     { id: 'monitor', label: '监控中心', href: 'monitor_dashboard.html?nav=monitor-dashboard' },
     { id: 'statistics', label: '统计中心', href: 'statistics_dashboard.html?nav=statistics-dashboard' },
@@ -94,18 +94,6 @@ const developerSideNavMap = {
                 { type: 'link', label: '资源目录审核', href: 'catalog_audit.html?nav=resource-catalog-audit', navKey: 'resource-catalog-audit'  },
                 { type: 'link', label: '资源目录清单', href: 'data_update.html?nav=resource-catalog-update', navKey: 'resource-catalog-update'  }
             ]
-        },
-        {
-            type: 'group',
-            label: '服务管理',
-            icon: 'fa-server',
-            children: [
-                { type: 'link', label: '服务注册', href: 'service_register.html?nav=resource-service', navKey: 'resource-service'  },
-                { type: 'link', label: '服务审核', href: 'service_audit.html?nav=resource-service-audit', navKey: 'resource-service-audit'  },
-                { type: 'link', label: '服务工单', href: 'service_order.html?nav=service-order', navKey: 'service-order'  },
-                { type: 'link', label: '服务交付', href: 'service_delivery.html?nav=resource-service-delivery', navKey: 'resource-service-delivery'  },
-                { type: 'link', label: '服务清单', href: 'service_list.html?nav=service-list', navKey: 'service-list'  }
-            ]
         }
     ],
     asset_mgmt: [
@@ -118,11 +106,24 @@ const developerSideNavMap = {
                 { type: 'link', label: '数据资产工单', href: 'asset_order.html?nav=asset-order', navKey: 'asset-order' },
                 { type: 'link', label: '数据资产审核', href: 'asset_audit.html?nav=asset-audit', navKey: 'asset-audit' },
                 { type: 'link', label: '数据资产维护', href: 'asset_management.html?nav=asset-maintenance', navKey: 'asset-maintenance' },
-                { type: 'link', label: '数据资产台账', href: 'asset_management.html?nav=asset-ledger', navKey: 'asset-ledger' }
+                { type: 'link', label: '数据资产台账', href: 'asset_management.html?nav=asset-ledger', navKey: 'asset-ledger' },
+                { type: 'link', label: '资产分类管理', navKey: 'asset-category', disabled: true }
             ]
         }
     ],
     supply_demand: [
+        {
+            type: 'group',
+            label: '服务管理',
+            icon: 'fa-server',
+            children: [
+                { type: 'link', label: '服务注册', href: 'service_register.html?nav=resource-service', navKey: 'resource-service'  },
+                { type: 'link', label: '服务审核', href: 'service_audit.html?nav=resource-service-audit', navKey: 'resource-service-audit'  },
+                { type: 'link', label: '服务工单', href: 'service_order.html?nav=service-order', navKey: 'service-order'  },
+                { type: 'link', label: '服务交付', href: 'service_delivery.html?nav=resource-service-delivery', navKey: 'resource-service-delivery'  },
+                { type: 'link', label: '服务清单', href: 'service_list.html?nav=service-list', navKey: 'service-list'  }
+            ]
+        },
         {
             type: 'group',
             label: '申请管理',
@@ -253,6 +254,7 @@ const developerPathDefaults = {
     'catalog_tables.html': { group: 'resource_mgmt', navKey: 'resource-catalog-tables' },
     'data_inventory_launch.html': { group: 'resource_mgmt', navKey: 'resource-inventory-manage' },
     'asset_management.html': { group: 'asset_mgmt', navKey: 'asset-registration' },
+    'asset_category.html': { group: 'asset_mgmt', navKey: 'asset-category' },
     'asset_register.html': { group: 'asset_mgmt', navKey: 'asset-registration' },
     'asset_audit.html': { group: 'asset_mgmt', navKey: 'asset-audit' },
     'asset_order.html': { group: 'asset_mgmt', navKey: 'asset-order' },

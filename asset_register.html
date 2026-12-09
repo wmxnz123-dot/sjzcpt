@@ -40,7 +40,7 @@
             <div id="developer-side-nav" class="py-4"></div>
         </aside>
 
-        <script src="./developer_nav.js?v=20260831f"></script>
+        <script src="./developer_nav.js?v=20261209c"></script>
 
         <!-- 右侧内容区 -->
         <main class="flex-1 flex flex-col overflow-hidden relative">
@@ -69,8 +69,15 @@
                     <section class="asset-card"><h2>基本信息</h2><div class="asset-grid">
                         <label><span class="asset-required">*</span> 资产名称<input name="name" class="asset-field" required maxlength="100" type="text"></label>
                         <label>资产编号<input name="code" class="asset-field" readonly placeholder="审核通过后自动生成" type="text"></label>
-                        <label><span class="asset-required">*</span> 资产分类<input name="category" class="asset-field" required placeholder="请输入资产分类名称" type="text"></label>
-                        <label><span class="asset-required">*</span> 分类代码<input name="categoryCode" class="asset-field" required placeholder="请输入对应分类代码" type="text"></label>
+                        <label><span class="asset-required">*</span> 资产分类（小类）
+                            <select name="category" class="asset-field" required><option value="">请选择小类</option></select>
+                        </label>
+                        <label><span class="asset-required">*</span> 资产分类（细类）
+                            <select name="categoryDetail" class="asset-field" required disabled><option value="">请先选择小类</option></select>
+                        </label>
+                        <label>资产分类代码
+                            <input name="categoryCode" class="asset-field" type="text" readonly placeholder="选择细类后自动带出">
+                        </label>
                         <label><span class="asset-required">*</span> 数据形式<select name="type" class="asset-field" required><option value="">请选择</option><option>数据集</option><option>数据报表</option><option>数据接口</option><option>数据产品</option><option>其他</option></select></label>
                         <label>取得日期<input name="acquiredOn" class="asset-field" type="date"></label>
                         <label class="asset-wide">资产简介<textarea name="description" class="asset-field" rows="2"></textarea></label>
@@ -183,7 +190,7 @@
     </style>
     <script src="./inventory_store.js"></script>
     <script src="./published_catalog.js"></script>
-    <script src="./asset_store.js"></script>
-    <script src="./asset_register.js"></script>
+    <script src="./asset_store.js?v=20261209b"></script>
+    <script src="./asset_register.js?v=20261209b"></script>
 </body>
 </html>

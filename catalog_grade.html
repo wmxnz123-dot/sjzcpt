@@ -40,7 +40,7 @@
             <div id="developer-side-nav" class="py-4"></div>
         </aside>
 
-        <script src="./developer_nav.js?v=20260831f"></script>
+        <script src="./developer_nav.js?v=20260831g"></script>
 
         <!-- 右侧内容区 -->
         <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
@@ -301,16 +301,16 @@
         </div>
     </aside>
 
-    <!-- 修改分级认责抽屉 -->
+    <!-- 修改分级认责弹窗 -->
     <div id="grade-overlay" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeDrawer()"></div>
-    <aside id="grade-drawer" class="fixed top-0 right-0 bottom-0 w-[480px] max-w-[96vw] bg-white z-[90] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between shrink-0">
+    <div id="grade-drawer" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-[96vw] max-h-[86vh] bg-white z-[90] rounded-lg shadow-2xl opacity-0 invisible transition-all duration-300 flex flex-col">
+        <div class="h-12 px-5 border-b border-gray-100 flex items-center justify-between shrink-0">
             <h2 class="font-semibold text-base text-[#303133]">修改分级认责</h2>
             <button onclick="closeDrawer()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
-        <div class="flex-1 overflow-y-auto p-5 space-y-4">
+        <div class="flex-1 min-h-0 overflow-y-auto px-5 py-4 space-y-4">
             <div class="flex items-start gap-3">
                 <label class="w-[112px] shrink-0 text-right text-[#606266] leading-8 whitespace-nowrap">数据资源名称：</label>
                 <div id="d-name" class="flex-1 leading-8 text-[#303133] break-all">--</div>
@@ -395,11 +395,11 @@
                 </label>
             </div>
         </div>
-        <div class="h-14 px-5 border-t border-gray-100 flex items-center justify-end gap-3 shrink-0">
+        <div class="px-5 py-3 border-t border-gray-100 flex items-center justify-end gap-3 shrink-0">
             <button onclick="closeDrawer()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
             <button onclick="saveGrade()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">保存</button>
         </div>
-    </aside>
+    </div>
 
     <script>
         const gradeData = [
@@ -567,12 +567,12 @@
             document.getElementById('d-unlimited').checked = !row.due;
             document.getElementById('d-due').disabled = !row.due;
             document.getElementById('grade-overlay').classList.remove('opacity-0', 'invisible');
-            document.getElementById('grade-drawer').classList.remove('translate-x-full');
+            document.getElementById('grade-drawer').classList.remove('opacity-0', 'invisible');
         }
 
         function closeDrawer() {
             document.getElementById('grade-overlay').classList.add('opacity-0', 'invisible');
-            document.getElementById('grade-drawer').classList.add('translate-x-full');
+            document.getElementById('grade-drawer').classList.add('opacity-0', 'invisible');
         }
 
         function toggleUnlimited() {

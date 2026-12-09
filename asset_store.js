@@ -6,8 +6,86 @@ const assetStore = (() => {
     const operator = 'admin';
     const registeredStates = ['已通过', '已停用'];
     const editStates = ['草稿', '已退回', '已撤回'];
+    // GB/T 47949—2026, table 1.
+    const assetCategories = {
+        '结构化数据': {
+            '数据库表': 'A0806020101',
+            '电子表格': 'A0806020102',
+            '标记分隔数据': 'A0806020103',
+            '其他结构化数据': 'A0806020199'
+        },
+        '半结构化数据': {
+            '标记语言数据': 'A0806020201',
+            '日志文件数据': 'A0806020202',
+            '其他半结构化数据': 'A0806020299'
+        },
+        '非结构化数据': {
+            '文本数据': 'A0806020301',
+            '图像数据': 'A0806020302',
+            '音频数据': 'A0806020303',
+            '视频数据': 'A0806020304',
+            '复合文档数据': 'A0806020305',
+            '空间关系数据': 'A0806020306',
+            '人工智能训练多模态数据': 'A0806020307',
+            '其他非结构化数据': 'A0806020399'
+        }
+    };
+
+    const extensionKey = 'data-asset-classification-extensions';
+
+    function classificationExtensions() {
+        const records = JSON.parse(localStorage.getItem(extensionKey) || '[]');
+        if (!Array.isArray(records)) throw new Error('无法读取企业扩展分类');
+        return records;
+    }
+
+    function classificationOptions(category) {
+        if (!Object.hasOwn(assetCategories, category)) return [];
+        return [
+            ...Object.entries(assetCategories[category]).map(([name, code]) => ({ category, name, code })),
+            ...classificationExtensions().filter(row => row.category === category)
+        ];
+    }
+
+    function classificationCode(category, detail) {
+        return classificationOptions(category).find(row => row.name === detail)?.code || '';
+    }
+
+    function classificationInUse(code) {
+        return load().some(asset => asset.categoryCode === code);
+    }
+
+    function saveClassification(id, data) {
+        const category = data.category;
+        const name = data.name.trim();
+        const code = data.code.trim().toUpperCase();
+        if (!Object.hasOwn(assetCategories, category)) throw new Error('请选择资产小类');
+        if (!name || name.length > 40) throw new Error('请输入 1 至 40 字的细类名称');
+        if (!/^EXT-[A-Z0-9][A-Z0-9-]{0,23}$/.test(code)) throw new Error('企业代码须以 EXT- 开头，后接字母、数字或连字符');
+        const records = classificationExtensions();
+        const current = id ? records.find(row => row.id === id) : null;
+        if (id && !current) throw new Error('该分类已不存在，请刷新后重试');
+        if (current && classificationInUse(current.code)) throw new Error('该分类已被登记记录引用，不能修改');
+        if (records.some(row => row.id !== id && row.code === code)) throw new Error('分类代码已存在');
+        if (Object.hasOwn(assetCategories[category], name) ||
+            records.some(row => row.id !== id && row.category === category && row.name === name)) {
+            throw new Error('该小类下已有同名细类');
+        }
+        const next = { id: id || crypto.randomUUID(), category, name, code };
+        const updated = current ? records.map(row => row.id === id ? next : row) : [...records, next];
+        localStorage.setItem(extensionKey, JSON.stringify(updated));
+    }
+
+    function deleteClassification(id) {
+        const records = classificationExtensions();
+        const current = records.find(row => row.id === id);
+        if (!current) throw new Error('该分类已不存在，请刷新后重试');
+        if (classificationInUse(current.code)) throw new Error('该分类已被登记记录引用，不能删除');
+        localStorage.setItem(extensionKey, JSON.stringify(records.filter(row => row.id !== id)));
+    }
+
     const registrationFields = {
-        name: '资产名称', code: '资产编号', category: '资产分类', categoryCode: '分类代码',
+        name: '资产名称', code: '资产编号', category: '资产分类（小类）', categoryDetail: '资产分类（细类）', categoryCode: '资产分类代码',
         type: '数据形式', description: '资产简介', scope: '资产范围', source: '数据来源',
         acquiredOn: '取得日期', size: '数据规模', sizeOn: '统计日期', frequency: '更新频率',
         region: '覆盖地域', rights: '权属类型', responsibility: '权属依据',
@@ -125,9 +203,15 @@ const assetStore = (() => {
             if (current && !editStates.includes(current.status)) {
                 throw new Error('该登记的状态已变化，请返回列表刷新');
             }
+            const categoryCode = classificationCode(data.category, data.categoryDetail);
+            if ((status === '待审核' || data.categoryDetail) && !categoryCode) {
+                throw new Error('请选择对应的资产分类小类和细类');
+            }
             const base = current || { id: crypto.randomUUID() };
+            const legacyCategory = current && !Object.hasOwn(assetCategories, current.category) ? current.category : '';
+            const category = data.category || (status === '草稿' ? legacyCategory : '');
             return {
-                ...base, ...data, catalogCode: resource.code, resources: [resource.code],
+                ...base, ...data, category, categoryCode, catalogCode: resource.code, resources: [resource.code],
                 catalogSnapshot: { name: resource.name, code: resource.code, department: resource.dept },
                 topic: resource.category || '', status, attachments, applicant: base.applicant || operator,
                 createdAt: base.createdAt || new Date().toISOString(),
@@ -185,6 +269,6 @@ const assetStore = (() => {
         });
     }
 
-    return { registrationUrl, formUrl, auditUrl, profileUrl, editStates, registrationFields, load, update, remove, history,
+    return { registrationUrl, formUrl, auditUrl, profileUrl, editStates, registrationFields, assetCategories, classificationOptions, classificationCode, classificationInUse, saveClassification, deleteClassification, load, update, remove, history,
         directoryCodes, registrationStatus, directoryBlocker, saveRegistration, lastReview, review };
 })();

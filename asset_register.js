@@ -36,6 +36,18 @@
         }
     }
 
+    function renderAssetDetails(selected = '') {
+        const category = input('category').value;
+        const details = assetStore.classificationOptions(category).map(row => row.name);
+        const select = input('categoryDetail');
+        select.replaceChildren(new Option(category ? '请选择细类' : '请先选择小类', ''));
+        for (const detail of details) select.add(new Option(detail, detail));
+        select.disabled = !details.length;
+        select.value = details.includes(selected) ? selected : '';
+        input('categoryCode').value = assetStore.classificationCode(category, select.value);
+        select.removeAttribute('aria-invalid');
+    }
+
     function renderSections() {
         for (const { id: sectionId, control, value } of sections) {
             const section = byId(sectionId);
@@ -206,6 +218,14 @@
         });
     }
 
+    for (const category of Object.keys(assetStore.assetCategories)) {
+        input('category').add(new Option(category, category));
+    }
+    input('category').addEventListener('change', () => renderAssetDetails());
+    input('categoryDetail').addEventListener('change', () => {
+        input('categoryCode').value = assetStore.classificationCode(input('category').value, input('categoryDetail').value);
+    });
+
     for (const { control } of sections) input(control).addEventListener('change', renderSections);
     form.addEventListener('input', event => event.target.removeAttribute('aria-invalid'));
 
@@ -272,7 +292,7 @@
             byId('registration-title').textContent = '编辑资产登记';
             document.title = '数据资产平台 - 编辑资产登记';
             for (const key of Object.keys(assetStore.registrationFields)) {
-                if (key !== 'rights') input(key).value = record[key] || '';
+                if (!['rights', 'categoryDetail', 'categoryCode'].includes(key)) input(key).value = record[key] || '';
             }
             for (const box of form.querySelectorAll('input[name="rights"]')) box.checked = record.rights?.includes(box.value) || false;
             const codes = assetStore.directoryCodes(record);
@@ -284,6 +304,7 @@
             return;
         }
     }
+    renderAssetDetails(record?.categoryDetail);
     renderSelectedDirectory();
     renderSections();
     renderAttachments();

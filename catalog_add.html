@@ -47,7 +47,7 @@
             <div id="developer-side-nav" class="py-4"></div>
         </aside>
 
-        <script src="./developer_nav.js?v=20260831f"></script>
+        <script src="./developer_nav.js?v=20260831g"></script>
 
         <!-- 右侧内容区 -->
         <main class="flex-1 flex flex-col overflow-hidden relative">
@@ -318,6 +318,9 @@
                     <div class="mx-6 py-4 border-b border-gray-100 flex items-center justify-between">
                         <h2 class="text-[16px] font-bold text-[#303133]">信息项维护</h2>
                         <div class="flex items-center gap-2">
+                            <button onclick="openQuickFillModal()" class="px-4 py-1.5 border border-[#194AD1] text-[#194AD1] rounded-md text-sm hover:bg-blue-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-bolt text-xs"></i> 快速填充
+                            </button>
                             <button onclick="openInfoItemModal()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
                                 <i class="fa-solid fa-plus text-xs"></i> 新增信息项
                             </button>
@@ -416,6 +419,50 @@
         <div class="px-5 py-3 border-t border-gray-100 flex items-center justify-end gap-3">
             <button onclick="closeInfoItemModal()" class="px-5 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
             <button onclick="saveInfoItem()" class="px-5 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">确定</button>
+        </div>
+    </div>
+
+    <!-- 快速填充弹窗 -->
+    <div id="quick-fill-overlay" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeQuickFillModal()"></div>
+    <div id="quick-fill-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] bg-white z-[90] rounded-lg shadow-2xl opacity-0 invisible transition-all duration-300">
+        <div class="h-12 flex items-center justify-between px-5 border-b border-gray-100">
+            <h3 class="font-semibold text-base text-[#303133]">快速填充</h3>
+            <button onclick="closeQuickFillModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="px-5 py-4 grid grid-cols-2 gap-x-5">
+            <div>
+                <label class="block text-[#606266] font-medium mb-2"><span class="text-red-500 mr-1">*</span>数据源</label>
+                <select id="quick-source" onchange="renderQuickTables()" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white"></select>
+            </div>
+            <div>
+                <label class="block text-[#606266] font-medium mb-2"><span class="text-red-500 mr-1">*</span>数据表</label>
+                <select id="quick-table" onchange="renderQuickFields()" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white"></select>
+            </div>
+        </div>
+        <div class="px-5 pb-4">
+            <label class="block text-[#606266] font-medium mb-2">字段信息</label>
+            <div class="border border-gray-200 rounded-md overflow-y-auto max-h-[300px]">
+                <table class="w-full text-center text-[13px] text-[#606266] border-collapse table-fixed">
+                    <thead class="bg-[#f8f8f9] text-[#909399] font-medium sticky top-0">
+                        <tr>
+                            <th class="py-2 px-3 font-medium border-b border-gray-100 w-12">
+                                <input type="checkbox" id="quick-field-all" onchange="toggleQuickFields(this.checked)" class="w-4 h-4 text-[#194AD1] rounded">
+                            </th>
+                            <th class="py-2 px-3 font-medium border-b border-gray-100 w-44">字段名称</th>
+                            <th class="py-2 px-3 font-medium border-b border-gray-100">字段描述</th>
+                            <th class="py-2 px-3 font-medium border-b border-gray-100 w-28">字段类型</th>
+                            <th class="py-2 px-3 font-medium border-b border-gray-100 w-20">字段长度</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quick-fields-body"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="px-5 py-3 border-t border-gray-100 flex items-center justify-end gap-3">
+            <button onclick="closeQuickFillModal()" class="px-5 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+            <button onclick="confirmQuickFill()" class="px-5 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">确定</button>
         </div>
     </div>
 
@@ -1030,6 +1077,158 @@
             `;
             tbody.appendChild(row);
             closeInfoItemModal();
+        }
+
+        // 快速填充 demo 数据：数据源 -> 数据表 -> 字段（name=英文字段名，desc=中文描述）
+        const quickFillData = {
+            'zw_data_platform': {
+                'legal_person_base': [
+                    { name: 'tyshxydm', desc: '统一社会信用代码', type: '字符串型C', length: '18' },
+                    { name: 'frmc', desc: '法人名称', type: '字符串型C', length: '200' },
+                    { name: 'frlx', desc: '法人类型', type: '字符串型C', length: '50' },
+                    { name: 'djzcrq', desc: '登记注册日期', type: '日期型D', length: '10' },
+                    { name: 'jyzt', desc: '经营状态', type: '字符串型C', length: '20' },
+                    { name: 'djjg', desc: '登记机关', type: '字符串型C', length: '100' }
+                ],
+                'natural_person_base': [
+                    { name: 'gmsfhm', desc: '公民身份号码', type: '字符串型C', length: '18' },
+                    { name: 'xm', desc: '姓名', type: '字符串型C', length: '50' },
+                    { name: 'xb', desc: '性别', type: '字符串型C', length: '2' },
+                    { name: 'csrq', desc: '出生日期', type: '日期型D', length: '10' },
+                    { name: 'mz', desc: '民族', type: '字符串型C', length: '20' }
+                ]
+            },
+            'gs_register_system': {
+                'enterprise_reg_info': [
+                    { name: 'qymc', desc: '企业名称', type: '字符串型C', length: '200' },
+                    { name: 'tyshxydm', desc: '统一社会信用代码', type: '字符串型C', length: '18' },
+                    { name: 'zczb', desc: '注册资本', type: '数值型N', length: '18' },
+                    { name: 'clsrq', desc: '成立日期', type: '日期型D', length: '10' },
+                    { name: 'qylx', desc: '企业类型', type: '字符串型C', length: '50' },
+                    { name: 'jyfw', desc: '经营范围', type: '字符串型C', length: '500' }
+                ],
+                'individual_business_info': [
+                    { name: 'shmc', desc: '商户名称', type: '字符串型C', length: '100' },
+                    { name: 'jyrxm', desc: '经营者姓名', type: '字符串型C', length: '50' },
+                    { name: 'zch', desc: '注册号', type: '字符串型C', length: '20' },
+                    { name: 'jycs', desc: '经营场所', type: '字符串型C', length: '200' }
+                ]
+            },
+            'tax_manage_system': {
+                'tax_payer_info': [
+                    { name: 'nsrsbh', desc: '纳税人识别号', type: '字符串型C', length: '20' },
+                    { name: 'nsrmc', desc: '纳税人名称', type: '字符串型C', length: '200' },
+                    { name: 'swdjrq', desc: '税务登记日期', type: '日期型D', length: '10' },
+                    { name: 'nszt', desc: '纳税状态', type: '字符串型C', length: '20' }
+                ],
+                'tax_payment_detail': [
+                    { name: 'skssq', desc: '税款所属期', type: '日期型D', length: '10' },
+                    { name: 'sz', desc: '税种', type: '字符串型C', length: '50' },
+                    { name: 'sjje', desc: '实缴金额', type: '数值型N', length: '18' },
+                    { name: 'jnrq', desc: '缴纳日期', type: '日期型D', length: '10' }
+                ]
+            },
+            'ga_population_system': {
+                'household_pop_info': [
+                    { name: 'gmsfhm', desc: '公民身份号码', type: '字符串型C', length: '18' },
+                    { name: 'xm', desc: '姓名', type: '字符串型C', length: '50' },
+                    { name: 'hjdz', desc: '户籍地址', type: '字符串型C', length: '200' },
+                    { name: 'hh', desc: '户号', type: '字符串型C', length: '30' },
+                    { name: 'yhzgx', desc: '与户主关系', type: '字符串型C', length: '30' }
+                ],
+                'residence_permit_info': [
+                    { name: 'jzhm', desc: '居住证号码', type: '字符串型C', length: '20' },
+                    { name: 'czrxm', desc: '持证人姓名', type: '字符串型C', length: '50' },
+                    { name: 'xjzdz', desc: '现居住地址', type: '字符串型C', length: '200' },
+                    { name: 'yxq', desc: '有效期限', type: '日期型D', length: '10' }
+                ]
+            }
+        };
+
+        function openQuickFillModal() {
+            const sourceSelect = document.getElementById('quick-source');
+            if (!sourceSelect.options.length) {
+                sourceSelect.innerHTML = Object.keys(quickFillData).map(s => `<option>${s}</option>`).join('');
+            }
+            renderQuickTables();
+            document.getElementById('quick-fill-overlay').classList.remove('opacity-0', 'invisible');
+            document.getElementById('quick-fill-modal').classList.remove('opacity-0', 'invisible');
+        }
+
+        function closeQuickFillModal() {
+            document.getElementById('quick-fill-overlay').classList.add('opacity-0', 'invisible');
+            document.getElementById('quick-fill-modal').classList.add('opacity-0', 'invisible');
+        }
+
+        function renderQuickTables() {
+            const source = document.getElementById('quick-source').value;
+            const tableSelect = document.getElementById('quick-table');
+            tableSelect.innerHTML = Object.keys(quickFillData[source] || {}).map(t => `<option>${t}</option>`).join('');
+            renderQuickFields();
+        }
+
+        function renderQuickFields() {
+            const source = document.getElementById('quick-source').value;
+            const table = document.getElementById('quick-table').value;
+            const fields = (quickFillData[source] || {})[table] || [];
+            const tbody = document.getElementById('quick-fields-body');
+            tbody.innerHTML = fields.map(f => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="py-2 px-3">
+                        <input type="checkbox" class="quick-field-check w-4 h-4 text-[#194AD1] rounded" checked
+                            onchange="syncQuickFieldAll()" data-name="${f.desc}" data-type="${f.type}" data-length="${f.length}">
+                    </td>
+                    <td class="py-2 px-3 text-[#303133] truncate" title="${f.name}">${f.name}</td>
+                    <td class="py-2 px-3 truncate" title="${f.desc}">${f.desc}</td>
+                    <td class="py-2 px-3">${f.type}</td>
+                    <td class="py-2 px-3">${f.length}</td>
+                </tr>
+            `).join('');
+            const allBox = document.getElementById('quick-field-all');
+            allBox.checked = fields.length > 0;
+        }
+
+        function toggleQuickFields(checked) {
+            document.querySelectorAll('.quick-field-check').forEach(cb => cb.checked = checked);
+        }
+
+        function syncQuickFieldAll() {
+            const boxes = document.querySelectorAll('.quick-field-check');
+            const allBox = document.getElementById('quick-field-all');
+            allBox.checked = boxes.length > 0 && Array.from(boxes).every(cb => cb.checked);
+        }
+
+        function confirmQuickFill() {
+            const checked = document.querySelectorAll('.quick-field-check:checked');
+            if (checked.length === 0) {
+                alert('请至少选择一个字段');
+                return;
+            }
+            const tbody = document.getElementById('info-items-body');
+            if (tbody.querySelector('td[colspan]')) {
+                tbody.innerHTML = '';
+            }
+            checked.forEach(cb => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-100 hover:bg-gray-50 transition-colors';
+                row.innerHTML = `
+                    <td class="py-2 px-3">
+                        <input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded">
+                    </td>
+                    <td class="py-2 px-3 text-[#303133]">${tbody.querySelectorAll('tr').length + 1}</td>
+                    <td class="py-2 px-3 text-[#303133]">${cb.dataset.name}</td>
+                    <td class="py-2 px-3">否</td>
+                    <td class="py-2 px-3">--</td>
+                    <td class="py-2 px-3">${cb.dataset.type}</td>
+                    <td class="py-2 px-3">${cb.dataset.length}</td>
+                    <td class="py-2 px-3">
+                        <a href="#" onclick="editInfoItem(this)" class="text-[#194AD1] hover:underline text-xs mr-2">编辑</a>
+                        <a href="#" onclick="deleteInfoItem(this)" class="text-red-500 hover:underline text-xs">删除</a>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            closeQuickFillModal();
         }
 
         function submitForm() {
