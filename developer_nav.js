@@ -55,7 +55,7 @@ const developerTopNavItems = [
     { id: 'asset_mgmt', label: '数据资产管理', href: 'asset_management.html?nav=asset-registration' },
     { id: 'monitor', label: '监控中心', href: 'monitor_dashboard.html?nav=monitor-dashboard' },
     { id: 'statistics', label: '统计中心', href: 'statistics_dashboard.html?nav=statistics-dashboard' },
-    { id: 'config', label: '配置中心', href: 'config_center.html?nav=config-scene' }
+    { id: 'config', label: '配置中心', href: 'config_center.html?nav=config-scene', disabled: true }
 ];
 
 const developerSideNavMap = {
@@ -315,15 +315,15 @@ function renderDeveloperTopNav(state) {
 
     header.classList.remove('justify-between');
     header.classList.add('gap-6');
-    headerLeft.classList.add('flex-1', 'min-w-0');
     headerRight.classList.add('shrink-0');
 
     let container = document.getElementById('developer-header-top-nav');
     if (!container) {
         container = document.createElement('div');
         container.id = 'developer-header-top-nav';
-        container.className = 'ml-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap';
-        headerLeft.appendChild(container);
+        container.className = 'flex-1 min-w-0 ml-8 flex items-center gap-2 overflow-x-auto whitespace-nowrap';
+        // 插在 logo 与右侧用户区之间，避免放进带跳转 onclick 的 logo 容器内
+        header.insertBefore(container, headerRight);
     }
 
     container.innerHTML = developerTopNavItems.map((item) => {
