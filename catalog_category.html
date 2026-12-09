@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 资源分类</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>数据资源管理</span>
+                <span class="text-gray-300">/</span>
+                <span>资源配置管理</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">资源分类</span>
+            </div>
+
+            <div class="flex-1 p-3 flex gap-2 overflow-hidden">
+                <!-- 分类树 -->
+                <div class="w-[200px] bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex flex-col shrink-0 overflow-hidden">
+                    <div class="p-3 shrink-0">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#c0c4cc] text-xs"></i>
+                            <input type="text" id="tree-search" oninput="filterCategory()" placeholder="搜索" class="w-full h-[32px] pl-8 pr-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-y-auto pb-3 text-sm">
+                        <div class="flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#303133] font-medium hover:bg-blue-50 transition-colors category-all" onclick="selectAllCategories(this)">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-folder-open text-xs"></i>全部分类</span>
+                            <span class="text-xs text-[#909399]" id="count-all">0</span>
+                        </div>
+                        <div id="category-children" class="pl-3 space-y-0.5">
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="财税金融" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>财税金融<span class="text-xs text-[#909399] category-count" data-category="财税金融">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="社会保险" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>社会保险<span class="text-xs text-[#909399] category-count" data-category="社会保险">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="医疗健康" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>医疗健康<span class="text-xs text-[#909399] category-count" data-category="医疗健康">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="公共交通" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>公共交通<span class="text-xs text-[#909399] category-count" data-category="公共交通">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="公共安全" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>公共安全<span class="text-xs text-[#909399] category-count" data-category="公共安全">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="市场监督" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>市场监督<span class="text-xs text-[#909399] category-count" data-category="市场监督">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="信用服务" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>信用服务<span class="text-xs text-[#909399] category-count" data-category="信用服务">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="社会民生" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>社会民生<span class="text-xs text-[#909399] category-count" data-category="社会民生">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="城建住房" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>城建住房<span class="text-xs text-[#909399] category-count" data-category="城建住房">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="资源环境" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>资源环境<span class="text-xs text-[#909399] category-count" data-category="资源环境">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="地理空间" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>地理空间<span class="text-xs text-[#909399] category-count" data-category="地理空间">0</span></span>
+                            </div>
+                            <div class="group flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors category-item" data-category="农业农村" onclick="selectCategory(this)">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>农业农村<span class="text-xs text-[#909399] category-count" data-category="农业农村">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧内容 -->
+                <div class="flex-1 flex flex-col gap-2 overflow-hidden">
+                    <!-- 筛选区 -->
+                    <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] py-3 px-5 shrink-0">
+                        <div class="flex items-center gap-6 flex-wrap">
+                            <div class="flex items-center gap-2">
+                                <label class="text-[#606266] font-medium whitespace-nowrap">数据目录名称：</label>
+                                <input type="text" id="search-name" placeholder="请输入" class="w-[240px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="text-[#606266] font-medium whitespace-nowrap">数据持有方：</label>
+                                <input type="text" id="search-holder" placeholder="请输入" class="w-[240px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                            </div>
+                            <div class="flex items-center gap-3 ml-auto">
+                                <button onclick="resetSearch()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                    <i class="fa-solid fa-rotate-left text-xs"></i>
+                                    重置
+                                </button>
+                                <button onclick="doSearch()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                    <i class="fa-solid fa-search text-xs"></i>
+                                    查询
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 目录列表 -->
+                    <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col overflow-hidden">
+                        <div class="mx-3 px-0 py-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+                            <h2 class="text-[16px] font-bold text-[#303133]">目录列表</h2>
+                            <div class="flex items-center gap-3">
+                                <button class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                    关联
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="刷新">
+                                    <i class="fa-solid fa-rotate-right text-sm"></i>
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="列设置">
+                                    <i class="fa-solid fa-table-columns text-sm"></i>
+                                </button>
+                                <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="设置">
+                                    <i class="fa-solid fa-gear text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 overflow-auto px-3">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="bg-gray-50">
+                                        <th class="px-5 py-3 text-left w-[60px]">
+                                            <input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded border-gray-300">
+                                        </th>
+                                        <th class="px-5 py-3 text-left font-medium text-[#606266] w-20 whitespace-nowrap">序号</th>
+                                        <th class="px-5 py-3 text-left font-medium text-[#606266]">资源目录名称</th>
+                                        <th class="px-5 py-3 text-left font-medium text-[#606266] w-[200px]">数据持有方</th>
+                                        <th class="px-5 py-3 text-left font-medium text-[#606266] w-[120px]">所属分类</th>
+                                        <th class="px-5 py-3 text-left font-medium text-[#606266] w-[190px] cursor-pointer hover:text-[#194AD1] transition-colors" onclick="toggleSort()">
+                                            关联时间<i id="sort-icon" class="fa-solid fa-sort ml-1 text-[#909399] text-xs"></i>
+                                        </th>
+                                        <th class="px-5 py-3 text-left font-medium text-[#606266] w-[90px]">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="catalog-body">
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                        <td class="px-5 py-4"><input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded border-gray-300"></td>
+                                        <td class="px-5 py-4 text-[#303133]">1</td>
+                                        <td class="px-5 py-4 text-[#303133]">人民监督员信息（新）</td>
+                                        <td class="px-5 py-4 text-[#606266]">市司法局</td>
+                                        <td class="px-5 py-4 text-[#606266]">财税金融</td>
+                                        <td class="px-5 py-4 text-[#606266]">2026-06-10 11:43:46</td>
+                                        <td class="px-5 py-4"><a href="#" onclick="unlinkRow(this)" class="text-[#194AD1] hover:text-[#143FB2]">解除</a></td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                        <td class="px-5 py-4"><input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded border-gray-300"></td>
+                                        <td class="px-5 py-4 text-[#303133]">2</td>
+                                        <td class="px-5 py-4 text-[#303133]">医疗就诊信息</td>
+                                        <td class="px-5 py-4 text-[#606266]">市卫生健康委员会</td>
+                                        <td class="px-5 py-4 text-[#606266]">财税金融</td>
+                                        <td class="px-5 py-4 text-[#606266]">2026-06-10 11:43:46</td>
+                                        <td class="px-5 py-4"><a href="#" onclick="unlinkRow(this)" class="text-[#194AD1] hover:text-[#143FB2]">解除</a></td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                        <td class="px-5 py-4"><input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded border-gray-300"></td>
+                                        <td class="px-5 py-4 text-[#303133]">3</td>
+                                        <td class="px-5 py-4 text-[#303133]">医疗就诊信息</td>
+                                        <td class="px-5 py-4 text-[#606266]">市卫生健康委员会</td>
+                                        <td class="px-5 py-4 text-[#606266]">社会保险</td>
+                                        <td class="px-5 py-4 text-[#606266]">2026-03-06 10:09:25</td>
+                                        <td class="px-5 py-4"><a href="#" onclick="unlinkRow(this)" class="text-[#194AD1] hover:text-[#143FB2]">解除</a></td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                        <td class="px-5 py-4"><input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded border-gray-300"></td>
+                                        <td class="px-5 py-4 text-[#303133]">4</td>
+                                        <td class="px-5 py-4 text-[#303133]">用人单位公积金缴纳信息（全）</td>
+                                        <td class="px-5 py-4 text-[#606266]">市住房公积管理中心</td>
+                                        <td class="px-5 py-4 text-[#606266]">社会保险</td>
+                                        <td class="px-5 py-4 text-[#606266]">2026-03-06 10:09:25</td>
+                                        <td class="px-5 py-4"><a href="#" onclick="unlinkRow(this)" class="text-[#194AD1] hover:text-[#143FB2]">解除</a></td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                        <td class="px-5 py-4"><input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded border-gray-300"></td>
+                                        <td class="px-5 py-4 text-[#303133]">5</td>
+                                        <td class="px-5 py-4 text-[#303133]">市区参加居民医疗保险的学校信息</td>
+                                        <td class="px-5 py-4 text-[#606266]">市医疗保障局</td>
+                                        <td class="px-5 py-4 text-[#606266]">医疗健康</td>
+                                        <td class="px-5 py-4 text-[#606266]">2025-03-25 12:18:24</td>
+                                        <td class="px-5 py-4"><a href="#" onclick="unlinkRow(this)" class="text-[#194AD1] hover:text-[#143FB2]">解除</a></td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                        <td class="px-5 py-4"><input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded border-gray-300"></td>
+                                        <td class="px-5 py-4 text-[#303133]">6</td>
+                                        <td class="px-5 py-4 text-[#303133]">个人医疗保险信息查询</td>
+                                        <td class="px-5 py-4 text-[#606266]">市医疗保障局</td>
+                                        <td class="px-5 py-4 text-[#606266]">医疗健康</td>
+                                        <td class="px-5 py-4 text-[#606266]">2025-03-25 12:18:24</td>
+                                        <td class="px-5 py-4"><a href="#" onclick="unlinkRow(this)" class="text-[#194AD1] hover:text-[#143FB2]">解除</a></td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                        <td class="px-5 py-4"><input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded border-gray-300"></td>
+                                        <td class="px-5 py-4 text-[#303133]">7</td>
+                                        <td class="px-5 py-4 text-[#303133]">单位医疗保险参保缴费信息查询</td>
+                                        <td class="px-5 py-4 text-[#606266]">市医疗保障局</td>
+                                        <td class="px-5 py-4 text-[#606266]">医疗健康</td>
+                                        <td class="px-5 py-4 text-[#606266]">2025-03-25 12:18:24</td>
+                                        <td class="px-5 py-4"><a href="#" onclick="unlinkRow(this)" class="text-[#194AD1] hover:text-[#143FB2]">解除</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- 分页 -->
+                        <div class="mx-3 px-5 py-4 border-t border-gray-100 flex items-center justify-end gap-4 shrink-0">
+                            <span class="text-sm text-[#606266]">共 <span id="total-count">7</span> 条</span>
+                            <div class="flex items-center gap-1.5">
+                                <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-[#c0c4cc] cursor-not-allowed">
+                                    <i class="fa-solid fa-angle-left text-xs"></i>
+                                </button>
+                                <button class="w-7 h-7 flex items-center justify-center border border-[#194AD1] text-[#194AD1] rounded bg-blue-50/40">1</button>
+                                <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-[#c0c4cc] cursor-not-allowed">
+                                    <i class="fa-solid fa-angle-right text-xs"></i>
+                                </button>
+                            </div>
+                            <select class="h-7 px-2 border border-gray-200 rounded text-sm text-[#606266] outline-none bg-white">
+                                <option>10条/页</option>
+                                <option>20条/页</option>
+                                <option>50条/页</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 分类搜索
+        function filterCategory() {
+            const keyword = document.getElementById('tree-search').value.trim();
+            document.querySelectorAll('.category-item').forEach(item => {
+                const text = item.dataset.category || '';
+                item.classList.toggle('hidden', keyword !== '' && !text.includes(keyword));
+            });
+        }
+
+        // 选中分类并按分类过滤列表
+        function selectCategory(el) {
+            document.querySelectorAll('.category-item').forEach(item => {
+                item.classList.remove('bg-blue-50', 'text-[#194AD1]');
+                item.classList.add('text-[#606266]');
+            });
+            document.querySelectorAll('.category-all').forEach(item => {
+                item.classList.remove('bg-blue-50', 'text-[#194AD1]');
+            });
+            el.classList.add('bg-blue-50', 'text-[#194AD1]');
+            el.classList.remove('text-[#606266]');
+            filterTable(el.dataset.category);
+        }
+
+        // 选中「全部分类」，展示全部关联目录
+        function selectAllCategories(el) {
+            document.querySelectorAll('.category-item').forEach(item => {
+                item.classList.remove('bg-blue-50', 'text-[#194AD1]');
+                item.classList.add('text-[#606266]');
+            });
+            document.querySelectorAll('.category-all').forEach(item => {
+                item.classList.remove('bg-blue-50', 'text-[#194AD1]');
+            });
+            el.classList.add('bg-blue-50', 'text-[#194AD1]');
+            filterTable('');
+        }
+
+        // 统计左侧各分类关联的目录数量
+        function refreshCategoryCounts() {
+            const rows = document.querySelectorAll('#catalog-body tr');
+            const counts = {};
+            rows.forEach(tr => {
+                const category = tr.children[4].textContent.trim();
+                counts[category] = (counts[category] || 0) + 1;
+            });
+            document.querySelectorAll('.category-count').forEach(el => {
+                el.textContent = counts[el.dataset.category] || 0;
+            });
+            document.getElementById('count-all').textContent = rows.length;
+        }
+
+        window.addEventListener('load', refreshCategoryCounts);
+
+        function filterTable(category) {
+            let count = 0;
+            document.querySelectorAll('#catalog-body tr').forEach(tr => {
+                const rowCategory = tr.children[4].textContent.trim();
+                const match = !category || rowCategory === category;
+                tr.classList.toggle('hidden', !match);
+                if (match) count++;
+            });
+            document.getElementById('total-count').textContent = count;
+        }
+
+
+        function toggleSort() {
+            const icon = document.getElementById('sort-icon');
+            if (icon.classList.contains('fa-sort')) {
+                icon.classList.remove('fa-sort');
+                icon.classList.add('fa-sort-up');
+            } else if (icon.classList.contains('fa-sort-up')) {
+                icon.classList.remove('fa-sort-up');
+                icon.classList.add('fa-sort-down');
+            } else {
+                icon.classList.remove('fa-sort-down');
+                icon.classList.add('fa-sort-up');
+            }
+        }
+
+        function resetSearch() {
+            document.getElementById('search-name').value = '';
+            document.getElementById('search-holder').value = '';
+            doSearch();
+        }
+
+        function doSearch() {
+            const name = document.getElementById('search-name').value.trim();
+            const holder = document.getElementById('search-holder').value.trim();
+            let count = 0;
+            document.querySelectorAll('#catalog-body tr').forEach(tr => {
+                const rowName = tr.children[2].textContent.trim();
+                const rowHolder = tr.children[3].textContent.trim();
+                const match = (!name || rowName.includes(name))
+                    && (!holder || rowHolder.includes(holder));
+                tr.classList.toggle('hidden', !match);
+                if (match) count++;
+            });
+            document.getElementById('total-count').textContent = count;
+        }
+
+        // 解除关联
+        function unlinkRow(el) {
+            el.closest('tr').remove();
+            const rows = document.querySelectorAll('#catalog-body tr');
+            rows.forEach((tr, index) => {
+                tr.children[1].textContent = index + 1;
+            });
+            refreshCategoryCounts();
+            doSearch();
+        }
+
+
+
+    </script>
+</body>
+</html>

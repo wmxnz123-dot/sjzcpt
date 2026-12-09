@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 应用系统管理</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="relative group cursor-pointer">
+                <div class="flex items-center gap-2 hover:text-gray-200 transition-colors">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                    <span>admin</span>
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </div>
+                <div class="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg py-1 hidden group-hover:block z-50">
+                    <a href="admin_workbench.html" class="block px-4 py-1.5 text-sm text-gray-700 hover:bg-gray-50">进入后台</a>
+                    <a href="#" class="block px-4 py-1.5 text-sm text-gray-700 hover:bg-gray-50">退出登录</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>数据资源管理</span>
+                <span class="text-gray-300">/</span>
+                <span>资源配置管理</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">应用系统管理</span>
+            </div>
+
+            <div class="flex-1 p-3 flex flex-col gap-2 overflow-y-auto">
+                <!-- 筛选区 -->
+                <div class="bg-white rounded-md border border-gray-100 px-6 py-5 shrink-0">
+                    <div class="flex items-center gap-8 flex-wrap">
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#303133] whitespace-nowrap">系统名称：</label>
+                            <input type="text" id="search-name" placeholder="请输入" class="w-[265px] h-[30px] px-3 border border-gray-200 rounded text-sm outline-none focus:border-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#303133] whitespace-nowrap">所属部门：</label>
+                            <select id="search-dept" class="w-[265px] h-[30px] px-3 border border-gray-200 rounded text-sm outline-none focus:border-[#194AD1] transition-all bg-white text-[#909399]">
+                                <option value="">请选择</option>
+                                <option value="市大数据局">市大数据局</option>
+                                <option value="市审批服务局">市审批服务局</option>
+                                <option value="市民政局">市民政局</option>
+                                <option value="市市场监管局">市市场监管局</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <button onclick="resetSearch()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-left text-xs"></i>
+                                重置
+                            </button>
+                            <button onclick="doSearch()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-search text-xs"></i>
+                                查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 系统列表 -->
+                <div class="bg-white rounded-md border border-gray-100 flex-1 flex flex-col overflow-hidden">
+                    <div class="mx-3 px-0 py-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+                        <h2 class="text-[15px] font-bold text-[#303133]">信息系统列表</h2>
+                        <div class="flex items-center gap-4">
+                            <button onclick="openAddModal()" class="px-4 h-[30px] bg-[#194AD1] text-white rounded text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                新增
+                            </button>
+                            <button onclick="openImportModal()" class="px-4 h-[30px] border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-upload text-xs"></i>
+                                导入系统
+                            </button>
+                            <button class="text-[#909399] hover:text-[#194AD1] transition-colors" title="刷新">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                            <button class="text-[#909399] hover:text-[#194AD1] transition-colors" title="列设置">
+                                <i class="fa-solid fa-gear"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-auto px-3">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-100">
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] w-16">序号</th>
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] w-[200px]">系统名称</th>
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] w-[150px]">所属部门</th>
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] w-[130px]">关联数据资源</th>
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] w-[130px]">
+                                        <div class="relative inline-flex items-center gap-1">
+                                            <span>状态</span>
+                                            <button type="button" onclick="toggleStatusFilter(event)" class="text-[#909399] hover:text-[#194AD1] transition-colors">
+                                                <i class="fa-solid fa-filter text-xs" aria-hidden="true"></i>
+                                            </button>
+                                            <div id="status-filter-menu" class="hidden absolute left-0 top-6 w-[96px] bg-white border border-gray-200 rounded-md shadow-lg py-1 z-20 text-left font-normal">
+                                                <button type="button" onclick="pickStatus('')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">全部</button>
+                                                <button type="button" onclick="pickStatus('启用')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">启用</button>
+                                                <button type="button" onclick="pickStatus('停用')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">停用</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] w-[180px] cursor-pointer hover:text-[#194AD1] transition-colors" onclick="toggleSort()">创建时间<i id="sort-icon" class="fa-solid fa-sort ml-1 text-[#909399] text-xs"></i></th>
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] w-[180px]">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="system-body"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-end gap-4 shrink-0">
+                        <span class="text-sm text-[#606266]">共 <span id="total-count">7</span> 条</span>
+                        <div class="flex items-center gap-1.5">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-[#c0c4cc] cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left text-xs"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#194AD1] text-[#194AD1] rounded bg-blue-50/40">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-[#c0c4cc] cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right text-xs"></i>
+                            </button>
+                        </div>
+                        <select class="h-7 px-2 border border-gray-200 rounded text-sm text-[#606266] outline-none bg-white">
+                            <option>10条/页</option>
+                            <option>20条/页</option>
+                            <option>50条/页</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 系统添加弹窗 -->
+    <div id="addSystemOverlay" class="fixed inset-0 bg-black/40 hidden z-[80]" onclick="closeAddModal()"></div>
+    <div id="addSystemModal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] max-w-[calc(100vw-32px)] bg-white rounded-xl shadow-2xl z-[90] hidden">
+        <div class="h-14 px-6 flex items-center justify-between border-b border-gray-100">
+            <span class="text-[16px] font-bold text-[#303133]">系统添加</span>
+            <button onclick="closeAddModal()" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-[#194AD1] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="px-6 py-5 max-h-[calc(85vh-128px)] overflow-y-auto">
+            <div class="flex items-center gap-3 mb-4">
+                <label class="w-[130px] text-right text-[#606266] shrink-0"><span class="text-red-500 mr-1">*</span>系统名称</label>
+                <input type="text" id="add-name" placeholder="请输入" class="flex-1 h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+                <label class="w-[130px] text-right text-[#606266] shrink-0"><span class="text-red-500 mr-1">*</span>对外提供的IP</label>
+                <input type="text" id="add-ip" placeholder="请输入" class="flex-1 h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+                <label class="w-[130px] text-right text-[#606266] shrink-0"><span class="text-red-500 mr-1">*</span>对外提供的URL地址</label>
+                <input type="text" id="add-url" placeholder="请输入" class="flex-1 h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+                <label class="w-[130px] text-right text-[#606266] shrink-0"><span class="text-red-500 mr-1">*</span>应用领域</label>
+                <select id="add-field" class="flex-1 h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                    <option value="">请选择</option>
+                    <option>健康保障</option>
+                    <option>信用体系</option>
+                    <option>食品药品安全</option>
+                    <option>社会保障</option>
+                    <option>工作参考</option>
+                </select>
+            </div>
+            <div class="flex items-start gap-3 mb-4">
+                <label class="w-[130px] text-right text-[#606266] shrink-0 pt-2">系统描述</label>
+                <textarea id="add-desc" rows="3" placeholder="请输入" class="flex-1 px-3 py-2 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all resize-none"></textarea>
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+                <label class="w-[130px] text-right text-[#606266] shrink-0"><span class="text-red-500 mr-1">*</span>所属部门</label>
+                <input type="text" id="add-dept" value="市大数据局" readonly class="flex-1 h-[32px] px-3 border border-gray-200 rounded-md text-sm bg-gray-50 text-[#606266] cursor-not-allowed outline-none">
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+                <label class="w-[130px] text-right text-[#606266] shrink-0"><span class="text-red-500 mr-1">*</span>联系人</label>
+                <div class="flex-1 relative">
+                    <input type="text" id="add-contact" value="市大数据局" class="w-full h-[32px] px-3 pr-9 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                    <button type="button" onclick="clearInput('add-contact')" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-gray-300 text-white flex items-center justify-center hover:bg-gray-400 transition-colors">
+                        <i class="fa-solid fa-xmark text-[9px]"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 mb-4">
+                <label class="w-[130px] text-right text-[#606266] shrink-0"><span class="text-red-500 mr-1">*</span>联系电话</label>
+                <div class="flex-1 relative">
+                    <input type="text" id="add-phone" value="15589779987" class="w-full h-[32px] px-3 pr-9 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                    <button type="button" onclick="clearInput('add-phone')" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-gray-300 text-white flex items-center justify-center hover:bg-gray-400 transition-colors">
+                        <i class="fa-solid fa-xmark text-[9px]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+            <button onclick="closeAddModal()" class="px-5 py-2 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+            <button onclick="confirmAdd()" class="px-5 py-2 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">确定</button>
+        </div>
+    </div>
+
+    <!-- 系统详情抽屉 -->
+    <div id="systemDetailOverlay" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeDetailDrawer()"></div>
+    <div id="systemDetailDrawer" class="fixed top-0 right-0 bottom-0 w-[900px] bg-white z-[90] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between shrink-0">
+            <h3 class="font-semibold text-base text-[#303133]">系统详情</h3>
+            <button onclick="closeDetailDrawer()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto bg-[#f0f2f5]">
+            <!-- 概要 -->
+            <div class="bg-white px-8 py-5 border-b border-gray-100 flex items-start justify-between">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-[#194AD1] flex items-center justify-center text-white shrink-0">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-[17px] text-[#303133]">系统名称：<span id="detail-name">测试123</span></h4>
+                        <div class="text-sm text-[#606266] mt-2">所属部门：<span id="detail-dept">市大数据局</span></div>
+                    </div>
+                </div>
+                <div class="flex flex-col items-end gap-2 text-sm text-[#606266] pt-1">
+                    <span>创建时间：2025-07-21 14:44:58</span>
+                    <span>更新时间：2025-07-21 14:44:58</span>
+                </div>
+            </div>
+
+            <!-- 页签 -->
+            <div class="bg-white px-8 mt-2">
+                <div class="flex items-center gap-10 border-b border-gray-100">
+                    <button id="detail-tab-basic" onclick="switchDetailTab('basic')" class="py-4 text-sm text-[#194AD1] border-b-2 border-[#194AD1]">基本信息</button>
+                    <button id="detail-tab-related" onclick="switchDetailTab('related')" class="py-4 text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] transition-colors">关联目录</button>
+                </div>
+
+                <!-- 基本信息 -->
+                <div id="detail-panel-basic" class="py-6">
+                    <div class="flex mb-4"><span class="w-[130px] text-right text-[#606266] shrink-0 mr-2">对外提供的IP：</span><span class="text-[#303133]">121</span></div>
+                    <div class="flex mb-4"><span class="w-[130px] text-right text-[#606266] shrink-0 mr-2">对外提供的URL地址：</span><span class="text-[#303133]">1212</span></div>
+                    <div class="flex mb-4"><span class="w-[130px] text-right text-[#606266] shrink-0 mr-2">应用领域：</span><span class="text-[#303133]">健康保障</span></div>
+                    <div class="flex mb-4"><span class="w-[130px] text-right text-[#606266] shrink-0 mr-2">所属部门：</span><span class="text-[#303133]">市大数据局</span></div>
+                    <div class="flex mb-4"><span class="w-[130px] text-right text-[#606266] shrink-0 mr-2">联系人：</span><span class="text-[#303133]">市大数据局</span></div>
+                    <div class="flex mb-4"><span class="w-[130px] text-right text-[#606266] shrink-0 mr-2">联系电话：</span><span class="text-[#303133]">15589779987</span></div>
+                    <div class="flex"><span class="w-[130px] text-right text-[#606266] shrink-0 mr-2">系统描述：</span><span class="text-[#303133]">--</span></div>
+                </div>
+
+                <!-- 关联目录 -->
+                <div id="detail-panel-related" class="hidden py-4">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-100">
+                                <th class="px-5 py-3 text-left font-medium text-[#606266] w-20">序号</th>
+                                <th class="px-5 py-3 text-left font-medium text-[#606266]">目录名称</th>
+                                <th class="px-5 py-3 text-left font-medium text-[#606266] w-36">状态</th>
+                                <th class="px-5 py-3 text-left font-medium text-[#606266] w-48">发布时间<i class="fa-solid fa-sort ml-1 text-[#909399] text-xs"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                <td class="px-5 py-4 text-[#606266]">1</td>
+                                <td class="px-5 py-4 text-[#303133]">建筑起重机械使用登记</td>
+                                <td class="px-5 py-4 text-[#303133]">已发布</td>
+                                <td class="px-5 py-4 text-[#606266] whitespace-nowrap">2026-03-25 13:32:00</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-5 py-4 text-[#606266]">2</td>
+                                <td class="px-5 py-4 text-[#303133]">测试123</td>
+                                <td class="px-5 py-4 text-[#303133]">已发布</td>
+                                <td class="px-5 py-4 text-[#606266] whitespace-nowrap">2025-07-21 15:21:23</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 批量导入弹窗 -->
+    <div id="importSystemOverlay" class="fixed inset-0 bg-black/40 hidden z-[80]" onclick="closeImportModal()"></div>
+    <div id="importSystemModal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] max-w-[calc(100vw-32px)] bg-white rounded-xl shadow-2xl z-[90] hidden">
+        <div class="h-14 px-6 flex items-center justify-between border-b border-gray-100">
+            <span class="text-[16px] font-bold text-[#303133]">批量导入</span>
+            <button onclick="closeImportModal()" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-[#194AD1] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="px-6 py-5">
+            <div class="flex justify-end mb-2">
+                <a href="#" onclick="return false;" class="text-sm text-[#194AD1] hover:opacity-80 transition-colors">政务系统导入模板</a>
+            </div>
+            <div class="border border-dashed border-gray-300 rounded-lg bg-gray-50/60 py-10 text-center cursor-pointer hover:border-[#194AD1] transition-colors" onclick="document.getElementById('import-file-input').click()">
+                <input type="file" id="import-file-input" class="hidden" accept=".xls,.xlsx" onchange="onImportFileSelected(this)">
+                <i class="fa-regular fa-envelope-open text-5xl text-[#4A90E2]"></i>
+                <div class="text-base text-[#303133] mt-4">点击或将文件拖拽到这里上传</div>
+                <div class="text-sm text-[#909399] mt-1.5">支持扩展名：.xls .xlsx</div>
+            </div>
+            <div id="import-file-name" class="text-sm text-[#606266] mt-2 hidden"></div>
+        </div>
+        <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+            <button onclick="closeImportModal()" class="px-5 py-1.5 border border-gray-300 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+            <button onclick="confirmImport()" class="px-5 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">确定导入</button>
+        </div>
+    </div>
+
+    <script>
+        const systemData = [
+            { name: '测试123', field: '健康保障', dept: '市大数据局', related: 2, enabled: true, time: '2025-07-21 14:44:58' },
+            { name: '系统名称: 807001', field: '健康保障', dept: '市审批服务局', related: 1, enabled: true, time: '2023-08-07 14:22:35' },
+            { name: 'chang系统', field: '健康保障', dept: '市民政局', related: 0, enabled: true, time: '2023-07-04 15:37:28' },
+            { name: 'lxm系统', field: '信用体系', dept: '市市场监管局', related: 3, enabled: true, time: '2023-06-29 10:21:45' },
+            { name: '系统名称628001-用数系统', field: '食品药品安全', dept: '市市场监管局', related: 0, enabled: false, time: '2023-06-28 13:13:40' },
+            { name: '系统名称-2023年6月21日', field: '社会保障', dept: '市大数据局', related: 1, enabled: true, time: '2023-06-21 17:50:05' },
+            { name: 'd', field: '工作参考', dept: '市大数据局', related: 0, enabled: false, time: '2023-04-06 19:21:12' }
+        ];
+
+        let sortAsc = true;
+
+        function renderRows(list) {
+            const tbody = document.getElementById('system-body');
+            tbody.innerHTML = list.map((item, index) => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="px-3 py-4 text-[#606266]">${index + 1}</td>
+                    <td class="px-5 py-4 text-[#303133]">${item.name}</td>
+                    <td class="px-5 py-4 text-[#303133] whitespace-nowrap">${item.dept}</td>
+                    <td class="px-5 py-4 text-[#303133]">${item.related}</td>
+                    <td class="px-5 py-4">
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleStatus('${item.name}')" class="relative w-9 h-5 rounded-full transition-colors shrink-0 ${item.enabled ? 'bg-[#194AD1]' : 'bg-gray-300'}" title="${item.enabled ? '停用' : '启用'}">
+                                <span class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${item.enabled ? 'translate-x-4' : ''}"></span>
+                            </button>
+                            <span class="${item.enabled ? 'text-[#303133]' : 'text-[#909399]'}">${item.enabled ? '启用' : '停用'}</span>
+                        </div>
+                    </td>
+                    <td class="px-5 py-4 text-[#606266] whitespace-nowrap">${item.time}</td>
+                    <td class="px-5 py-4 whitespace-nowrap">
+                        <a href="#" onclick="openDetailDrawer('${item.name}', '${item.dept}', ${item.related}); return false;" class="text-[#194AD1] hover:text-[#143FB2]">查看</a>
+                        <span class="text-gray-200 mx-2">|</span>
+                        <a href="#" onclick="return false;" class="text-[#194AD1] hover:text-[#143FB2]">编辑</a>
+                        ${item.related === 0
+                            ? `<span class="text-gray-200 mx-2">|</span><a href="#" onclick="return false;" class="text-[#194AD1] hover:text-[#143FB2]">删除</a>`
+                            : ''}
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('total-count').textContent = list.length;
+        }
+
+        function toggleStatus(name) {
+            const target = systemData.find((item) => item.name === name);
+            if (!target) return;
+            target.enabled = !target.enabled;
+            renderRows(getFilteredData());
+        }
+
+        let statusFilter = '';
+
+        function toggleStatusFilter(event) {
+            event.stopPropagation();
+            document.getElementById('status-filter-menu').classList.toggle('hidden');
+        }
+
+        function pickStatus(value) {
+            statusFilter = value;
+            document.getElementById('status-filter-menu').classList.add('hidden');
+            renderRows(getFilteredData());
+        }
+
+        document.addEventListener('click', () => {
+            document.getElementById('status-filter-menu').classList.add('hidden');
+        });
+
+        function getFilteredData() {
+            const keyword = document.getElementById('search-name').value.trim();
+            const dept = document.getElementById('search-dept').value;
+            return systemData.filter((item) => {
+                if (keyword && !item.name.includes(keyword)) return false;
+                if (dept && item.dept !== dept) return false;
+                if (statusFilter && (item.enabled ? '启用' : '停用') !== statusFilter) return false;
+                return true;
+            });
+        }
+
+        function toggleSort() {
+            sortAsc = !sortAsc;
+            const icon = document.getElementById('sort-icon');
+            icon.className = `fa-solid ${sortAsc ? 'fa-sort' : 'fa-sort-up'} ml-1 text-[#909399] text-xs`;
+            const sorted = [...systemData].sort((a, b) => sortAsc ? a.time.localeCompare(b.time) : b.time.localeCompare(a.time));
+            renderRows(sorted);
+        }
+
+        function resetSearch() {
+            document.getElementById('search-name').value = '';
+            document.getElementById('search-dept').value = '';
+            statusFilter = '';
+            renderRows(systemData);
+        }
+
+        function doSearch() {
+            renderRows(getFilteredData());
+        }
+
+        function openImportModal() {
+            document.getElementById('import-file-input').value = '';
+            document.getElementById('import-file-name').classList.add('hidden');
+            document.getElementById('importSystemOverlay').classList.remove('hidden');
+            document.getElementById('importSystemModal').classList.remove('hidden');
+        }
+
+        function closeImportModal() {
+            document.getElementById('importSystemOverlay').classList.add('hidden');
+            document.getElementById('importSystemModal').classList.add('hidden');
+        }
+
+        function onImportFileSelected(input) {
+            const file = input.files && input.files[0];
+            const tip = document.getElementById('import-file-name');
+            if (!file) {
+                tip.classList.add('hidden');
+                return;
+            }
+            tip.textContent = '已选择：' + file.name;
+            tip.classList.remove('hidden');
+        }
+
+        function confirmImport() {
+            const input = document.getElementById('import-file-input');
+            if (!input.files || !input.files.length) {
+                alert('请先选择需要导入的文件');
+                return;
+            }
+            alert('导入成功');
+            closeImportModal();
+        }
+
+        function openAddModal() {
+            document.getElementById('addSystemOverlay').classList.remove('hidden');
+            document.getElementById('addSystemModal').classList.remove('hidden');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addSystemOverlay').classList.add('hidden');
+            document.getElementById('addSystemModal').classList.add('hidden');
+        }
+
+        function clearInput(id) {
+            document.getElementById(id).value = '';
+        }
+
+        function confirmAdd() {
+            const requiredIds = ['add-name', 'add-ip', 'add-url', 'add-field', 'add-dept', 'add-contact', 'add-phone'];
+            for (const id of requiredIds) {
+                if (!document.getElementById(id).value.trim()) {
+                    alert('请完善必填信息');
+                    document.getElementById(id).focus();
+                    return;
+                }
+            }
+            alert('新增成功');
+            closeAddModal();
+        }
+
+        function openDetailDrawer(name, dept, related) {
+            document.getElementById('detail-name').textContent = name;
+            document.getElementById('detail-dept').textContent = dept;
+            document.getElementById('systemDetailOverlay').classList.remove('opacity-0', 'invisible');
+            document.getElementById('systemDetailDrawer').classList.remove('translate-x-full');
+        }
+
+        function closeDetailDrawer() {
+            document.getElementById('systemDetailOverlay').classList.add('opacity-0', 'invisible');
+            document.getElementById('systemDetailDrawer').classList.add('translate-x-full');
+        }
+
+        function switchDetailTab(tab) {
+            const basicTab = document.getElementById('detail-tab-basic');
+            const relatedTab = document.getElementById('detail-tab-related');
+            const basicPanel = document.getElementById('detail-panel-basic');
+            const relatedPanel = document.getElementById('detail-panel-related');
+            if (tab === 'basic') {
+                basicTab.className = 'py-4 text-sm text-[#194AD1] border-b-2 border-[#194AD1]';
+                relatedTab.className = 'py-4 text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] transition-colors';
+                basicPanel.classList.remove('hidden');
+                relatedPanel.classList.add('hidden');
+            } else {
+                relatedTab.className = 'py-4 text-sm text-[#194AD1] border-b-2 border-[#194AD1]';
+                basicTab.className = 'py-4 text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] transition-colors';
+                relatedPanel.classList.remove('hidden');
+                basicPanel.classList.add('hidden');
+            }
+        }
+
+        renderRows(systemData);
+    </script>
+</body>
+</html>

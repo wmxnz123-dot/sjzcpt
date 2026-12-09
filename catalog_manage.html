@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 资源目录编制</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>数据资源管理</span>
+                <span class="text-gray-300">/</span>
+                <span>数据资源编目</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">资源目录编制</span>
+            </div>
+
+            <!-- 核心内容容器 -->
+            <div class="flex-1 p-3 flex flex-col gap-2 overflow-y-auto">
+                
+                <!-- 搜索区域 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] py-3 px-5">
+                    <div class="flex items-center gap-6 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium">数据资源目录名称：</label>
+                            <input type="text" placeholder="请输入" class="w-[280px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <button class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right text-xs"></i>
+                                重置
+                            </button>
+                            <button class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-search text-xs"></i>
+                                查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 目录编制列表 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)]">
+                    <div class="mx-3 px-0 py-4 border-b border-gray-100 flex items-center justify-between">
+                        <h2 class="text-[16px] font-bold text-[#303133]">资源目录编制列表</h2>
+                        <div class="flex items-center gap-2">
+                            <button onclick="window.location.href='catalog_add.html'" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                新增
+                            </button>
+                            <button onclick="openImportModal()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-upload text-xs"></i>
+                                导入目录
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="刷新">
+                                <i class="fa-solid fa-rotate-right text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="导出">
+                                <i class="fa-solid fa-download text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="设置">
+                                <i class="fa-solid fa-gear text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 表格 -->
+                    <div class="overflow-x-auto px-3">
+                        <table class="w-full table-fixed text-sm">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="w-[70px] px-4 py-3 text-left font-medium text-[#606266]">序号</th>
+                                    <th class="w-[180px] px-4 py-3 text-left font-medium text-[#606266]">数据资源目录代码</th>
+                                    <th class="w-[180px] px-4 py-3 text-left font-medium text-[#606266]">数据资源目录名称</th>
+                                    <th class="w-[210px] px-5 py-3 text-left font-medium text-[#606266]">关联应用系统</th>
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] whitespace-nowrap">
+                                        <div class="relative inline-flex items-center justify-center gap-1">
+                                            <span>状态</span>
+                                            <button type="button" onclick="toggleStatusMenu(event)" class="text-[#909399] hover:text-[#194AD1] transition-colors">
+                                                <i class="fa-solid fa-filter text-xs" aria-hidden="true"></i>
+                                            </button>
+                                            <div id="status-filter-menu" class="hidden absolute left-0 top-6 w-[100px] bg-white border border-gray-200 rounded-md shadow-lg py-1 z-20 text-left font-normal">
+                                                <button type="button" onclick="pickStatus('')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">全部</button>
+                                                <button type="button" onclick="pickStatus('草稿')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">草稿</button>
+                                                <button type="button" onclick="pickStatus('待审核')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">待审核</button>
+                                                <button type="button" onclick="pickStatus('已通过')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">已通过</button>
+                                                <button type="button" onclick="pickStatus('已退回')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">已退回</button>
+                                                <button type="button" onclick="pickStatus('已撤回')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">已撤回</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="w-[160px] px-4 py-3 text-left font-medium text-[#606266]">更新时间
+                                        <i class="fa-solid fa-sort ml-1 text-[#909399] text-xs"></i>
+                                    </th>
+                                    <th class="w-[162px] px-4 py-3 text-left font-medium text-[#606266] whitespace-nowrap">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="catalog-body">
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 text-[#303133]">1</td>
+                                    <td class="px-4 py-4 text-[#303133]">3707003500880000211</td>
+                                    <td class="px-4 py-4 text-[#303133]">--</td>
+                                    <td class="px-4 py-4 text-left text-[#606266] overflow-hidden"><div class="truncate w-full" title="电子档案管理系统、政务数据平台">电子档案管理系统、政务数据平台</div></td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2">
+                                            <span class="w-2 h-2 bg-gray-300 rounded-full"></span>
+                                            <span class="text-gray-500 text-sm">草稿</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-left text-[#606266] whitespace-nowrap">2023-07-03 14:25:57</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2 whitespace-nowrap">
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm" onclick="openCatalogDetail(this)">查看</a>
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm">编辑</a>
+                                            <a href="#" class="text-red-500 hover:text-red-600 text-sm">删除</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 text-[#303133]">2</td>
+                                    <td class="px-4 py-4 text-[#303133]">3707003500880000212</td>
+                                    <td class="px-4 py-4 text-[#303133]">企业工商登记信息</td>
+                                    <td class="px-4 py-4 text-left text-[#606266] overflow-hidden"><div class="truncate w-full" title="电子档案管理系统">电子档案管理系统</div></td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2">
+                                            <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                                            <span class="text-amber-600 text-sm">待审核</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-left text-[#606266] whitespace-nowrap">2023-07-03 14:25:57</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2 whitespace-nowrap">
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm" onclick="openCatalogDetail(this)">查看</a>
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm">撤回</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 text-[#303133]">3</td>
+                                    <td class="px-4 py-4 text-[#303133]">3707003500880000213</td>
+                                    <td class="px-4 py-4 text-[#303133]">税务登记信息</td>
+                                    <td class="px-4 py-4 text-left text-[#606266] overflow-hidden"><div class="truncate w-full" title="—">—</div></td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2">
+                                            <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                            <span class="text-green-600 text-sm">已通过</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-left text-[#606266] whitespace-nowrap">2023-07-03 14:25:57</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2 whitespace-nowrap">
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm" onclick="openCatalogDetail(this)">查看</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 text-[#303133]">4</td>
+                                    <td class="px-4 py-4 text-[#303133]">3707003500880000214</td>
+                                    <td class="px-4 py-4 text-[#303133]">常住人口基本信息</td>
+                                    <td class="px-4 py-4 text-left text-[#606266] overflow-hidden"><div class="truncate w-full" title="电子档案管理系统、政务数据平台、信用服务平台">电子档案管理系统、政务数据平台、信用服务平台</div></td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2">
+                                            <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                                            <span class="text-red-600 text-sm">已退回</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-left text-[#606266] whitespace-nowrap">2023-07-03 14:25:57</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2 whitespace-nowrap">
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm" onclick="openCatalogDetail(this)">查看</a>
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm">编辑</a>
+                                            <a href="#" class="text-red-500 hover:text-red-600 text-sm">删除</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 text-[#303133]">5</td>
+                                    <td class="px-4 py-4 text-[#303133]">3707003500880000215</td>
+                                    <td class="px-4 py-4 text-[#303133]">电子证照信息</td>
+                                    <td class="px-4 py-4 text-left text-[#606266] overflow-hidden"><div class="truncate w-full" title="—">—</div></td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2">
+                                            <span class="w-2 h-2 bg-gray-300 rounded-full"></span>
+                                            <span class="text-gray-500 text-sm">草稿</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-left text-[#606266] whitespace-nowrap">2023-07-03 14:25:57</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2 whitespace-nowrap">
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm" onclick="openCatalogDetail(this)">查看</a>
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm">编辑</a>
+                                            <a href="#" class="text-red-500 hover:text-red-600 text-sm">删除</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 text-[#303133]">6</td>
+                                    <td class="px-4 py-4 text-[#303133]">3707003500880000216</td>
+                                    <td class="px-4 py-4 text-[#303133]">社会信用信息</td>
+                                    <td class="px-4 py-4 text-left text-[#606266] overflow-hidden"><div class="truncate w-full" title="电子档案管理系统">电子档案管理系统</div></td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2">
+                                            <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                                            <span class="text-amber-600 text-sm">待审核</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-left text-[#606266] whitespace-nowrap">2023-07-03 14:25:57</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2 whitespace-nowrap">
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm" onclick="openCatalogDetail(this)">查看</a>
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm">撤回</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 text-[#303133]">7</td>
+                                    <td class="px-4 py-4 text-[#303133]">3707003500880000217</td>
+                                    <td class="px-4 py-4 text-[#303133]">空间地理基础信息</td>
+                                    <td class="px-4 py-4 text-left text-[#606266] overflow-hidden"><div class="truncate w-full" title="电子档案管理系统、政务数据平台">电子档案管理系统、政务数据平台</div></td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2">
+                                            <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                            <span class="text-green-600 text-sm">已通过</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-left text-[#606266] whitespace-nowrap">2023-07-03 14:25:57</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2 whitespace-nowrap">
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm" onclick="openCatalogDetail(this)">查看</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 text-[#303133]">8</td>
+                                    <td class="px-4 py-4 text-[#303133]">3707003500880000218</td>
+                                    <td class="px-4 py-4 text-[#303133]">法人基础信息</td>
+                                    <td class="px-4 py-4 text-left text-[#606266] overflow-hidden"><div class="truncate w-full" title="—">—</div></td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2">
+                                            <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                                            <span class="text-red-600 text-sm">已退回</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-left text-[#606266] whitespace-nowrap">2023-07-03 14:25:57</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2 whitespace-nowrap">
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm" onclick="openCatalogDetail(this)">查看</a>
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm">编辑</a>
+                                            <a href="#" class="text-red-500 hover:text-red-600 text-sm">删除</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 text-[#303133]">9</td>
+                                    <td class="px-4 py-4 text-[#303133]">3707003500880000219</td>
+                                    <td class="px-4 py-4 text-[#303133]">人口基础信息</td>
+                                    <td class="px-4 py-4 text-left text-[#606266] overflow-hidden"><div class="truncate w-full" title="电子档案管理系统">电子档案管理系统</div></td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2">
+                                            <span class="w-2 h-2 bg-gray-300 rounded-full"></span>
+                                            <span class="text-gray-500 text-sm">草稿</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-left text-[#606266] whitespace-nowrap">2023-07-03 14:25:57</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2 whitespace-nowrap">
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm" onclick="openCatalogDetail(this)">查看</a>
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm">编辑</a>
+                                            <a href="#" class="text-red-500 hover:text-red-600 text-sm">删除</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 text-[#303133]">10</td>
+                                    <td class="px-4 py-4 text-[#303133]">3707003500880000220</td>
+                                    <td class="px-4 py-4 text-[#303133]">行政区划边界数据</td>
+                                    <td class="px-4 py-4 text-left text-[#606266]">1</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2">
+                                            <span class="w-2 h-2 bg-gray-300 rounded-full"></span>
+                                            <span class="text-gray-500 text-sm">草稿</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 text-left text-[#606266] whitespace-nowrap">2023-07-03 14:25:57</td>
+                                    <td class="px-4 py-4 text-left">
+                                        <div class="flex items-center justify-start gap-2 whitespace-nowrap">
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm" onclick="openCatalogDetail(this)">查看</a>
+                                            <a href="#" class="text-[#194AD1] hover:text-[#143FB2] text-sm">编辑</a>
+                                            <a href="#" class="text-red-500 hover:text-red-600 text-sm">删除</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="mx-3 px-5 py-4 border-t border-gray-100 flex items-center justify-between">
+                        <div class="text-sm text-[#606266]">
+                            共 <span id="total-count" class="font-medium">21</span> 条
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-left text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">1</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">2</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-[#194AD1] bg-[#194AD1] text-white rounded">3</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-right text-sm"></i>
+                            </button>
+                            <select class="h-8 px-2 border border-gray-200 rounded text-sm outline-none focus:border-[#194AD1]">
+                                <option>10条/页</option>
+                                <option>20条/页</option>
+                                <option>50条/页</option>
+                                <option>100条/页</option>
+                            </select>
+                            <span class="text-sm text-[#606266]">跳至</span>
+                            <input type="text" class="w-16 h-8 px-2 border border-gray-200 rounded text-sm text-center outline-none focus:border-[#194AD1]">
+                            <span class="text-sm text-[#606266]">页</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <!-- 批量导入目录弹窗 -->
+    <!-- 目录详情抽屉 -->
+    <div id="drawer-overlay" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeDrawer()"></div>
+    <aside id="detail-drawer" class="fixed top-0 right-0 bottom-0 w-[900px] bg-white z-[90] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="h-14 flex items-center justify-between px-5 border-b border-gray-100 shrink-0">
+            <h3 class="font-semibold text-base text-[#303133]">目录详情</h3>
+            <button onclick="closeDrawer()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto">
+            <div class="px-5 py-4 border-b border-gray-100 bg-gray-50">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center">
+                            <i class="fa-solid fa-database text-[#194AD1] text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-[#303133]" id="d-name">--</h4>
+                            <div class="flex items-center gap-4 text-sm text-[#606266]">
+                                <span>数据资源目录代码：<span id="d-cat-code">--</span></span>
+                            </div>
+                            <div class="flex items-center gap-4 text-sm text-[#606266] mt-1">
+                                <span>所属部门：<span id="d-dept">--</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-[#606266]">
+                        <span id="d-status" class="inline-flex items-center px-2 py-0.5 rounded text-xs">--</span>
+                        <span>更新时间：<span id="d-time">--</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex border-b border-gray-100">
+                <button onclick="switchDrawerTab('info')" id="drawer-tab-info" class="px-6 py-3 font-medium text-sm text-[#194AD1] border-b-2 border-[#194AD1] cursor-pointer">数据资源目录信息</button>
+                <button onclick="switchDrawerTab('items')" id="drawer-tab-items" class="px-6 py-3 font-medium text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] cursor-pointer">信息项信息</button>
+                <button onclick="switchDrawerTab('records')" id="drawer-tab-records" class="px-6 py-3 font-medium text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] cursor-pointer">审批记录</button>
+            </div>
+
+            <div id="drawer-content-info" class="p-5">
+                <div class="font-medium text-[#303133] mb-4">基本信息</div>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">数据资源目录名称：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-name2">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">数据资源目录编码：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-code">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">数据资源目录摘要：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-summary">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">所属分类：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-category">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">来源系统：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-source">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">业务更新周期：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-biz-cycle">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">数据更新周期：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-data-cycle">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">目录展示范围：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-visibility">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">数据分级：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-security-level">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">一般数据分级：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-security-general">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">数据资源目录格式分类：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-format-category">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">数据资源目录格式类型：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-format-type">--</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="w-[180px] text-right text-[#606266]">备注：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-remark">--</span>
+                    </div>
+                </div>
+
+                <div class="font-medium text-[#303133] mt-6 mb-4 pt-5 border-t border-gray-200">数据资源目录提供方信息</div>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">所属部门：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-provider">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">联系人：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-contact">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">联系电话：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-phone">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="drawer-content-items" class="p-5 hidden">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-gray-50 text-[#606266]">
+                            <th class="px-4 py-3 text-left font-medium w-[70px]">序号</th>
+                            <th class="px-4 py-3 text-left font-medium">信息项名称</th>
+                            <th class="px-4 py-3 text-left font-medium w-[110px] whitespace-nowrap">是否脱敏</th>
+                            <th class="px-4 py-3 text-left font-medium">脱敏规则</th>
+                            <th class="px-4 py-3 text-left font-medium w-[130px] whitespace-nowrap">信息项类型</th>
+                            <th class="px-4 py-3 text-left font-medium w-[90px]">长度</th>
+                        </tr>
+                    </thead>
+                    <tbody id="d-items-body"></tbody>
+                </table>
+            </div>
+
+            <div id="drawer-content-records" class="p-5 hidden">
+                <div id="d-records" class="space-y-1"></div>
+            </div>
+        </div>
+    </aside>
+
+    <div id="importCatalogOverlay" class="fixed inset-0 bg-black/40 hidden z-[80]" onclick="closeImportModal()"></div>
+    <div id="importCatalogModal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] max-w-[calc(100vw-32px)] bg-white rounded-xl shadow-2xl z-[90] hidden">
+        <div class="h-14 px-6 flex items-center justify-between border-b border-gray-100">
+            <span class="text-[16px] font-bold text-[#303133]">批量导入</span>
+            <button onclick="closeImportModal()" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-[#194AD1] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="px-6 py-5">
+            <div class="flex justify-end mb-2">
+                <a href="#" onclick="return false;" class="text-sm text-[#194AD1] hover:opacity-80 transition-colors">目录导入模板</a>
+            </div>
+            <div class="border border-dashed border-gray-300 rounded-lg bg-gray-50/60 py-10 text-center cursor-pointer hover:border-[#194AD1] transition-colors" onclick="document.getElementById('import-catalog-file').click()">
+                <input type="file" id="import-catalog-file" class="hidden" accept=".xls,.xlsx" onchange="onImportFileSelected(this)">
+                <i class="fa-regular fa-envelope-open text-5xl text-[#4A90E2]"></i>
+                <div class="text-base text-[#303133] mt-4">点击或将文件拖拽到这里上传</div>
+                <div class="text-sm text-[#909399] mt-1.5">支持扩展名：.xls .xlsx</div>
+            </div>
+            <div id="import-catalog-file-name" class="text-sm text-[#606266] mt-2 hidden"></div>
+        </div>
+        <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+            <button onclick="closeImportModal()" class="px-5 py-1.5 border border-gray-300 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+            <button onclick="confirmImport()" class="px-5 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">确定导入</button>
+        </div>
+    </div>
+
+    <script>
+        function openImportModal() {
+            document.getElementById('import-catalog-file').value = '';
+            document.getElementById('import-catalog-file-name').classList.add('hidden');
+            document.getElementById('importCatalogOverlay').classList.remove('hidden');
+            document.getElementById('importCatalogModal').classList.remove('hidden');
+        }
+
+        function closeImportModal() {
+            document.getElementById('importCatalogOverlay').classList.add('hidden');
+            document.getElementById('importCatalogModal').classList.add('hidden');
+        }
+
+        function onImportFileSelected(input) {
+            const file = input.files && input.files[0];
+            const tip = document.getElementById('import-catalog-file-name');
+            if (!file) {
+                tip.classList.add('hidden');
+                return;
+            }
+            tip.textContent = '已选择：' + file.name;
+            tip.classList.remove('hidden');
+        }
+
+        function confirmImport() {
+            const input = document.getElementById('import-catalog-file');
+            if (!input.files || !input.files.length) {
+                alert('请先选择需要导入的文件');
+                return;
+            }
+            alert('导入成功');
+            closeImportModal();
+        }
+
+        let statusFilter = '';
+
+        function toggleStatusMenu(event) {
+            event.stopPropagation();
+            document.getElementById('status-filter-menu').classList.toggle('hidden');
+        }
+
+        function pickStatus(value) {
+            statusFilter = value;
+            document.getElementById('status-filter-menu').classList.add('hidden');
+            let visible = 0;
+            document.querySelectorAll('#catalog-body tr').forEach(row => {
+                const show = !statusFilter || row.textContent.includes(statusFilter);
+                row.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            document.getElementById('total-count').textContent = statusFilter ? visible : 21;
+        }
+
+        document.addEventListener('click', () => {
+            document.getElementById('status-filter-menu').classList.add('hidden');
+        });
+    </script>
+
+    <!-- 通用页面标注工具栏（自动注入，每页可复用） -->
+
+
+
+<!-- Prototype Annotator runtime -->
+<script>
+window.PROTOTYPE_ANNOTATOR_CONFIG = Object.assign({}, window.PROTOTYPE_ANNOTATOR_CONFIG || {}, { dataUrl: "./prototype-annotator/annotations.json" });
+</script>
+<link rel="stylesheet" href="./prototype-annotator/runtime/prototype-annotator.css">
+<script id="prototype-annotations-data" type="application/json">
+{"_snapshotGeneratedAt": 1787908662188,
+  "version": 1,
+  "pages": [
+    {
+      "pageKey": "P11",
+      "title": "数据服务平台 - 目录编制",
+      "path": "catalog_manage.html",
+      "route": "/catalog_manage.html"
+    }
+  ],
+  "surfaces": [],
+  "annotations": [],
+  "project": {
+    "id": "prototype",
+    "name": "数据服务平台 - 门户首页",
+    "source": "inline"
+  },
+  "productProfile": {
+    "productName": "数据服务平台 20 yiyun",
+    "productType": "ai_enterprise_app",
+    "productForms": [
+      "B端应用",
+      "AI产品",
+      "数据产品",
+      "SaaS产品",
+      "内容/工具产品"
+    ],
+    "primaryUsers": [
+      "业务用户"
+    ],
+    "annotationMode": "standard",
+    "enabledAnnotationTypes": [
+      "P",
+      "E",
+      "C",
+      "A",
+      "J",
+      "S",
+      "R",
+      "PERM",
+      "DATA",
+      "AI",
+      "PROMPT",
+      "CTX",
+      "HITL",
+      "FALLBACK",
+      "METRIC",
+      "SOURCE",
+      "FILTER",
+      "REFRESH",
+      "DRILL",
+      "ROLE",
+      "PLAN",
+      "TENANT",
+      "CONTENT",
+      "PUBLISH",
+      "MOD",
+      "REC",
+      "TRACK"
+    ],
+    "inferred": true
+  },
+  "audienceMode": "product-review",
+  "productContext": {
+    "productName": "数据服务平台 20 yiyun",
+    "productType": "ai_enterprise_app",
+    "productForms": [
+      "B端应用",
+      "AI产品"
+    ],
+    "primaryUsers": [
+      "业务用户"
+    ],
+    "enabledAnnotationTypes": [
+      "P",
+      "E",
+      "C",
+      "A",
+      "J",
+      "S",
+      "R",
+      "PERM",
+      "DATA",
+      "AI",
+      "PROMPT",
+      "CTX",
+      "HITL",
+      "FALLBACK"
+    ],
+    "roles": [],
+    "coreObjects": [],
+    "coreFlows": [],
+    "pages": [
+      {
+        "pageKey": "P01",
+        "pageName": "_app_test",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「_app_test」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P02",
+        "pageName": "_flow_test",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「_flow_test」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P03",
+        "pageName": "添加弹窗组件 - 占位",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「添加弹窗组件 - 占位」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P04",
+        "pageName": "数据服务平台 - 工作台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 工作台」相关的业务操作。",
+        "primaryTasks": [
+          "5 目录发布审核",
+          "2 需求审核"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P05",
+        "pageName": "数据服务平台 - 告警消息",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 告警消息」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择",
+          "10 条/页",
+          "序号 任务名称 告警底座 消息内容 告警时间 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P06",
+        "pageName": "数据服务平台 - 已申请数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已申请数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 接口 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 资源所属方 资源申请…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P07",
+        "pageName": "数据服务平台 - 已授权数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已授权数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 接口 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 资源所属方 资源申请…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P08",
+        "pageName": "数据服务平台 - 能力封装申请",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 能力封装申请」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 \\u6761/\\u9875",
+          "序号 模型名称 任务名称 关联接口名称 状态 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P09",
+        "pageName": "数据服务平台 - 目录编制",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录编制」相关的业务操作。",
+        "primaryTasks": [
+          "以概况政务数据资源目录内容的标题和“信息”字样…",
+          "请选择 经济建设 教育科技 社会保障 医疗卫生…",
+          "请选择 人口基础信息 法人基础信息 空间地理基…",
+          "has-license",
+          "请选择 政务服务 市场监管 公共安全 城市治理…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P10",
+        "pageName": "数据服务平台 - 目录审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 人民出版社有限公司 xx市民政局 xx…",
+          "序号 数据资源目录代码 数据资源名称 数据资源…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P11",
+        "pageName": "数据服务平台 - 目录编制",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录编制」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10条/页 20条/页 50条/页 100条/页",
+          "序号 数据资源目录代码 数据资源目录名称 是否登记 关联应用系统…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P12",
+        "pageName": "数据服务平台 - 数据模型",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据模型」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 数据模型名称 数据模型描述 数据资源提供…",
+          "连接状态"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P13",
+        "pageName": "数据服务平台 - 场景配置",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景配置」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 场景名称 数据目录数 状态 更新时间 操作",
+          "选择 目录名称 服务类型 所属单位"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P14",
+        "pageName": "数据服务平台 - 数据篮",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据篮」相关的业务操作。",
+        "primaryTasks": [
+          "需求级别 需求目录 需求服务 服务类型 数据提…",
+          "序号 附件名称 附件类型 上传人 所属数据 说…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P15",
+        "pageName": "数据服务平台 - 已申请数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已申请数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P16",
+        "pageName": "数据服务平台 - 数据申请审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据申请审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P17",
+        "pageName": "数据服务平台 - 资源续期工单",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源续期工单」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 目录名称 服务名称 服务类型 数据申请方…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P18",
+        "pageName": "数据服务平台 - 资源续期审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源续期审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 目录名称 服务名称 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P19",
+        "pageName": "数据服务平台 - 需求受理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 需求受理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 需求场景 需求类型 需求目录 需求服务 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P20",
+        "pageName": "数据服务平台 - 帮助中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 帮助中心」相关的业务操作。",
+        "primaryTasks": [
+          "查看解答\u003e\u003e",
+          "请输入",
+          "10 条/页"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P21",
+        "pageName": "数据服务平台 - 门户首页",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 门户首页」相关的业务操作。",
+        "primaryTasks": [
+          "01 2026-08 数据服务平台 3.0 版…",
+          "28 2026-07 智能问答助手升级：支持自…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P22",
+        "pageName": "数据服务平台 - 监控看板",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 监控看板」相关的业务操作。",
+        "primaryTasks": [
+          "今日 本周 本月 本季度"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P23",
+        "pageName": "数据服务平台 - 供给服务监控",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 供给服务监控」相关的业务操作。",
+        "primaryTasks": [
+          "请输入服务名称",
+          "请选择 市民政局 市公安局 市市场监管局 市卫…",
+          "序号 服务名称 所属部门 更新时间 操作 1 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P24",
+        "pageName": "数据服务平台 - 我的消息",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 我的消息」相关的业务操作。",
+        "primaryTasks": [
+          "10 条/页",
+          "序号 消息 审批结果 发送时间 操作 1 【进…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P25",
+        "pageName": "数据服务平台 - 异议受理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 异议受理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 资源申请 其他",
+          "10条/页 20条/页 50条/页",
+          "异议标题 异议对象 服务名称 异议提出单位 创…",
+          "异议标题 异议对象 服务名称 异议提出单位 受…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P26",
+        "pageName": "数据服务平台 - 在线开发",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 在线开发」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P27",
+        "pageName": "数据服务平台 - 应用中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 应用中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索应用名称..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P28",
+        "pageName": "应用详情 - 数据服务平台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「应用详情 - 数据服务平台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P29",
+        "pageName": "数据服务平台 - 数据中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据中心」相关的业务操作。",
+        "primaryTasks": [
+          "请输入关键词搜索数据目录...",
+          "税务登记信息 有条件共享 有条件开放 提供机构…",
+          "电子证照信息 无条件共享 无条件开放 提供机构…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P30",
+        "pageName": "数据服务平台 - 数据详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据详情」相关的业务操作。",
+        "primaryTasks": [
+          "字段名称 字段描述 类型 是否必填 enter…",
+          "字段名称 字段描述 字段类型 字段长度 是否主…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P31",
+        "pageName": "数据服务平台 - 材料中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 材料中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索材料名称...",
+          "最新发布 下载量 名称"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P32",
+        "pageName": "数据服务平台 - 场景中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索场景名称...",
+          "政务服务 婚姻登记查询 提供婚姻登记信息查询服…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P33",
+        "pageName": "数据服务平台 - 场景详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景详情」相关的业务操作。",
+        "primaryTasks": [
+          "搜索数据资源..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P34",
+        "pageName": "数据服务平台 - 工作动态",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 工作动态」相关的业务操作。",
+        "primaryTasks": [
+          "搜索动态标题..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P35",
+        "pageName": "数据服务平台 - 配额申请工单",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 配额申请工单」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 条/页 20 条/页 50 条/页",
+          "序号 部门名称 申请时间 状态 操作 1 数据…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P36",
+        "pageName": "数据服务平台 - 配额分配审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 配额分配审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 条/页",
+          "序号 部门名称 申请时间 操作 1 数据要素事…",
+          "序号 部门名称 审核结果 已分配 已驳回 确定…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P37",
+        "pageName": "数据服务平台 - 数据超市",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据超市」相关的业务操作。",
+        "primaryTasks": [
+          "搜索",
+          "请输入关键词"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P38",
+        "pageName": "数据服务平台 - 资源详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源详情」相关的业务操作。",
+        "primaryTasks": [
+          "序号 字段名称 字段类型 字段描述 1 id …",
+          "id ip type create_by up…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P39",
+        "pageName": "数据服务平台 - 资源详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源详情」相关的业务操作。",
+        "primaryTasks": [
+          "序号 名称 描述 1 creditCode 统…",
+          "错误代码"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P40",
+        "pageName": "数据服务平台 - 新增场景",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 新增场景」相关的业务操作。",
+        "primaryTasks": [
+          "请输入场景名称",
+          "请输入图标名称，如 fa-building",
+          "请选择所属领域 一码一表 智慧治理 民生保障 …",
+          "目录名称 / 所属部门",
+          "选择框 目录名称 服务类型 所属单位 发布时间…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P41",
+        "pageName": "数据服务平台 - 场景管理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景管理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 已关联 未关联",
+          "10 条/页"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P42",
+        "pageName": "数据服务平台 - 服务交付",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务交付」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 服务名称 接口来源 数据资源目录名称 数…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P43",
+        "pageName": "数据服务平台 - 服务交付",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务交付」相关的业务操作。",
+        "primaryTasks": [
+          "service-type",
+          "请输入",
+          "行政复议主表信息接口服务",
+          "api-type",
+          "return-type"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P44",
+        "pageName": "数据服务平台 - 服务注册",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务注册」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 接口 库表 文件",
+          "序号 服务名称 服务类型 数据资源目录名称 业…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P45",
+        "pageName": "数据服务平台 - 服务注册新增",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务注册新增」相关的业务操作。",
+        "primaryTasks": [
+          "请输入目录名称",
+          "请输入",
+          "service-type",
+          "api-source",
+          "请选择"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P46",
+        "pageName": "智能问答助手 - 数据服务平台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「智能问答助手 - 数据服务平台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P47",
+        "pageName": "数据服务平台 - SQL开发",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - SQL开发」相关的业务操作。",
+        "primaryTasks": [
+          "运行SQL",
+          "enterprise_name credit_…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P48",
+        "pageName": "数据服务平台 - 运营看板",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 运营看板」相关的业务操作。",
+        "primaryTasks": [
+          "本月 上月 本季度 本年度",
+          "全部 市直部门 区县",
+          "部门名称 目录总数 已挂接目录数 挂接率 无条…",
+          "部门/地市名称 资源总数 库表资源数 文件资源…",
+          "部门/地市名称 资源被申请次数 被申请资源数 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P49",
+        "pageName": "数据服务平台 - 任务详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 任务详情」相关的业务操作。",
+        "primaryTasks": [
+          "目录名称 服务名称 服务类型 授权开始时间 授…",
+          "资源名称 资源类型 更新时间 操作 企业标签接…",
+          "姓名 账号 电话 单位名称 张三 zhangs…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P50",
+        "pageName": "数据服务平台 - 开发工作台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 开发工作台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      }
+    ],
+    "generatedAt": "2026-08-13T07:42:38Z",
+    "sources": []
+  },
+  "_draftCreatedAt": 1786956443383
+}
+</script>
+<script src="./prototype-annotator/runtime/markdown-renderer.js"></script>
+<script src="./prototype-annotator/runtime/mermaid-loader.js"></script>
+<script src="./prototype-annotator/annotations-data.js"></script>
+<script src="./prototype-annotator/runtime/prototype-annotator.js?v=20260901c"></script>
+<!-- /Prototype Annotator runtime -->
+    <script>
+        const statusStyle = {
+            '草稿': 'text-gray-500 bg-gray-100',
+            '待审核': 'text-amber-600 bg-amber-50',
+            '已通过': 'text-green-600 bg-green-50',
+            '已退回': 'text-red-600 bg-red-50',
+            '已撤回': 'text-gray-500 bg-gray-100'
+        };
+
+        function switchDrawerTab(tab) {
+            ['info', 'items', 'records'].forEach(key => {
+                document.getElementById('drawer-tab-' + key).className = key === tab
+                    ? 'px-6 py-3 font-medium text-sm text-[#194AD1] border-b-2 border-[#194AD1] cursor-pointer'
+                    : 'px-6 py-3 font-medium text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] cursor-pointer';
+                document.getElementById('drawer-content-' + key).className = key === tab ? 'p-5' : 'p-5 hidden';
+            });
+        }
+
+        function closeDrawer() {
+            document.getElementById('drawer-overlay').classList.add('opacity-0', 'invisible');
+            document.getElementById('detail-drawer').classList.add('translate-x-full');
+        }
+
+        function buildItems(name) {
+            const base = name.replace(/信息$/, '') || name;
+            return [
+                { name: base + '编号', masked: '否', rule: '--', type: '字符型', length: '64' },
+                { name: base + '名称', masked: '否', rule: '--', type: '字符型', length: '200' },
+                { name: '当事人证件号码', masked: '是', rule: '保留前 6 位与后 4 位', type: '字符型', length: '18' },
+                { name: '更新时间', masked: '否', rule: '--', type: '日期时间型', length: '--' }
+            ];
+        }
+
+        function renderRecords(status, time) {
+            const steps = [{ title: '提交审核', desc: '申请人：yiyun', time: time.replace(/:\d{2}$/, ':12'), color: 'bg-blue-500' }];
+            if (status === '草稿') {
+                steps.splice(0, steps.length);
+                steps.push({ title: '保存草稿', desc: '创建人：yiyun', time: time, color: 'bg-gray-400' });
+            } else if (status === '待审核') {
+                steps.push({ title: '待审核', desc: '等待市大数据局审核', time: '--', color: 'bg-amber-500' });
+            } else if (status === '已通过') {
+                steps.push({ title: '审核通过', desc: '审批人：市大数据局 李强', time: time.replace(/:\d{2}$/, ':58'), color: 'bg-green-500' });
+            } else if (status === '已退回') {
+                steps.push({ title: '审核退回', desc: '退回原因：目录摘要描述不完整，请补充后重新提交', time: time.replace(/:\d{2}$/, ':36'), color: 'bg-red-500' });
+            } else if (status === '已撤回') {
+                steps.push({ title: '申请人撤回', desc: '申请人主动撤回本次申请', time: time.replace(/:\d{2}$/, ':36'), color: 'bg-gray-400' });
+            }
+            document.getElementById('d-records').innerHTML = steps.map((step, index) => `
+                <div class="flex gap-3">
+                    <div class="flex flex-col items-center">
+                        <span class="w-2.5 h-2.5 ${step.color} rounded-full mt-1.5"></span>
+                        <span class="flex-1 w-px bg-gray-200 ${index === steps.length - 1 ? 'hidden' : ''}"></span>
+                    </div>
+                    <div class="pb-4">
+                        <div class="text-[#303133] font-medium">${step.title}</div>
+                        <div class="text-[#606266] mt-1">${step.desc}</div>
+                        <div class="text-[#909399] text-[13px] mt-1">${step.time}</div>
+                    </div>
+                </div>`).join('');
+        }
+
+        function openCatalogDetail(link) {
+            const row = link.closest('tr');
+            if (!row) return;
+            const cells = row.querySelectorAll('td');
+            const code = cells[1].textContent.trim();
+            const name = cells[2].textContent.trim() || '未命名目录';
+            const status = cells[4].textContent.trim();
+            const time = cells[5].textContent.trim();
+            document.getElementById('d-name').textContent = name;
+            document.getElementById('d-name2').textContent = name;
+            document.getElementById('d-cat-code').textContent = code;
+            document.getElementById('d-code').textContent = code;
+            document.getElementById('d-dept').textContent = '市大数据局';
+            document.getElementById('d-time').textContent = time;
+            const statusEl = document.getElementById('d-status');
+            statusEl.textContent = status;
+            statusEl.className = 'inline-flex items-center px-2 py-0.5 rounded text-xs ' + (statusStyle[status] || 'text-[#606266] bg-gray-100');
+            document.getElementById('d-summary').textContent = '包含' + name.replace(/信息$/, '') + '相关的基础数据项与更新说明。';
+            document.getElementById('d-category').textContent = '社会民生';
+            document.getElementById('d-source').textContent = '政务数据平台';
+            document.getElementById('d-biz-cycle').textContent = '实时';
+            document.getElementById('d-data-cycle').textContent = '每日';
+            document.getElementById('d-visibility').textContent = '企业内跨部门可见';
+            document.getElementById('d-security-level').textContent = '一般数据';
+            document.getElementById('d-security-general').textContent = '2级（内部级）';
+            document.getElementById('d-format-category').textContent = '结构化数据';
+            document.getElementById('d-format-type').textContent = '数据库';
+            document.getElementById('d-remark').textContent = '数据来源市大数据局，按月与人社、税务部门核对。';
+            document.getElementById('d-provider').textContent = '市大数据局';
+            document.getElementById('d-contact').textContent = '张伟';
+            document.getElementById('d-phone').textContent = '15589779987';
+            document.getElementById('d-items-body').innerHTML = buildItems(name).map((item, index) => `
+                <tr class="border-b border-gray-100">
+                    <td class="px-4 py-3 text-[#606266]">${index + 1}</td>
+                    <td class="px-4 py-3 text-[#303133]">${item.name}</td>
+                    <td class="px-4 py-3 text-[#606266]">${item.masked}</td>
+                    <td class="px-4 py-3 text-[#606266]">${item.rule}</td>
+                    <td class="px-4 py-3 text-[#606266] whitespace-nowrap">${item.type}</td>
+                    <td class="px-4 py-3 text-[#606266]">${item.length}</td>
+                </tr>`).join('');
+            renderRecords(status, time);
+            switchDrawerTab('info');
+            document.getElementById('drawer-overlay').classList.remove('opacity-0', 'invisible');
+            document.getElementById('detail-drawer').classList.remove('translate-x-full');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 盘点资源处置</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>数据资源管理</span>
+                <span class="text-gray-300">/</span>
+                <span>数据资源盘点</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">盘点资源处置</span>
+            </div>
+
+            <div class="flex-1 p-3 flex flex-col gap-2 overflow-y-auto">
+                <div class="flex border-b border-gray-200 bg-white px-6 pt-2 rounded-t-lg">
+                    <div id="tab-pending" class="pb-3 px-4 text-[#194AD1] border-b-2 border-[#194AD1] font-medium cursor-pointer text-[14px]" onclick="switchTab('pending')">待处置</div>
+                    <div id="tab-done" class="pb-3 px-4 text-[#606266] hover:text-[#194AD1] cursor-pointer transition-colors text-[14px]" onclick="switchTab('done')">已处置</div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] py-3 px-5 shrink-0">
+                    <div class="flex items-center gap-6 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">盘点名称：</label>
+                            <input type="text" id="search-inventory" placeholder="请输入" class="w-[220px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">数据资源目录名称：</label>
+                            <input type="text" id="search-catalog" placeholder="请输入" class="w-[240px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <button onclick="resetSearch()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right text-xs"></i>
+                                重置
+                            </button>
+                            <button onclick="render()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-search text-xs"></i>
+                                查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col">
+                    <div class="mx-3 px-0 py-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+                        <h2 id="list-title" class="text-[16px] font-bold text-[#303133]">盘点待处置列表</h2>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="刷新" onclick="render()">
+                                <i class="fa-solid fa-rotate-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-auto px-3">
+                        <table class="w-full text-sm table-fixed">
+                            <thead>
+                                <tr class="bg-gray-50 whitespace-nowrap">
+                                    <th class="w-[56px] px-4 py-3 text-left font-medium text-[#606266]">序号</th>
+                                    <th class="px-4 py-3 text-left font-medium text-[#606266]">盘点名称</th>
+                                    <th class="w-[180px] px-4 py-3 text-left font-medium text-[#606266]">数据资源目录名称</th>
+                                    <th class="w-[150px] px-4 py-3 text-left font-medium text-[#606266]">核对结论</th>
+                                    <th class="w-[110px] px-4 py-3 text-left font-medium text-[#606266]">所属部门</th>
+                                    <th class="w-[96px] px-4 py-3 text-left font-medium text-[#606266]">盘点人员</th>
+                                    <th class="w-[150px] px-4 py-3 text-left font-medium text-[#606266]">创建时间</th>
+                                    <th class="w-[176px] px-4 py-3 text-left font-medium text-[#606266]">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="mx-3 px-4 py-4 border-t border-gray-100 flex items-center justify-between shrink-0">
+                        <div class="text-sm text-[#606266]">共 <span class="font-medium" id="total-count">0</span> 条</div>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-left text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-[#194AD1] bg-[#194AD1] text-white rounded text-sm">1</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 处置弹窗 -->
+    <div id="dispose-modal" class="hidden fixed inset-0 z-[100]">
+        <div class="absolute inset-0 bg-black/30" onclick="closeDisposeModal()"></div>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] max-w-[94vw] bg-white rounded-lg shadow-2xl">
+            <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between">
+                <h3 id="dispose-title" class="font-semibold text-base text-[#303133]">资源处置</h3>
+                <button onclick="closeDisposeModal()" class="w-8 h-8 flex items-center justify-center rounded-full text-[#909399] hover:bg-gray-100 hover:text-[#606266] transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="px-6 py-5 space-y-4 text-sm">
+                <div class="grid grid-cols-2 gap-x-6 gap-y-3">
+                    <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">盘点名称：</span><span id="m-inventory" class="text-[#303133]"></span></div>
+                    <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">核对结论：</span><span id="m-conclusion" class="text-[#606266]"></span></div>
+                    <div class="flex gap-2 col-span-2"><span class="text-[#909399] w-[104px] shrink-0">数据资源目录：</span><span id="m-catalog" class="text-[#606266]"></span></div>
+                    <div class="flex gap-2 col-span-2"><span class="text-[#909399] w-[104px] shrink-0">问题描述：</span><span id="m-problem" class="text-[#606266]"></span></div>
+                </div>
+                <div id="dispose-form" class="space-y-4 pt-4 border-t border-gray-100">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[#909399] w-[104px] shrink-0 text-right">处置方式：</span>
+                        <span id="m-action" class="text-[#303133]"></span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <label class="w-[104px] shrink-0 text-right text-[#606266] pt-1.5"><span class="text-red-500">*</span> 处置说明</label>
+                        <textarea id="dispose-desc" rows="4" placeholder="请输入处置说明" class="flex-1 px-3 py-2 border border-gray-200 rounded-md outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all resize-none"></textarea>
+                    </div>
+                </div>
+                <div id="dispose-result" class="hidden pt-4 border-t border-gray-100 space-y-3">
+                    <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">处置方式：</span><span id="m-way" class="text-[#606266]"></span></div>
+                    <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">处置说明：</span><span id="m-desc" class="text-[#606266]"></span></div>
+                    <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">处置人：</span><span id="m-operator" class="text-[#606266]"></span></div>
+                    <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">处置时间：</span><span id="m-time" class="text-[#606266]"></span></div>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+                <button id="dispose-cancel" onclick="closeDisposeModal()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+                <button id="dispose-submit" onclick="submitDispose()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关闭处置弹窗 -->
+    <div id="close-modal" class="hidden fixed inset-0 z-[100]">
+        <div class="absolute inset-0 bg-black/30" onclick="closeCloseModal()"></div>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] max-w-[94vw] bg-white rounded-lg shadow-2xl">
+            <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="font-semibold text-base text-[#303133]">关闭处置</h3>
+                <button onclick="closeCloseModal()" class="w-8 h-8 flex items-center justify-center rounded-full text-[#909399] hover:bg-gray-100 hover:text-[#606266] transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="px-6 py-5 space-y-4 text-sm">
+                <div class="space-y-3">
+                    <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">盘点名称：</span><span id="c-inventory" class="text-[#303133] break-all"></span></div>
+                    <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">数据资源目录：</span><span id="c-catalog" class="text-[#606266] break-all"></span></div>
+                    <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">核对结论：</span><span id="c-conclusion" class="text-[#606266]"></span></div>
+                </div>
+                <div class="flex items-start gap-3 pt-4 border-t border-gray-100">
+                    <span class="text-[#909399] w-[104px] shrink-0 text-right pt-1.5">关闭结果：</span>
+                    <div class="flex-1 space-y-2">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="close-result" value="已整改" class="accent-[#194AD1]">
+                            <span class="text-[#303133]">已整改</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="close-result" value="核实后无需整改" class="accent-[#194AD1]">
+                            <span class="text-[#303133]">核实后无需整改</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+                <button onclick="closeCloseModal()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+                <button onclick="confirmCloseDispose()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tableData = [
+            { id: 1, inventory: '2026年第二季度公共数据资源盘点', catalog: '行政复议主表信息', conclusion: '目录信息有差异', problem: '目录登记 12 个信息项，实际仅采集到 9 个，受理日期等 3 项存在差异。', dept: '市司法局', staff: '刘洋', time: '2026-04-19 15:30:01', status: '待处置', way: '', desc: '', operator: '', doneTime: '' },
+            { id: 4, inventory: '2026年第一季度政务服务数据盘点', catalog: '行政处罚基本信息', conclusion: '发现未登记资源', problem: '探查发现 2 张数据表未在资源目录中登记，需生成目录草稿。', dept: '市大数据局', staff: '周婷', time: '2026-03-22 10:12:33', status: '待处置', way: '', desc: '', operator: '', doneTime: '' },
+            { id: 8, inventory: '2026年第二季度公共数据资源盘点', catalog: '电子证照信息', conclusion: '资源已停用', problem: '该资源已停用，但仍保留在场景授权范围内，需发起下架。', dept: '市大数据局', staff: '周婷', time: '2026-04-19 15:02:41', status: '待处置', way: '', desc: '', operator: '', doneTime: '' },
+            { id: 5, inventory: '2026年第一季度政务服务数据盘点', catalog: '先行化解信息', conclusion: '目录信息有差异', problem: '文件类资源仅有 2 个年度压缩包，缺少 2021 年度数据。', dept: '市司法局', staff: '李强', time: '2026-03-20 09:05:47', status: '已处置', way: '发起变更', desc: '已补传 2021 年度数据文件并提交目录变更工单。', operator: 'admin', doneTime: '2026-03-25 14:20:10' },
+            { id: 6, inventory: '2026年第一季度政务服务数据盘点', catalog: '行政复议被申请人信息', conclusion: '发现未登记资源', problem: '被申请人信息未建立对应资源目录。', dept: '市司法局', staff: '李强', time: '2026-03-18 16:41:02', status: '已处置', way: '生成目录草稿', desc: '已生成目录草稿并交由市司法局补充完善。', operator: 'admin', doneTime: '2026-03-21 10:32:55' },
+            { id: 7, inventory: '2026年第一季度政务服务数据盘点', catalog: '生态环境监测信息', conclusion: '资源已停用', problem: '监测数据表长期未更新，已无业务使用。', dept: '市生态环境局', staff: '周婷', time: '2026-03-15 11:08:19', status: '已处置', way: '发起下架', desc: '确认无业务调用后，已提交下架申请并通知提供方。', operator: 'admin', doneTime: '2026-03-19 15:47:26' }
+        ];
+
+        const conclusionStyle = {
+            '发现未登记资源': 'text-[#194AD1] bg-[#ECF2FF]',
+            '目录信息有差异': 'text-[#E6A23C] bg-[#FDF6EC]',
+            '资源已停用': 'text-[#F56C6C] bg-[#FEF0F0]'
+        };
+
+        const actionByConclusion = {
+            '发现未登记资源': '生成目录草稿',
+            '目录信息有差异': '发起变更',
+            '资源已停用': '发起下架'
+        };
+
+
+        let currentTab = 'pending';
+        let currentId = null;
+        let currentAction = '';
+        let readOnly = false;
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('tab-pending').className = tab === 'pending'
+                ? 'pb-3 px-4 text-[#194AD1] border-b-2 border-[#194AD1] font-medium cursor-pointer text-[14px]'
+                : 'pb-3 px-4 text-[#606266] hover:text-[#194AD1] cursor-pointer transition-colors text-[14px]';
+            document.getElementById('tab-done').className = tab === 'done'
+                ? 'pb-3 px-4 text-[#194AD1] border-b-2 border-[#194AD1] font-medium cursor-pointer text-[14px]'
+                : 'pb-3 px-4 text-[#606266] hover:text-[#194AD1] cursor-pointer transition-colors text-[14px]';
+            document.getElementById('list-title').textContent = tab === 'pending' ? '盘点待处置列表' : '盘点已处置列表';
+            render();
+        }
+
+        function filtered() {
+            const inventory = document.getElementById('search-inventory').value.trim();
+            const catalog = document.getElementById('search-catalog').value.trim();
+            const status = currentTab === 'pending' ? '待处置' : '已处置';
+            return tableData.filter(row =>
+                row.status === status &&
+                (!inventory || row.inventory.includes(inventory)) &&
+                (!catalog || row.catalog.includes(catalog)));
+        }
+
+        function render() {
+            const list = filtered();
+            const body = document.getElementById('table-body');
+            body.innerHTML = list.length ? list.map((row, index) => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="px-4 py-4 text-[#606266]">${index + 1}</td>
+                    <td class="px-4 py-4 text-[#303133] truncate" title="${row.inventory}">${row.inventory}</td>
+                    <td class="px-4 py-4 text-[#606266] truncate" title="${row.catalog}">${row.catalog}</td>
+                    <td class="px-4 py-4">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[13px] whitespace-nowrap ${conclusionStyle[row.conclusion] || 'text-[#606266] bg-gray-100'}">${row.conclusion}</span>
+                    </td>
+                    <td class="px-4 py-4 text-[#606266] truncate" title="${row.dept}">${row.dept}</td>
+                    <td class="px-4 py-4 text-[#606266] whitespace-nowrap">${row.staff}</td>
+                    <td class="px-4 py-4 text-[#606266] whitespace-nowrap">${row.time}</td>
+                    <td class="px-4 py-4 whitespace-nowrap">
+                        <button onclick="openDispose(${row.id}, 'view')" class="text-[#194AD1] hover:text-[#143FB2] mr-3">查看</button>
+                        ${row.status === '待处置' && actionByConclusion[row.conclusion]
+                            ? `<button onclick="openDispose(${row.id}, '${actionByConclusion[row.conclusion]}')" class="text-[#194AD1] hover:text-[#143FB2] mr-3">${actionByConclusion[row.conclusion]}</button>`
+                            : ''}
+                        ${row.status === '待处置' ? `<button onclick="openCloseDispose(${row.id})" class="text-[#194AD1] hover:text-[#143FB2]">关闭处置</button>` : ''}
+                    </td>
+                </tr>`).join('') : '<tr><td colspan="8" class="py-16 text-center text-[#909399]">暂无数据</td></tr>';
+            document.getElementById('total-count').textContent = list.length;
+        }
+
+        function resetSearch() {
+            document.getElementById('search-inventory').value = '';
+            document.getElementById('search-catalog').value = '';
+            render();
+        }
+
+        function openDispose(id, action) {
+            const row = tableData.find(item => item.id === id);
+            if (!row) return;
+            currentId = id;
+            currentAction = action === 'view' || !action ? '' : action;
+            readOnly = row.status !== '待处置' || !currentAction;
+            document.getElementById('dispose-title').textContent = readOnly ? '处置详情' : currentAction;
+            document.getElementById('m-inventory').textContent = row.inventory;
+            document.getElementById('m-catalog').textContent = row.catalog;
+            document.getElementById('m-conclusion').textContent = row.conclusion;
+            document.getElementById('m-problem').textContent = row.problem;
+            document.getElementById('dispose-form').classList.toggle('hidden', readOnly);
+            document.getElementById('dispose-result').classList.toggle('hidden', !readOnly);
+            document.getElementById('dispose-submit').classList.toggle('hidden', readOnly);
+            document.getElementById('dispose-cancel').textContent = readOnly ? '关闭' : '取消';
+            if (readOnly) {
+                document.getElementById('m-way').textContent = row.way || '—';
+                document.getElementById('m-desc').textContent = row.desc || '—';
+                document.getElementById('m-operator').textContent = row.operator || '—';
+                document.getElementById('m-time').textContent = row.doneTime || '—';
+            } else {
+                document.getElementById('m-action').textContent = currentAction;
+                document.getElementById('dispose-desc').value = '';
+            }
+            document.getElementById('dispose-modal').classList.remove('hidden');
+        }
+
+        function closeDisposeModal() {
+            document.getElementById('dispose-modal').classList.add('hidden');
+        }
+
+        function openCloseDispose(id) {
+            const row = tableData.find(item => item.id === id);
+            if (!row) return;
+            currentId = id;
+            document.getElementById('c-inventory').textContent = row.inventory;
+            document.getElementById('c-catalog').textContent = row.catalog;
+            document.getElementById('c-conclusion').textContent = row.conclusion;
+            for (const radio of document.querySelectorAll('input[name="close-result"]')) radio.checked = false;
+            document.getElementById('close-modal').classList.remove('hidden');
+        }
+
+        function closeCloseModal() {
+            document.getElementById('close-modal').classList.add('hidden');
+        }
+
+        function confirmCloseDispose() {
+            const row = tableData.find(item => item.id === currentId);
+            if (!row) return;
+            const result = document.querySelector('input[name="close-result"]:checked');
+            if (!result) { showToast('请选择关闭结果'); return; }
+            const date = new Date();
+            const pad = value => String(value).padStart(2, '0');
+            row.way = '关闭处置';
+            row.desc = '关闭结果：' + result.value;
+            row.operator = 'admin';
+            row.status = '已处置';
+            row.doneTime = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+            closeCloseModal();
+            render();
+            showToast('已关闭处置，转入已处置');
+        }
+
+        function submitDispose() {
+            const row = tableData.find(item => item.id === currentId);
+            if (!row) return;
+            const desc = document.getElementById('dispose-desc').value.trim();
+            if (!desc) { showToast('请填写处置说明'); return; }
+            const date = new Date();
+            const pad = value => String(value).padStart(2, '0');
+            row.way = currentAction;
+            row.desc = desc;
+            row.operator = 'admin';
+            row.status = '已处置';
+            row.doneTime = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+            closeDisposeModal();
+            render();
+            showToast('处置完成，已转入已处置');
+        }
+
+        function showToast(message) {
+            let toast = document.getElementById('page-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'page-toast';
+                toast.className = 'fixed top-6 left-1/2 -translate-x-1/2 z-[200] px-5 py-2.5 rounded-lg shadow-xl text-white text-sm bg-gradient-to-r from-[#194AD1] to-[#0d6efd] opacity-0 -translate-y-5 transition-all duration-300 pointer-events-none';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = message;
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', '-translate-y-5'));
+            setTimeout(() => toast.classList.add('opacity-0', '-translate-y-5'), 2000);
+        }
+
+        render();
+    </script>
+</body>
+</html>

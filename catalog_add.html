@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 资源目录编制</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+            #inventory-catalog-cancel, #inventory-catalog-error[hidden] { display: none; }
+        .inventory-catalog-form body > header,
+        .inventory-catalog-form aside,
+        .inventory-catalog-form #developer-top-nav,
+        .inventory-catalog-form #catalog-return,
+        .inventory-catalog-form #catalog-draft { display: none; }
+        .inventory-catalog-form #inventory-catalog-cancel { display: inline-flex; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden relative">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div id="catalog-return" class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center shrink-0">
+                <a href="catalog_manage.html?nav=resource-catalog" class="text-[#194AD1] hover:opacity-80 transition-colors flex items-center gap-1 font-medium text-[15px]">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> 返回列表
+                </a>
+            </div>
+
+            <div id="content-scroll" class="flex-1 p-3 pb-[80px] overflow-y-auto space-y-4 relative">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100">
+                    <div class="mx-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                        <h2 id="inventory-catalog-title" class="text-[16px] font-bold text-[#303133]">数据资源目录维护</h2>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <!-- 基本信息 -->
+                        <div class="pt-5">
+                            <div class="mb-4">
+                                <h3 class="text-[15px] font-semibold text-[#303133]">基本信息</h3>
+                            </div>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-5">
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>数据资源目录名称
+                                    </label>
+                                    <input type="text" id="catalog-name" placeholder="以概况政务数据资源目录内容的标题和“信息”字样组成。建议包含数据资源目录覆盖范围。" 
+                                        class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>数据资源目录编码
+                                    </label>
+                                    <input type="text" id="catalog-code" placeholder="请输入数据资源目录编码" 
+                                        class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>数据资源目录摘要
+                                    </label>
+                                    <textarea id="catalog-summary" rows="3" placeholder="对资源内容进行概要说明的文字。与目录名称相对应。包含挂载的数据资源目录的起始时间。" 
+                                        class="w-full px-3 py-2 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all resize-none"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>所属分类
+                                    </label>
+                                    <select id="domain" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                                        <option>请选择</option>
+                                        <option>财税金融</option>
+                                        <option>社会保险</option>
+                                        <option>医疗健康</option>
+                                        <option>公共交通</option>
+                                        <option>公共安全</option>
+                                        <option>市场监督</option>
+                                        <option>信用服务</option>
+                                        <option>社会民生</option>
+                                        <option>城建住房</option>
+                                        <option>资源环境</option>
+                                        <option>地理空间</option>
+                                        <option>农业农村</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>来源系统
+                                    </label>
+                                    <div class="flex items-center">
+                                        <select id="source-system" class="flex-1 h-[32px] px-3 border border-gray-200 rounded-l-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                                            <option>请选择</option>
+                                            <option>政务数据平台</option>
+                                            <option>工商登记系统</option>
+                                            <option>税务管理系统</option>
+                                            <option>公安人口系统</option>
+                                        </select>
+                                        <button class="w-10 h-[32px] border border-l-0 border-gray-200 rounded-r-md text-[#194AD1] hover:bg-blue-50 transition-colors">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>业务更新周期
+                                    </label>
+                                    <select id="business-cycle" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                                        <option>请选择</option>
+                                        <option>实时</option>
+                                        <option>每日</option>
+                                        <option>每周</option>
+                                        <option>每月</option>
+                                        <option>每季度</option>
+                                        <option>每年</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>数据更新周期
+                                    </label>
+                                    <select id="data-cycle" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                                        <option>请选择</option>
+                                        <option>实时</option>
+                                        <option>每日</option>
+                                        <option>每周</option>
+                                        <option>每月</option>
+                                        <option>每季度</option>
+                                        <option>每年</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>目录展示范围
+                                    </label>
+                                    <select id="visibility" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                                        <option>请选择</option>
+                                        <option>仅本部门可见</option>
+                                        <option>企业内跨部门可见</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2 flex items-center gap-1.5">
+                                        <span><span class="text-red-500 mr-1">*</span>数据分级</span>
+                                        <span class="relative inline-flex items-center group">
+                                            <i class="fa-regular fa-circle-question text-[13px] text-[#909399] hover:text-[#194AD1] cursor-help"></i>
+                                            <div class="hidden group-hover:block absolute left-0 top-full z-[95] w-[560px]">
+                                                <div class="pt-2">
+                                                    <div class="bg-white border border-gray-200 rounded-lg shadow-xl p-3 text-[12px] leading-5 text-[#606266]">
+                                                        <p class="text-center font-semibold text-[13px] text-[#303133] mb-2">表1　数据级别确定规则表</p>
+                                                        <table class="w-full table-fixed border-collapse">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th rowspan="2" class="w-[132px] border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">影响对象</th>
+                                                                    <th colspan="3" class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">影响程度</th>
+                                                                </tr>
+                                                                <tr>
+                                                                    <th class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">特别严重危害</th>
+                                                                    <th class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">严重危害</th>
+                                                                    <th class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">一般危害</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr><td class="border border-gray-300 px-2 py-1.5 text-center">国家安全</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td></tr>
+                                                                <tr><td class="border border-gray-300 px-2 py-1.5 text-center">经济运行</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                                                <tr><td class="border border-gray-300 px-2 py-1.5 text-center">社会秩序</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                                                <tr><td class="border border-gray-300 px-2 py-1.5 text-center">公共利益</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                                                <tr><td class="border border-gray-300 px-2 py-1.5 text-center">组织权益、个人权益</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                                            </tbody>
+                                                        </table>
+                                                        <p class="mt-2">注：如果影响大规模的个人或组织权益，影响对象可能不只包括个人权益或组织权益，也可能对国家安全、经济运行、社会秩序或公共利益造成影响。</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </span>
+                                    </label>
+                                    <select id="security-level" onchange="syncSecurityGeneral()" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                                        <option>请选择</option>
+                                        <option>核心数据</option>
+                                        <option>重要数据</option>
+                                        <option>一般数据</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2 flex items-center gap-1.5">
+                                        <span><span id="security-general-required" class="text-red-500 mr-1 hidden">*</span>一般数据分级</span>
+                                        <span class="relative inline-flex items-center group">
+                                            <i class="fa-regular fa-circle-question text-[13px] text-[#909399] hover:text-[#194AD1] cursor-help"></i>
+                                            <div class="hidden group-hover:block absolute left-0 top-full z-[95] w-[560px]">
+                                                <div class="pt-2">
+                                                    <div class="max-h-[360px] overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-xl p-4 text-[12px] leading-5 text-[#606266]">
+                                                        <p class="mb-2">按照数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对经济运行、社会秩序、公共利益或个人、组织合法权益等造成的危害程度，将一般数据从低到高分为1级、2级、3级、4级共四个级别。</p>
+                                                        <p class="mb-2">a) 1级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，不会对个人权益、组织权益等造成危害。1级数据具有公共传播属性，可对外公开发布、转发传播，但也需考虑公开的数据量及类别，避免由于类别较多或者数量过大被用于关联分析。</p>
+                                                        <p class="mb-2">b) 2级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对个人权益、组织权益造成一般危害。2级数据通常在组织内部、关联方共享和使用，相关方授权后可向组织外部共享。</p>
+                                                        <p class="mb-2">c) 3级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对个人权益、组织权益造成严重危害。3级数据仅可由授权的内部机构或人员访问，如果要将数据共享到外部，需要满足相关条件并获得相关方的授权。</p>
+                                                        <p>d) 4级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对个人权益、组织权益造成特别严重危害，或对经济运行、社会秩序、公共利益造成一般危害。4级数据按照批准的授权列表严格管理，仅能在受控范围内经过严格审批、评估后才可共享或传播。</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </span>
+                                    </label>
+                                    <select id="security-general" disabled class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white disabled:bg-gray-100 disabled:text-[#c0c4cc] disabled:cursor-not-allowed">
+                                        <option>请选择</option>
+                                        <option>1级（公开级）</option>
+                                        <option>2级（内部级）</option>
+                                        <option>3级（受限级）</option>
+                                        <option>4级（严格受限级）</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 数据资源目录格式 -->
+                        <div class="grid grid-cols-2 gap-x-6 gap-y-5 mt-5">
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>数据资源目录格式分类
+                                    </label>
+                                    <select id="format-category" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                                        <option>请选择</option>
+                                        <option>数据库</option>
+                                        <option>文件</option>
+                                        <option>API</option>
+                                        <option>流媒体</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>数据资源目录格式类型
+                                    </label>
+                                    <select id="format-type" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                                        <option>请选择</option>
+                                        <option>MySQL</option>
+                                        <option>PostgreSQL</option>
+                                        <option>SQL Server</option>
+                                        <option>CSV</option>
+                                        <option>JSON</option>
+                                        <option>REST API</option>
+                                    </select>
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="block text-[#606266] font-medium mb-2">备注</label>
+                                    <textarea id="remark" rows="2" placeholder="其他需说明的相关信息。" 
+                                        class="w-full px-3 py-2 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all resize-none"></textarea>
+                                </div>
+                        </div>
+
+                        <!-- 数据资源目录提供方信息 -->
+                        <div class="mt-5 pt-5 border-t border-gray-200">
+                            <h3 class="text-[15px] font-semibold text-[#303133] mb-4">数据资源目录提供方信息</h3>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-5">
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>所属部门
+                                    </label>
+                                    <input type="text" id="provider" value="市大数据局" readonly 
+                                        class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none bg-gray-50">
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>联系人
+                                    </label>
+                                    <div class="flex items-center">
+                                        <input type="text" id="contact" value="潍坊市大数据局" 
+                                            class="flex-1 h-[32px] px-3 border border-gray-200 rounded-l-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                                        <button class="w-10 h-[32px] border border-l-0 border-gray-200 rounded-r-md text-[#909399] hover:text-red-500 hover:bg-red-50 transition-colors">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[#606266] font-medium mb-2">
+                                        <span class="text-red-500 mr-1">*</span>联系电话
+                                    </label>
+                                    <div class="flex items-center">
+                                        <input type="text" id="contact-phone" value="15589779987" 
+                                            class="flex-1 h-[32px] px-3 border border-gray-200 rounded-l-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                                        <button class="w-10 h-[32px] border border-l-0 border-gray-200 rounded-r-md text-[#909399] hover:text-red-500 hover:bg-red-50 transition-colors">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 信息项维护 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100">
+                    <div class="mx-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                        <h2 class="text-[16px] font-bold text-[#303133]">信息项维护</h2>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openInfoItemModal()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-plus text-xs"></i> 新增信息项
+                            </button>
+                            <button class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-trash text-xs"></i> 批量删除
+                            </button>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4">
+                        <!-- 信息项表格 -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-center text-[13px] text-[#606266] border-collapse">
+                                <thead class="bg-[#f8f8f9] text-[#909399] font-medium sticky top-0">
+                                    <tr>
+                                        <th class="py-2 px-3 font-medium border-b border-gray-100 w-10">
+                                            <input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded">
+                                        </th>
+                                        <th class="py-2 px-3 font-medium border-b border-gray-100 w-16">序号</th>
+                                        <th class="py-2 px-3 font-medium border-b border-gray-100">信息项名称</th>
+                                        <th class="py-2 px-3 font-medium border-b border-gray-100">是否脱敏</th>
+                                        <th class="py-2 px-3 font-medium border-b border-gray-100">脱敏规则</th>
+                                        <th class="py-2 px-3 font-medium border-b border-gray-100">信息项类型</th>
+                                        <th class="py-2 px-3 font-medium border-b border-gray-100">信息项长度</th>
+                                        <th class="py-2 px-3 font-medium border-b border-gray-100">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="info-items-body">
+                                    <tr>
+                                        <td colspan="8" class="py-10 text-[#909399]">
+                                            <div class="flex flex-col items-center gap-2">
+                                                <i class="fa-solid fa-folder-open text-3xl opacity-50"></i>
+                                                <span>暂无数据，请添加信息项或使用快速填充</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 智能填充悬浮按钮 -->
+            <button onclick="openSmartFillModal()" class="fixed right-6 bottom-[120px] z-30 h-11 pl-5 pr-6 rounded-full bg-gradient-to-r from-[#194AD1] to-[#00d9a6] text-white text-sm shadow-[0_6px_18px_rgba(25,74,209,0.35)] hover:opacity-90 transition-opacity flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> 智能填充
+            </button>
+
+            <p id="inventory-catalog-error" role="alert" hidden class="absolute bottom-[64px] left-0 right-0 z-20 border-t border-red-200 bg-red-50 px-6 py-2 text-red-700"></p>
+            <!-- 底部按钮 -->
+            <div class="absolute bottom-0 left-0 right-0 h-[64px] px-6 flex items-center justify-end gap-3 bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] z-20">
+                <button id="catalog-draft" class="px-6 py-1.5 border border-gray-300 rounded text-[#606266] hover:text-[#194AD1] hover:border-[#194AD1] transition-colors text-sm bg-white">暂存</button>
+                <button id="inventory-catalog-cancel" type="button" class="rounded border border-gray-300 px-6 py-1.5 text-[#606266]">取消</button>
+                <button id="btn-submit" onclick="submitForm()" class="px-6 py-1.5 bg-[#194AD1] text-white rounded hover:bg-blue-500 transition-colors text-sm">提交</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- 新增信息项弹窗 -->
+    <div id="info-item-overlay" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeInfoItemModal()"></div>
+    <div id="info-item-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] bg-white z-[90] rounded-lg shadow-2xl opacity-0 invisible transition-all duration-300">
+        <div class="h-12 flex items-center justify-between px-5 border-b border-gray-100">
+            <h3 class="font-semibold text-base text-[#303133]">新增信息项</h3>
+            <button onclick="closeInfoItemModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="px-5 py-4 grid grid-cols-2 gap-x-5 gap-y-4">
+            <div>
+                <label class="block text-[#606266] font-medium mb-2"><span class="text-red-500 mr-1">*</span>信息项名称</label>
+                <input id="item-name" type="text" placeholder="请输入信息项名称" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+            </div>
+            <div>
+                <label class="block text-[#606266] font-medium mb-2">是否脱敏</label>
+                <select id="item-desensitize" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                    <option>否</option>
+                    <option>是</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[#606266] font-medium mb-2">脱敏规则</label>
+                <input id="item-desensitize-rule" type="text" placeholder="请输入脱敏规则" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+            </div>
+            <div>
+                <label class="block text-[#606266] font-medium mb-2">信息项类型</label>
+                <select id="item-type" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                    <option>字符串型C</option>
+                    <option>数值型N</option>
+                    <option>日期型D</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[#606266] font-medium mb-2">信息项长度</label>
+                <input id="item-length" type="text" placeholder="请输入信息项长度" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+            </div>
+        </div>
+        <div class="px-5 py-3 border-t border-gray-100 flex items-center justify-end gap-3">
+            <button onclick="closeInfoItemModal()" class="px-5 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+            <button onclick="saveInfoItem()" class="px-5 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">确定</button>
+        </div>
+    </div>
+
+    <!-- 智能填充弹窗 -->
+    <div id="smart-fill-overlay" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeSmartFillModal()"></div>
+    <div id="smart-fill-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] bg-white z-[90] rounded-lg shadow-2xl opacity-0 invisible transition-all duration-300">
+        <div class="h-12 flex items-center justify-between px-5 border-b border-gray-100">
+            <h3 class="font-semibold text-base text-[#303133]">智能填充</h3>
+            <button onclick="closeSmartFillModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="px-5 pt-4">
+            <div class="flex items-center gap-2 px-4 py-3 bg-[#fffbe6] border border-[#ffe58f] rounded-lg">
+                <i class="fa-solid fa-lightbulb text-[#e6a23c]"></i>
+                <span id="fill-tip" class="text-sm text-[#d4a76a]">上传文件或输入描述，系统将智能解析并自动填充目录基本信息</span>
+            </div>
+        </div>
+        <!-- Tab 切换 -->
+        <div class="px-5 pt-4">
+            <div class="flex border-b border-gray-200">
+                <button id="fill-tab-desc" onclick="switchFillTab('desc')" class="px-5 py-2.5 text-sm font-medium border-b-2 border-[#194AD1] text-[#194AD1] -mb-px transition-colors">描述</button>
+                <button id="fill-tab-upload" onclick="switchFillTab('upload')" class="px-5 py-2.5 text-sm font-medium border-b-2 border-transparent text-[#606266] hover:text-[#194AD1] transition-colors">上传文件</button>
+            </div>
+        </div>
+        <div class="p-5 space-y-5">
+            <!-- 描述 Tab -->
+            <div id="fill-view-desc">
+                <label class="block text-sm text-[#606266] mb-2">输入目录描述：</label>
+                <textarea id="smart-fill-input" rows="5" placeholder="例如：企业工商登记信息，包含企业名称、统一社会信用代码、注册地址、经营范围、法定代表人等字段" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-[#194AD1] text-[#303133] resize-none"></textarea>
+            </div>
+            <!-- 上传文件 Tab -->
+            <div id="fill-view-upload" class="hidden">
+                <div class="border border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#194AD1] transition-colors cursor-pointer" onclick="document.getElementById('file-upload').click()">
+                    <input type="file" id="file-upload" class="hidden" accept=".xlsx,.xls,.csv,.doc,.docx,.pdf,.json" onchange="handleFileUpload(this)">
+                    <i class="fa-solid fa-upload text-3xl text-[#c0c4cc] mb-3"></i>
+                    <div class="text-sm text-[#909399]">点击或拖拽文件到此处上传</div>
+                    <div class="text-xs text-[#c0c4cc] mt-1">支持 .xlsx .xls .csv .doc .docx .pdf .json 格式</div>
+                </div>
+                <div id="uploaded-file-info" class="mt-2 text-sm text-[#606266] hidden"></div>
+            </div>
+
+            <div id="smart-fill-progress" class="hidden">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div id="smart-fill-progress-bar" class="h-full bg-gradient-to-r from-[#194AD1] to-[#00d9a6] rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <span id="smart-fill-progress-text" class="text-sm text-[#606266] w-16 text-right">0%</span>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-sm">
+                        <span class="w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center text-xs" id="fill-step-1-icon">1</span>
+                        <span id="fill-step-1-text" class="text-[#909399]">正在解析输入内容...</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm">
+                        <span class="w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center text-xs" id="fill-step-2-icon">2</span>
+                        <span id="fill-step-2-text" class="text-[#909399]">正在分析目录信息...</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm">
+                        <span class="w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center text-xs" id="fill-step-3-icon">3</span>
+                        <span id="fill-step-3-text" class="text-[#909399]">正在智能填充表单...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-3" id="smart-fill-buttons">
+                <button onclick="closeSmartFillModal()" class="flex-1 px-5 py-2 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">
+                    取消
+                </button>
+                <button onclick="doSmartFill()" class="flex-1 px-5 py-2 bg-gradient-to-r from-[#194AD1] to-[#00d9a6] text-white rounded-md text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-brain"></i>
+                    开始智能填充
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 智能填充是否已填充过（用于二次填充覆盖提示）
+        let smartFillFilled = false;
+        let currentFillTab = 'desc';
+
+        // 智能填充弹窗 Tab 切换
+        function switchFillTab(tab) {
+            currentFillTab = tab;
+            const descTab = document.getElementById('fill-tab-desc');
+            const uploadTab = document.getElementById('fill-tab-upload');
+            const descView = document.getElementById('fill-view-desc');
+            const uploadView = document.getElementById('fill-view-upload');
+            const isDesc = tab === 'desc';
+            descTab.className = 'px-5 py-2.5 text-sm font-medium border-b-2 ' + (isDesc ? 'border-[#194AD1] text-[#194AD1] -mb-px' : 'border-transparent text-[#606266] hover:text-[#194AD1]') + ' transition-colors';
+            uploadTab.className = 'px-5 py-2.5 text-sm font-medium border-b-2 ' + (!isDesc ? 'border-[#194AD1] text-[#194AD1] -mb-px' : 'border-transparent text-[#606266] hover:text-[#194AD1]') + ' transition-colors';
+            descView.classList.toggle('hidden', !isDesc);
+            uploadView.classList.toggle('hidden', isDesc);
+        }
+
+        // 分析目录描述
+        function analyzeCatalog(text) {
+            let name = '数据资源目录';
+            let domain = '请选择';
+            let summary = '';
+            let themeCategory = '请选择';
+            let applicationScene = '请选择';
+            let businessCycle = '请选择';
+            let dataCycle = '请选择';
+            let formatCategory = '数据库';
+            let formatType = 'MySQL';
+
+            if (text.includes('企业') || text.includes('工商') || text.includes('法人')) {
+                name = '企业工商登记信息';
+                domain = '经济建设';
+                themeCategory = '法人基础信息';
+                applicationScene = '市场监管';
+                businessCycle = '每日';
+                dataCycle = '每日';
+                summary = '包含企业名称、统一社会信用代码、注册地址、经营范围、法定代表人等工商登记基本信息。';
+            } else if (text.includes('人口') || text.includes('居民') || text.includes('个人')) {
+                name = '常住人口基本信息';
+                domain = '社会保障';
+                themeCategory = '人口基础信息';
+                applicationScene = '政务服务';
+                businessCycle = '每月';
+                dataCycle = '每月';
+                summary = '包含姓名、性别、民族、出生日期、身份证号码、户籍地址等人口基本信息。';
+            } else if (text.includes('税务') || text.includes('纳税')) {
+                name = '税务登记信息';
+                domain = '经济建设';
+                applicationScene = '市场监管';
+                businessCycle = '每月';
+                dataCycle = '每月';
+                summary = '包含纳税人识别号、纳税人类型、税务登记状态、主管税务机关等信息。';
+            } else if (text.includes('证照') || text.includes('证件')) {
+                name = '电子证照信息';
+                domain = '政务服务';
+                themeCategory = '电子证照基础信息';
+                applicationScene = '政务服务';
+                businessCycle = '实时';
+                dataCycle = '实时';
+            } else if (text.includes('信用') || text.includes('征信')) {
+                name = '社会信用信息';
+                domain = '公共安全';
+                themeCategory = '社会信用基础信息';
+                applicationScene = '市场监管';
+                businessCycle = '每月';
+                dataCycle = '每月';
+                summary = '包含企业和个人的信用评价信息、守信激励和失信惩戒记录。';
+            } else if (text.includes('地理') || text.includes('地图') || text.includes('位置')) {
+                name = '空间地理基础信息';
+                domain = '城市建设';
+                themeCategory = '空间地理基础信息';
+                applicationScene = '城市治理';
+                businessCycle = '每年';
+                dataCycle = '每年';
+                formatCategory = '文件';
+                formatType = 'CSV';
+                summary = '包含行政区划边界、地理坐标等空间地理基础数据。';
+            }
+
+            return { name, domain, summary, themeCategory, applicationScene, businessCycle, dataCycle, formatCategory, formatType };
+        }
+
+        // 填充表单字段
+        function fillCatalogForm(data) {
+            document.getElementById('catalog-name').value = data.name;
+            document.getElementById('catalog-summary').value = data.summary;
+            
+            selectOption('domain', data.domain);
+            selectOption('business-cycle', data.businessCycle);
+            selectOption('data-cycle', data.dataCycle);
+            selectOption('format-category', data.formatCategory);
+            selectOption('format-type', data.formatType);
+        }
+
+        // 选择下拉选项
+        function selectOption(id, value) {
+            const select = document.getElementById(id);
+            if (select) {
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].text === value) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+
+        // 数据分级联动：仅一般数据时可选一般数据分级
+        function syncSecurityGeneral() {
+            const isGeneral = document.getElementById('security-level').value === '一般数据';
+            const general = document.getElementById('security-general');
+            general.disabled = !isGeneral;
+            if (!isGeneral) general.value = '请选择';
+            document.getElementById('security-general-required').classList.toggle('hidden', !isGeneral);
+        }
+
+
+        function openSmartFillModal() {
+            // 重置到描述 Tab，并恢复按钮/进度区状态
+            switchFillTab('desc');
+            document.getElementById('smart-fill-buttons').classList.remove('hidden');
+            document.getElementById('smart-fill-progress').classList.add('hidden');
+            // 二次填充提示：覆盖前面内容
+            const tip = document.getElementById('fill-tip');
+            if (smartFillFilled) {
+                tip.textContent = '检测到已填充过目录内容，本次智能填充将覆盖已有内容，请确认后继续。';
+            } else {
+                tip.textContent = '上传文件或输入描述，系统将智能解析并自动填充目录基本信息';
+            }
+            document.getElementById('smart-fill-overlay').classList.remove('opacity-0', 'invisible');
+            document.getElementById('smart-fill-modal').classList.remove('opacity-0', 'invisible');
+        }
+
+        function closeSmartFillModal() {
+            document.getElementById('smart-fill-overlay').classList.add('opacity-0', 'invisible');
+            document.getElementById('smart-fill-modal').classList.add('opacity-0', 'invisible');
+        }
+
+        function handleFileUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                document.getElementById('uploaded-file-info').textContent = `已选择文件：${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+                document.getElementById('uploaded-file-info').classList.remove('hidden');
+            }
+        }
+
+        // 根据文件名推断目录描述文本
+        function describeFromFile(file) {
+            const base = file.name.replace(/\.[^.]+$/, '').toLowerCase();
+            const map = {
+                'enterprise_company': '企业工商登记信息，包含企业名称、统一社会信用代码、注册地址、经营范围、法定代表人等字段',
+                'population_resident': '常住人口信息，包含姓名、性别、民族、出生日期、身份证号码、户籍地址等字段',
+                'tax_register': '税务登记信息，包含纳税人识别号、税务登记状态、主管税务机关等字段',
+                'credit_info': '社会信用信息，包含信用评价、守信激励、失信惩戒等字段',
+                'geo_boundary': '空间地理边界数据，包含行政区划边界、地理坐标等字段',
+                'license_electronic': '电子证照信息，包含证照编号、证照类型、持证人、有效期等字段',
+                'marriage_register': '婚姻登记信息，包含婚姻登记编号、夫妻双方信息、登记日期等字段'
+            };
+            if (map[base]) return map[base];
+            if (/enterprise|company|工商|企业/i.test(file.name)) return '企业工商登记信息，包含企业名称、统一社会信用代码、注册地址、经营范围、法定代表人等字段';
+            if (/population|resident|人口|居民/i.test(file.name)) return '常住人口信息，包含姓名、性别、民族、出生日期、身份证号码、户籍地址等字段';
+            if (/tax|税务|纳税/i.test(file.name)) return '税务登记信息，包含纳税人识别号、税务登记状态、主管税务机关等字段';
+            if (/credit|信用|征信/i.test(file.name)) return '社会信用信息，包含信用评价、守信激励、失信惩戒等字段';
+            if (/geo|地理|边界/i.test(file.name)) return '空间地理边界数据，包含行政区划边界、地理坐标等字段';
+            return file.name.replace(/\.[^.]+$/, '') + '，包含相关业务字段信息';
+        }
+
+        function doSmartFill() {
+            const inputText = document.getElementById('smart-fill-input').value.trim();
+            const fileInput = document.getElementById('file-upload');
+            const hasFile = fileInput.files && fileInput.files.length > 0;
+
+            // 根据当前 Tab 校验输入
+            if (currentFillTab === 'desc') {
+                if (!inputText) {
+                    alert('请输入目录描述');
+                    return;
+                }
+            } else {
+                if (!hasFile) {
+                    alert('请上传文件');
+                    return;
+                }
+            }
+
+            // 解析出用于分析的描述文本
+            const descText = currentFillTab === 'desc' ? inputText : describeFromFile(fileInput.files[0]);
+
+            document.getElementById('smart-fill-buttons').classList.add('hidden');
+            document.getElementById('smart-fill-progress').classList.remove('hidden');
+
+            const progressBar = document.getElementById('smart-fill-progress-bar');
+            const progressText = document.getElementById('smart-fill-progress-text');
+            progressBar.style.width = '0%';
+            progressText.textContent = '0%';
+
+            resetProgressSteps();
+
+            setTimeout(() => {
+                updateProgress(33, '正在解析输入内容...', 1);
+
+                setTimeout(() => {
+                    updateProgress(66, '正在分析目录信息...', 2);
+
+                    setTimeout(() => {
+                        updateProgress(100, '正在智能填充表单...', 3);
+
+                        setTimeout(() => {
+                            // 智能填充基本信息表单（覆盖前面内容）
+                            const catalogData = analyzeCatalog(descText);
+                            fillCatalogForm(catalogData);
+
+                            const fillStep3Text = document.getElementById('fill-step-3-text');
+                            const fillStep3Icon = document.getElementById('fill-step-3-icon');
+                            fillStep3Icon.className = 'w-5 h-5 rounded-full bg-[#00d9a6] text-white flex items-center justify-center text-xs';
+                            fillStep3Icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                            fillStep3Text.className = 'text-[#00d9a6]';
+                            fillStep3Text.textContent = '智能填充完成，已自动填充目录基本信息';
+
+                            const isOverwrite = smartFillFilled;
+                            smartFillFilled = true;
+
+                            setTimeout(() => {
+                                closeSmartFillModal();
+                                showSmartFillResult(catalogData, isOverwrite);
+                            }, 1500);
+                        }, 800);
+                    }, 800);
+                }, 800);
+            }, 300);
+        }
+
+        function showSmartFillResult(data, isOverwrite) {
+            const resultOverlay = document.createElement('div');
+            resultOverlay.className = 'fixed inset-0 bg-black/30 z-[95] flex items-center justify-center opacity-0 transition-opacity duration-300';
+            const overwriteTip = isOverwrite
+                ? `<p class="text-xs text-[#e6a23c] mt-2 flex items-center justify-center gap-1"><i class="fa-solid fa-circle-info"></i>已覆盖之前的填充内容</p>`
+                : '';
+            resultOverlay.innerHTML = `
+                <div class="bg-white rounded-lg shadow-2xl w-[420px] p-6 transform scale-90 transition-transform duration-300">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-check text-green-500 text-3xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-[#303133] mb-2">智能填充完成</h3>
+                        <p class="text-sm text-[#606266]">已自动填充目录：<span class="text-[#194AD1] font-semibold">${data.name}</span></p>
+                        ${overwriteTip}
+                        <button onclick="this.closest('.fixed').remove()" class="mt-5 px-8 py-2 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#194AD1]/90 transition-colors">
+                            确定
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(resultOverlay);
+            requestAnimationFrame(() => {
+                resultOverlay.classList.remove('opacity-0');
+                resultOverlay.querySelector('div').classList.remove('scale-90');
+            });
+            setTimeout(() => {
+                document.getElementById('smart-fill-buttons').classList.remove('hidden');
+                document.getElementById('smart-fill-progress').classList.add('hidden');
+            }, 300);
+        }
+
+        function updateProgress(percent, message, step) {
+            const progressBar = document.getElementById('smart-fill-progress-bar');
+            const progressText = document.getElementById('smart-fill-progress-text');
+            progressBar.style.width = percent + '%';
+            progressText.textContent = percent + '%';
+            
+            for (let i = 1; i <= 3; i++) {
+                const icon = document.getElementById('fill-step-' + i + '-icon');
+                const text = document.getElementById('fill-step-' + i + '-text');
+                if (i < step) {
+                    icon.className = 'w-5 h-5 rounded-full bg-[#00d9a6] text-white flex items-center justify-center text-xs';
+                    icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    text.className = 'text-[#00d9a6]';
+                } else if (i === step) {
+                    icon.className = 'w-5 h-5 rounded-full bg-[#194AD1] text-white flex items-center justify-center text-xs';
+                    text.className = 'text-[#194AD1] font-medium';
+                    text.textContent = message;
+                }
+            }
+        }
+
+        function resetProgressSteps() {
+            for (let i = 1; i <= 3; i++) {
+                const icon = document.getElementById('fill-step-' + i + '-icon');
+                const text = document.getElementById('fill-step-' + i + '-text');
+                icon.className = 'w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center text-xs';
+                icon.textContent = i;
+                text.className = 'text-[#909399]';
+            }
+            document.getElementById('fill-step-1-text').textContent = '正在解析输入内容...';
+            document.getElementById('fill-step-2-text').textContent = '正在分析目录信息...';
+            document.getElementById('fill-step-3-text').textContent = '正在智能填充表单...';
+        }
+
+        function parseFieldDescription(text) {
+            const patterns = [
+                /包含([\u4e00-\u9fa5、，,。]+)等字段?/g,
+                /([\u4e00-\u9fa5、，,]+)字段/g,
+                /字段包括([\u4e00-\u9fa5、，,。]+)/g
+            ];
+            
+            for (const pattern of patterns) {
+                const match = pattern.exec(text);
+                if (match && match[1]) {
+                    return match[1].split(/[、，,。]/).filter(item => item.trim());
+                }
+            }
+            
+            return text.split(/[、，,。\n]/).filter(item => item.trim() && item.length > 1);
+        }
+
+        function fillInfoItems(fieldNames) {
+            const tbody = document.getElementById('info-items-body');
+            tbody.innerHTML = '';
+            
+            fieldNames.forEach((name, index) => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-100 hover:bg-gray-50 transition-colors';
+                
+                const type = guessFieldType(name);
+                const length = guessFieldLength(type);
+                const sensitivity = guessSensitivity(name);
+                
+                row.innerHTML = `
+                    <td class="py-2 px-3">
+                        <input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded">
+                    </td>
+                    <td class="py-2 px-3 text-[#303133]">${index + 1}</td>
+                    <td class="py-2 px-3">
+                        <input type="text" value="${name}" class="w-full border border-gray-200 rounded px-2 py-1 text-xs focus:outline-none focus:border-[#194AD1]">
+                    </td>
+                    <td class="py-2 px-3">
+                        <select class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                            <option>无条件共享</option>
+                            <option>有条件共享</option>
+                            <option>不予共享</option>
+                        </select>
+                    </td>
+                    <td class="py-2 px-3">
+                        <input type="text" value="12" class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                    </td>
+                    <td class="py-2 px-3">
+                        <select class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                            <option>不予开放</option>
+                            <option>有条件开放</option>
+                            <option>无条件开放</option>
+                        </select>
+                    </td>
+                    <td class="py-2 px-3">
+                        <input type="text" value="无" class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                    </td>
+                    <td class="py-2 px-3">
+                        <select class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                            <option>否</option>
+                            <option>是</option>
+                        </select>
+                    </td>
+                    <td class="py-2 px-3">--</td>
+                    <td class="py-2 px-3">
+                        <input type="text" value="${type}" class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                    </td>
+                    <td class="py-2 px-3">
+                        <input type="text" value="${length}" class="w-full border border-gray-200 rounded px-2 py-1 text-xs w-16 mx-auto">
+                    </td>
+                    <td class="py-2 px-3 text-[#606266]">${sensitivity}</td>
+                    <td class="py-2 px-3">
+                        <a href="#" onclick="editInfoItem(this)" class="text-[#194AD1] hover:underline text-xs mr-2">编辑</a>
+                        <a href="#" onclick="deleteInfoItem(this)" class="text-red-500 hover:underline text-xs">删除</a>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function guessFieldType(name) {
+            if (name.includes('日期') || name.includes('时间')) return '日期型D';
+            if (name.includes('号码') || name.includes('ID') || name.includes('编号')) return '字符串型C';
+            if (name.includes('金额') || name.includes('数量') || name.includes('年龄')) return '数值型N';
+            if (name.includes('性别') || name.includes('状态') || name.includes('类型')) return '字符串型C';
+            return '字符串型C';
+        }
+
+        function guessFieldLength(type) {
+            if (type === '日期型D') return '';
+            if (type === '数值型N') return '10';
+            return '50';
+        }
+
+        function guessSensitivity(name) {
+            const sensitiveWords = ['身份证', '电话', '手机', '邮箱', '住址', '地址', '银行', '密码', '姓名'];
+            if (sensitiveWords.some(word => name.includes(word))) {
+                return '2级：一般';
+            }
+            return '1级：无危害';
+        }
+
+        function addInfoItem() {
+            const tbody = document.getElementById('info-items-body');
+            
+            if (tbody.querySelector('td[colspan]')) {
+                tbody.innerHTML = '';
+            }
+            
+            const rows = tbody.querySelectorAll('tr');
+            const index = rows.length + 1;
+            
+            const row = document.createElement('tr');
+            row.className = 'border-b border-gray-100 hover:bg-gray-50 transition-colors';
+            row.innerHTML = `
+                <td class="py-2 px-3">
+                    <input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded">
+                </td>
+                <td class="py-2 px-3 text-[#303133]">${index}</td>
+                <td class="py-2 px-3">
+                    <input type="text" placeholder="信息项名称" class="w-full border border-gray-200 rounded px-2 py-1 text-xs focus:outline-none focus:border-[#194AD1]">
+                </td>
+                <td class="py-2 px-3">
+                    <select class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                        <option>无条件共享</option>
+                        <option>有条件共享</option>
+                        <option>不予共享</option>
+                    </select>
+                </td>
+                <td class="py-2 px-3">
+                    <input type="text" value="12" class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                </td>
+                <td class="py-2 px-3">
+                    <select class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                        <option>不予开放</option>
+                        <option>有条件开放</option>
+                        <option>无条件开放</option>
+                    </select>
+                </td>
+                <td class="py-2 px-3">
+                    <input type="text" value="无" class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                </td>
+                <td class="py-2 px-3">
+                    <select class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                        <option>否</option>
+                        <option>是</option>
+                    </select>
+                </td>
+                <td class="py-2 px-3">--</td>
+                <td class="py-2 px-3">
+                    <input type="text" placeholder="信息项类型" class="w-full border border-gray-200 rounded px-2 py-1 text-xs">
+                </td>
+                <td class="py-2 px-3">
+                    <input type="text" class="w-full border border-gray-200 rounded px-2 py-1 text-xs w-16 mx-auto">
+                </td>
+                <td class="py-2 px-3 text-[#606266]">1级：无危害</td>
+                <td class="py-2 px-3">
+                    <a href="#" onclick="editInfoItem(this)" class="text-[#194AD1] hover:underline text-xs mr-2">编辑</a>
+                    <a href="#" onclick="deleteInfoItem(this)" class="text-red-500 hover:underline text-xs">删除</a>
+                </td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        function editInfoItem(el) {
+            alert('编辑信息项');
+        }
+
+        function deleteInfoItem(el) {
+            el.closest('tr').remove();
+            const tbody = document.getElementById('info-items-body');
+            if (tbody.children.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="py-10 text-[#909399]">
+                            <div class="flex flex-col items-center gap-2">
+                                <i class="fa-solid fa-folder-open text-3xl opacity-50"></i>
+                                <span>暂无数据，请添加信息项或使用快速填充</span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.querySelectorAll('tr').forEach((tr, index) => {
+                    tr.querySelector('td:nth-child(2)').textContent = index + 1;
+                });
+            }
+        }
+
+        function openInfoItemModal() {
+            document.getElementById('item-name').value = '';
+            document.getElementById('item-desensitize').value = '否';
+            document.getElementById('item-desensitize-rule').value = '';
+            document.getElementById('item-type').value = '字符串型C';
+            document.getElementById('item-length').value = '50';
+            document.getElementById('info-item-overlay').classList.remove('opacity-0', 'invisible');
+            document.getElementById('info-item-modal').classList.remove('opacity-0', 'invisible');
+        }
+
+        function closeInfoItemModal() {
+            document.getElementById('info-item-overlay').classList.add('opacity-0', 'invisible');
+            document.getElementById('info-item-modal').classList.add('opacity-0', 'invisible');
+        }
+
+        function saveInfoItem() {
+            const nameInput = document.getElementById('item-name');
+            const name = nameInput.value.trim();
+            if (!name) {
+                nameInput.focus();
+                return;
+            }
+
+            const val = id => document.getElementById(id).value.trim();
+            const tbody = document.getElementById('info-items-body');
+            if (tbody.querySelector('td[colspan]')) {
+                tbody.innerHTML = '';
+            }
+
+            const row = document.createElement('tr');
+            row.className = 'border-b border-gray-100 hover:bg-gray-50 transition-colors';
+            row.innerHTML = `
+                <td class="py-2 px-3">
+                    <input type="checkbox" class="w-4 h-4 text-[#194AD1] rounded">
+                </td>
+                <td class="py-2 px-3 text-[#303133]">${tbody.querySelectorAll('tr').length + 1}</td>
+                <td class="py-2 px-3 text-[#303133]">${name}</td>
+                <td class="py-2 px-3">${val('item-desensitize')}</td>
+                <td class="py-2 px-3">${val('item-desensitize-rule') || '--'}</td>
+                <td class="py-2 px-3">${val('item-type')}</td>
+                <td class="py-2 px-3">${val('item-length') || '--'}</td>
+                <td class="py-2 px-3">
+                    <a href="#" onclick="editInfoItem(this)" class="text-[#194AD1] hover:underline text-xs mr-2">编辑</a>
+                    <a href="#" onclick="deleteInfoItem(this)" class="text-red-500 hover:underline text-xs">删除</a>
+                </td>
+            `;
+            tbody.appendChild(row);
+            closeInfoItemModal();
+        }
+
+        function submitForm() {
+            alert('提交成功');
+            window.location.href = 'catalog_manage.html?nav=resource-catalog';
+        }
+
+    </script>
+    <!-- 通用页面标注工具栏（自动注入，每页可复用） -->
+
+
+
+<!-- Prototype Annotator runtime -->
+<script>
+window.PROTOTYPE_ANNOTATOR_CONFIG = Object.assign({}, window.PROTOTYPE_ANNOTATOR_CONFIG || {}, { dataUrl: "./prototype-annotator/annotations.json" });
+</script>
+<link rel="stylesheet" href="./prototype-annotator/runtime/prototype-annotator.css">
+<script id="prototype-annotations-data" type="application/json">
+{"_snapshotGeneratedAt": 1787908662188,
+  "version": 1,
+  "pages": [
+    {
+      "pageKey": "P09",
+      "title": "数据服务平台 - 目录编制",
+      "path": "catalog_add.html",
+      "route": "/catalog_add.html"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "surface-P09-smart-catalog-drawer",
+      "type": "drawer",
+      "name": "智能编目",
+      "pageKey": "P09",
+      "openSelector": "#smart-catalog-drawer",
+      "visibility": "on-trigger",
+      "scanSource": "static-inferred",
+      "scanQuality": "static-inferred",
+      "titleText": "智能编目"
+    },
+    {
+      "id": "surface-P09-smart-fill-modal",
+      "type": "modal",
+      "name": "智能添加信息项",
+      "pageKey": "P09",
+      "openSelector": "#smart-fill-modal",
+      "visibility": "on-trigger",
+      "scanSource": "static-inferred",
+      "scanQuality": "static-inferred",
+      "titleText": "智能添加信息项"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "ANN-P09-003",
+      "pageKey": "P09",
+      "target": {
+        "selector": "#auto-table-search",
+        "fallbackText": "按表名/中文名/字段关键词搜索...",
+        "strategy": "manual",
+        "sourceElementId": "P09-E052",
+        "boundsHint": {
+          "text": "按表名/中文名/字段关键词搜索...",
+          "tag": "input"
+        }
+      },
+      "title": "搜索筛选",
+      "contentMarkdown": "### 业务含义\n\n* 数据表来源：天枢智能生成的数据表\n* 数据表排序：按发布时间倒序\n* 数据表范围：展示未关联目录（所有状态）的数据表\n\n* 选择已创建的表字段，根据表字段自动解析生成目录填充目录表单",
+      "devNotesMarkdown": null,
+      "audienceMode": "product-review",
+      "annotationType": "C",
+      "kind": "form",
+      "topics": [
+        "surface",
+        "form",
+        "field",
+        "field-rule"
+      ],
+      "dimension": "Surface field",
+      "priority": "medium",
+      "visible": true,
+      "source": {
+        "type": "prototype",
+        "ref": "page-map:P09-E052"
+      },
+      "evidence": [
+        "页面文本：按表名/中文名/字段关键词搜索...",
+        "selector：#auto-table-search",
+        "二级界面：智能编目"
+      ],
+      "nextActions": [],
+      "dependencies": [],
+      "risks": [],
+      "openQuestions": [
+        "该说明基于原型结构推断，需确认 PRD、上游页面级需求说明文档或人工评审中的最终规则。"
+      ],
+      "candidateId": "CAND-P09-051",
+      "selectorQuality": {
+        "level": "stable",
+        "issues": []
+      },
+      "createdBy": "ai",
+      "review": {
+        "required": true,
+        "status": "pending",
+        "reason": "product-copy-draft"
+      },
+      "updatedAt": "2026-08-17T06:55:34.091Z",
+      "surfaceId": "surface-P09-smart-catalog-drawer",
+      "displayWhenClosed": "sidebar-only",
+      "order": 3
+    },
+    {
+      "id": "ANN-P09-005",
+      "pageKey": "P09",
+      "target": {
+        "selector": "#smart-upload-input",
+        "fallbackText": "",
+        "strategy": "id",
+        "sourceElementId": "P09-E057",
+        "boundsHint": {
+          "text": "",
+          "tag": "input"
+        }
+      },
+      "title": "未命名标注",
+      "contentMarkdown": "### 业务含义\n\n「当前区域」是当前二级界面中的业务字段，用于记录、筛选或确认与当前操作直接相关的信息。\n\n### 填写规则\n\n- 优先以字段标签、分组标题和页面说明确定字段含义，placeholder 只能作为输入示例。\n- 必填字段为空时，应在提交前提示用户补充；非必填字段应允许留空。\n- 字段内容变更后，应只影响当前二级界面中的待保存内容，提交成功前不直接改动主页面数据。\n\n### 状态与异常\n\n- 校验失败时，应在字段附近展示错误提示。\n- 保存失败时，应保留用户已填写内容。\n- 关闭界面前，如果存在未保存内容，应根据业务需要提示用户确认。\n\n### 待确认\n\n- 字段是否必填？\n- 默认值从哪里来？\n",
+      "devNotesMarkdown": null,
+      "audienceMode": "product-review",
+      "annotationType": "C",
+      "kind": "form",
+      "topics": [
+        "surface",
+        "form",
+        "field",
+        "field-rule"
+      ],
+      "dimension": "Surface field",
+      "priority": "medium",
+      "visible": true,
+      "source": {
+        "type": "prototype",
+        "ref": "page-map:P09-E057"
+      },
+      "evidence": [
+        "selector：#smart-upload-input",
+        "二级界面：智能编目"
+      ],
+      "nextActions": [],
+      "dependencies": [],
+      "risks": [],
+      "openQuestions": [
+        "该说明基于原型结构推断，需确认 PRD、上游页面级需求说明文档或人工评审中的最终规则。"
+      ],
+      "candidateId": "CAND-P09-056",
+      "selectorQuality": {
+        "level": "stable",
+        "issues": []
+      },
+      "createdBy": "ai",
+      "review": {
+        "required": true,
+        "status": "pending",
+        "reason": "product-copy-draft"
+      },
+      "updatedAt": "2026-08-13T07:42:57Z",
+      "surfaceId": "surface-P09-smart-catalog-drawer",
+      "displayWhenClosed": "sidebar-only",
+      "order": 5
+    },
+    {
+      "id": "ANN-P09-007",
+      "pageKey": "P09",
+      "target": {
+        "selector": "#smart-fill-overlay",
+        "fallbackText": "",
+        "strategy": "id",
+        "sourceElementId": "P09-E060",
+        "boundsHint": {
+          "text": "",
+          "tag": "div"
+        }
+      },
+      "title": "未命名标注",
+      "contentMarkdown": "### 业务含义\n\n「跳转」用于连接当前页面与下一步业务流程。\n\n### 跳转规则\n\n- 用户完成当前操作后进入目标页面。\n- 跳转时需要带入当前业务对象的标识信息。\n- 返回时应保留用户上一次的筛选或编辑状态。\n\n### 跳转流程\n\n```mermaid\nflowchart LR\n  A[当前页面] --\u003e B[触发跳转]\n  B --\u003e C{校验通过}\n  C --\u003e|是| D[目标页面]\n  C --\u003e|否| E[停留并提示]\n  D --\u003e F[返回时保留上下文]\n```\n\n### 分支情况\n\n- 成功：进入目标页面。\n- 失败：停留当前页面并提示原因。\n- 权限不足：提示无权限或隐藏入口。\n\n### 待确认\n\n- 跳转目标页面是否已明确？\n- 是否需要区分不同角色的跳转路径？\n",
+      "devNotesMarkdown": null,
+      "audienceMode": "product-review",
+      "annotationType": "J",
+      "kind": "flow",
+      "topics": [
+        "interaction",
+        "flow"
+      ],
+      "dimension": "Flow and navigation",
+      "priority": "medium",
+      "visible": true,
+      "source": {
+        "type": "prototype",
+        "ref": "page-map:P09-E060"
+      },
+      "evidence": [
+        "selector：#smart-fill-overlay"
+      ],
+      "nextActions": [
+        "触发 `该元素` 后需要确认目标页面、返回路径或二级承载面。"
+      ],
+      "dependencies": [],
+      "risks": [],
+      "openQuestions": [
+        "该说明基于原型结构推断，需确认 PRD、上游页面级需求说明文档或人工评审中的最终规则。"
+      ],
+      "candidateId": "CAND-P09-059",
+      "selectorQuality": {
+        "level": "stable",
+        "issues": []
+      },
+      "createdBy": "ai",
+      "review": {
+        "required": true,
+        "status": "pending",
+        "reason": "product-copy-draft"
+      },
+      "updatedAt": "2026-08-13T07:42:57Z",
+      "order": 7
+    },
+    {
+      "id": "ANN-P09-008",
+      "pageKey": "P09",
+      "target": {
+        "selector": "#smart-fill-input",
+        "fallbackText": "",
+        "strategy": "manual",
+        "sourceElementId": "P09-E063",
+        "boundsHint": {
+          "text": "",
+          "tag": "textarea"
+        }
+      },
+      "title": "未命名标注",
+      "contentMarkdown": "### 业务含义\n\n* 表单和上传附件必须输入一个\n* 智能填充后提示“成功填充N条数据”。智能填充校验信息项名称，若与原由信息项名称重复则智能识别不进行填充，提示“成功填充N数据，N数据重复未进行填充”",
+      "devNotesMarkdown": null,
+      "audienceMode": "product-review",
+      "annotationType": "C",
+      "kind": "form",
+      "topics": [
+        "surface",
+        "form",
+        "field",
+        "field-rule"
+      ],
+      "dimension": "Surface field",
+      "priority": "medium",
+      "visible": true,
+      "source": {
+        "type": "prototype",
+        "ref": "page-map:P09-E063"
+      },
+      "evidence": [
+        "selector：#smart-fill-input",
+        "二级界面：智能添加信息项"
+      ],
+      "nextActions": [],
+      "dependencies": [],
+      "risks": [],
+      "openQuestions": [
+        "该说明基于原型结构推断，需确认 PRD、上游页面级需求说明文档或人工评审中的最终规则。"
+      ],
+      "candidateId": "CAND-P09-062",
+      "selectorQuality": {
+        "level": "stable",
+        "issues": []
+      },
+      "createdBy": "ai",
+      "review": {
+        "required": true,
+        "status": "pending",
+        "reason": "product-copy-draft"
+      },
+      "updatedAt": "2026-08-17T08:11:26.694Z",
+      "surfaceId": "surface-P09-smart-fill-modal",
+      "displayWhenClosed": "sidebar-only",
+      "order": 8
+    },
+    {
+      "id": "ANN-P09-009",
+      "pageKey": "P09",
+      "target": {
+        "selector": "#file-upload",
+        "fallbackText": "",
+        "strategy": "id",
+        "sourceElementId": "P09-E065",
+        "boundsHint": {
+          "text": "",
+          "tag": "input"
+        }
+      },
+      "title": "未命名标注",
+      "contentMarkdown": "### 业务含义\n\n「当前区域」是当前二级界面中的业务字段，用于记录、筛选或确认与当前操作直接相关的信息。\n\n### 填写规则\n\n- 优先以字段标签、分组标题和页面说明确定字段含义，placeholder 只能作为输入示例。\n- 必填字段为空时，应在提交前提示用户补充；非必填字段应允许留空。\n- 字段内容变更后，应只影响当前二级界面中的待保存内容，提交成功前不直接改动主页面数据。\n\n### 状态与异常\n\n- 校验失败时，应在字段附近展示错误提示。\n- 保存失败时，应保留用户已填写内容。\n- 关闭界面前，如果存在未保存内容，应根据业务需要提示用户确认。\n\n### 待确认\n\n- 字段是否必填？\n- 默认值从哪里来？\n",
+      "devNotesMarkdown": null,
+      "audienceMode": "product-review",
+      "annotationType": "C",
+      "kind": "form",
+      "topics": [
+        "surface",
+        "form",
+        "field",
+        "field-rule"
+      ],
+      "dimension": "Surface field",
+      "priority": "medium",
+      "visible": true,
+      "source": {
+        "type": "prototype",
+        "ref": "page-map:P09-E065"
+      },
+      "evidence": [
+        "selector：#file-upload",
+        "二级界面：智能添加信息项"
+      ],
+      "nextActions": [],
+      "dependencies": [],
+      "risks": [],
+      "openQuestions": [
+        "该说明基于原型结构推断，需确认 PRD、上游页面级需求说明文档或人工评审中的最终规则。"
+      ],
+      "candidateId": "CAND-P09-064",
+      "selectorQuality": {
+        "level": "stable",
+        "issues": []
+      },
+      "createdBy": "ai",
+      "review": {
+        "required": true,
+        "status": "pending",
+        "reason": "product-copy-draft"
+      },
+      "updatedAt": "2026-08-13T07:42:57Z",
+      "surfaceId": "surface-P09-smart-fill-modal",
+      "displayWhenClosed": "sidebar-only",
+      "order": 9
+    },
+    {
+      "id": "ANN-P09-010",
+      "pageKey": "P09",
+      "target": {
+        "selector": "button[onclick=\"this.closest('#smart-upload-preview').querySelectorAll('.smart-upload-item').length\u003e1?this.closest('.smart-upload-item').remove():(document.getElementById('smart-upload-preview').classList.add('hidden'),document.getElementById('smart-upload-preview').innerHTML='');document.getElementById('smart-upload-input').value='';\"]",
+        "fallbackText": "",
+        "strategy": "handler",
+        "sourceElementId": "P09-E068",
+        "boundsHint": {
+          "text": "",
+          "tag": "button"
+        }
+      },
+      "title": "未命名标注",
+      "contentMarkdown": "### 业务含义\n\n「操作」关键操作入口。\n\n### 交互规则\n\n- 用户点击「操作」后，系统应执行与该入口对应的业务动作。\n- 操作前应校验当前用户、当前对象状态和必要输入是否满足条件。\n- 若操作在当前页完成，应给出明确成功反馈并更新相关区域。\n\n### 状态与异常\n\n- 操作完成后：20\n\n### 证据\n\n- selector：button[onclick=\"this.closest('#smart-upload-preview').querySelectorAll('.smart-upload-item').length\u003e1?this.closest('.smart-upload-item').remove():(document.getElementById('smart-upload-preview').classList.add('hidden'),document.getElementById('smart-upload-preview').innerHTML='');document.getElementById('smart-upload-input').value='';\"]\n- 短暂反馈：20\n\n### 待确认\n\n- 点击后的目标页面、弹窗或状态变化是否已确认？\n- 是否存在角色权限、状态限制或二次确认要求？\n- 候选证据是否与 PRD 或上游页面级需求说明文档一致？\n",
+      "devNotesMarkdown": null,
+      "audienceMode": "product-review",
+      "annotationType": "A",
+      "kind": "interaction",
+      "topics": [
+        "business",
+        "interaction",
+        "flow"
+      ],
+      "dimension": "Primary action",
+      "priority": "high",
+      "visible": true,
+      "source": {
+        "type": "prototype",
+        "ref": "page-map:P09-E068"
+      },
+      "evidence": [
+        "selector：button[onclick=\"this.closest('#smart-upload-preview').querySelectorAll('.smart-upload-item').length\u003e1?this.closest('.smart-upload-item').remove():(document.getElementById('smart-upload-preview').classList.add('hidden'),document.getElementById('smart-upload-preview').innerHTML='');document.getElementById('smart-upload-input').value='';\"]",
+        "短暂反馈：20"
+      ],
+      "nextActions": [
+        "点击 `该元素` 后需要确认页面/弹窗/状态变化、成功反馈和失败处理。"
+      ],
+      "dependencies": [],
+      "risks": [],
+      "openQuestions": [
+        "该说明基于原型结构推断，需确认 PRD、上游页面级需求说明文档或人工评审中的最终规则。"
+      ],
+      "candidateId": "CAND-P09-067",
+      "selectorQuality": {
+        "level": "stable",
+        "issues": []
+      },
+      "createdBy": "ai",
+      "review": {
+        "required": true,
+        "status": "pending",
+        "reason": "product-copy-draft"
+      },
+      "updatedAt": "2026-08-13T07:42:57Z",
+      "order": 10
+    }
+  ],
+  "project": {
+    "id": "prototype",
+    "name": "数据服务平台 - 门户首页",
+    "source": "inline"
+  },
+  "productProfile": {
+    "productName": "数据服务平台 20 yiyun",
+    "productType": "ai_enterprise_app",
+    "productForms": [
+      "B端应用",
+      "AI产品",
+      "数据产品",
+      "SaaS产品",
+      "内容/工具产品"
+    ],
+    "primaryUsers": [
+      "业务用户"
+    ],
+    "annotationMode": "standard",
+    "enabledAnnotationTypes": [
+      "P",
+      "E",
+      "C",
+      "A",
+      "J",
+      "S",
+      "R",
+      "PERM",
+      "DATA",
+      "AI",
+      "PROMPT",
+      "CTX",
+      "HITL",
+      "FALLBACK",
+      "METRIC",
+      "SOURCE",
+      "FILTER",
+      "REFRESH",
+      "DRILL",
+      "ROLE",
+      "PLAN",
+      "TENANT",
+      "CONTENT",
+      "PUBLISH",
+      "MOD",
+      "REC",
+      "TRACK"
+    ],
+    "inferred": true
+  },
+  "audienceMode": "product-review",
+  "productContext": {
+    "productName": "数据服务平台 20 yiyun",
+    "productType": "ai_enterprise_app",
+    "productForms": [
+      "B端应用",
+      "AI产品"
+    ],
+    "primaryUsers": [
+      "业务用户"
+    ],
+    "enabledAnnotationTypes": [
+      "P",
+      "E",
+      "C",
+      "A",
+      "J",
+      "S",
+      "R",
+      "PERM",
+      "DATA",
+      "AI",
+      "PROMPT",
+      "CTX",
+      "HITL",
+      "FALLBACK"
+    ],
+    "roles": [],
+    "coreObjects": [],
+    "coreFlows": [],
+    "pages": [
+      {
+        "pageKey": "P01",
+        "pageName": "_app_test",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「_app_test」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P02",
+        "pageName": "_flow_test",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「_flow_test」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P03",
+        "pageName": "添加弹窗组件 - 占位",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「添加弹窗组件 - 占位」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P04",
+        "pageName": "数据服务平台 - 工作台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 工作台」相关的业务操作。",
+        "primaryTasks": [
+          "5 目录发布审核",
+          "2 需求审核"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P05",
+        "pageName": "数据服务平台 - 告警消息",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 告警消息」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择",
+          "10 条/页",
+          "序号 任务名称 告警底座 消息内容 告警时间 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P06",
+        "pageName": "数据服务平台 - 已申请数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已申请数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 接口 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 资源所属方 资源申请…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P07",
+        "pageName": "数据服务平台 - 已授权数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已授权数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 接口 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 资源所属方 资源申请…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P08",
+        "pageName": "数据服务平台 - 能力封装申请",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 能力封装申请」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 \\u6761/\\u9875",
+          "序号 模型名称 任务名称 关联接口名称 状态 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P09",
+        "pageName": "数据服务平台 - 目录编制",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录编制」相关的业务操作。",
+        "primaryTasks": [
+          "以概况政务数据资源目录内容的标题和“信息”字样…",
+          "请选择 经济建设 教育科技 社会保障 医疗卫生…",
+          "请选择 人口基础信息 法人基础信息 空间地理基…",
+          "has-license",
+          "请选择 政务服务 市场监管 公共安全 城市治理…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P10",
+        "pageName": "数据服务平台 - 目录审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 人民出版社有限公司 xx市民政局 xx…",
+          "序号 数据资源目录代码 数据资源名称 数据资源…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P11",
+        "pageName": "数据服务平台 - 目录编制",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录编制」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10条/页 20条/页 50条/页 100条/页",
+          "序号 数据资源目录代码 数据资源目录名称 是否登记 关联应用系统…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P12",
+        "pageName": "数据服务平台 - 数据模型",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据模型」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 数据模型名称 数据模型描述 数据资源提供…",
+          "连接状态"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P13",
+        "pageName": "数据服务平台 - 场景配置",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景配置」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 场景名称 数据目录数 状态 更新时间 操作",
+          "选择 目录名称 服务类型 所属单位"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P14",
+        "pageName": "数据服务平台 - 数据篮",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据篮」相关的业务操作。",
+        "primaryTasks": [
+          "需求级别 需求目录 需求服务 服务类型 数据提…",
+          "序号 附件名称 附件类型 上传人 所属数据 说…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P15",
+        "pageName": "数据服务平台 - 已申请数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已申请数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P16",
+        "pageName": "数据服务平台 - 数据申请审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据申请审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P17",
+        "pageName": "数据服务平台 - 资源续期工单",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源续期工单」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 目录名称 服务名称 服务类型 数据申请方…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P18",
+        "pageName": "数据服务平台 - 资源续期审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源续期审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 目录名称 服务名称 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P19",
+        "pageName": "数据服务平台 - 需求受理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 需求受理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 需求场景 需求类型 需求目录 需求服务 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P20",
+        "pageName": "数据服务平台 - 帮助中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 帮助中心」相关的业务操作。",
+        "primaryTasks": [
+          "查看解答\u003e\u003e",
+          "请输入",
+          "10 条/页"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P21",
+        "pageName": "数据服务平台 - 门户首页",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 门户首页」相关的业务操作。",
+        "primaryTasks": [
+          "01 2026-08 数据服务平台 3.0 版…",
+          "28 2026-07 智能问答助手升级：支持自…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P22",
+        "pageName": "数据服务平台 - 监控看板",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 监控看板」相关的业务操作。",
+        "primaryTasks": [
+          "今日 本周 本月 本季度"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P23",
+        "pageName": "数据服务平台 - 供给服务监控",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 供给服务监控」相关的业务操作。",
+        "primaryTasks": [
+          "请输入服务名称",
+          "请选择 市民政局 市公安局 市市场监管局 市卫…",
+          "序号 服务名称 所属部门 更新时间 操作 1 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P24",
+        "pageName": "数据服务平台 - 我的消息",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 我的消息」相关的业务操作。",
+        "primaryTasks": [
+          "10 条/页",
+          "序号 消息 审批结果 发送时间 操作 1 【进…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P25",
+        "pageName": "数据服务平台 - 异议受理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 异议受理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 资源申请 其他",
+          "10条/页 20条/页 50条/页",
+          "异议标题 异议对象 服务名称 异议提出单位 创…",
+          "异议标题 异议对象 服务名称 异议提出单位 受…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P26",
+        "pageName": "数据服务平台 - 在线开发",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 在线开发」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P27",
+        "pageName": "数据服务平台 - 应用中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 应用中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索应用名称..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P28",
+        "pageName": "应用详情 - 数据服务平台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「应用详情 - 数据服务平台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P29",
+        "pageName": "数据服务平台 - 数据中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据中心」相关的业务操作。",
+        "primaryTasks": [
+          "请输入关键词搜索数据目录...",
+          "税务登记信息 有条件共享 有条件开放 提供机构…",
+          "电子证照信息 无条件共享 无条件开放 提供机构…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P30",
+        "pageName": "数据服务平台 - 数据详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据详情」相关的业务操作。",
+        "primaryTasks": [
+          "字段名称 字段描述 类型 是否必填 enter…",
+          "字段名称 字段描述 字段类型 字段长度 是否主…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P31",
+        "pageName": "数据服务平台 - 材料中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 材料中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索材料名称...",
+          "最新发布 下载量 名称"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P32",
+        "pageName": "数据服务平台 - 场景中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索场景名称...",
+          "政务服务 婚姻登记查询 提供婚姻登记信息查询服…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P33",
+        "pageName": "数据服务平台 - 场景详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景详情」相关的业务操作。",
+        "primaryTasks": [
+          "搜索数据资源..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P34",
+        "pageName": "数据服务平台 - 工作动态",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 工作动态」相关的业务操作。",
+        "primaryTasks": [
+          "搜索动态标题..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P35",
+        "pageName": "数据服务平台 - 配额申请工单",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 配额申请工单」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 条/页 20 条/页 50 条/页",
+          "序号 部门名称 申请时间 状态 操作 1 数据…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P36",
+        "pageName": "数据服务平台 - 配额分配审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 配额分配审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 条/页",
+          "序号 部门名称 申请时间 操作 1 数据要素事…",
+          "序号 部门名称 审核结果 已分配 已驳回 确定…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P37",
+        "pageName": "数据服务平台 - 数据超市",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据超市」相关的业务操作。",
+        "primaryTasks": [
+          "搜索",
+          "请输入关键词"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P38",
+        "pageName": "数据服务平台 - 资源详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源详情」相关的业务操作。",
+        "primaryTasks": [
+          "序号 字段名称 字段类型 字段描述 1 id …",
+          "id ip type create_by up…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P39",
+        "pageName": "数据服务平台 - 资源详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源详情」相关的业务操作。",
+        "primaryTasks": [
+          "序号 名称 描述 1 creditCode 统…",
+          "错误代码"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P40",
+        "pageName": "数据服务平台 - 新增场景",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 新增场景」相关的业务操作。",
+        "primaryTasks": [
+          "请输入场景名称",
+          "请输入图标名称，如 fa-building",
+          "请选择所属领域 一码一表 智慧治理 民生保障 …",
+          "目录名称 / 所属部门",
+          "选择框 目录名称 服务类型 所属单位 发布时间…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P41",
+        "pageName": "数据服务平台 - 场景管理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景管理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 已关联 未关联",
+          "10 条/页"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P42",
+        "pageName": "数据服务平台 - 服务交付",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务交付」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 服务名称 接口来源 数据资源目录名称 数…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P43",
+        "pageName": "数据服务平台 - 服务交付",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务交付」相关的业务操作。",
+        "primaryTasks": [
+          "service-type",
+          "请输入",
+          "行政复议主表信息接口服务",
+          "api-type",
+          "return-type"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P44",
+        "pageName": "数据服务平台 - 服务注册",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务注册」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 接口 库表 文件",
+          "序号 服务名称 服务类型 数据资源目录名称 业…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P45",
+        "pageName": "数据服务平台 - 服务注册新增",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务注册新增」相关的业务操作。",
+        "primaryTasks": [
+          "请输入目录名称",
+          "请输入",
+          "service-type",
+          "api-source",
+          "请选择"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P46",
+        "pageName": "智能问答助手 - 数据服务平台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「智能问答助手 - 数据服务平台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P47",
+        "pageName": "数据服务平台 - SQL开发",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - SQL开发」相关的业务操作。",
+        "primaryTasks": [
+          "运行SQL",
+          "enterprise_name credit_…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P48",
+        "pageName": "数据服务平台 - 运营看板",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 运营看板」相关的业务操作。",
+        "primaryTasks": [
+          "本月 上月 本季度 本年度",
+          "全部 市直部门 区县",
+          "部门名称 目录总数 已挂接目录数 挂接率 无条…",
+          "部门/地市名称 资源总数 库表资源数 文件资源…",
+          "部门/地市名称 资源被申请次数 被申请资源数 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P49",
+        "pageName": "数据服务平台 - 任务详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 任务详情」相关的业务操作。",
+        "primaryTasks": [
+          "目录名称 服务名称 服务类型 授权开始时间 授…",
+          "资源名称 资源类型 更新时间 操作 企业标签接…",
+          "姓名 账号 电话 单位名称 张三 zhangs…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P50",
+        "pageName": "数据服务平台 - 开发工作台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 开发工作台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      }
+    ],
+    "generatedAt": "2026-08-13T07:42:38Z",
+    "sources": []
+  },
+  "_draftCreatedAt": 1786956443383
+}
+</script>
+<script src="./prototype-annotator/runtime/markdown-renderer.js"></script>
+<script src="./prototype-annotator/runtime/mermaid-loader.js"></script>
+<script src="./prototype-annotator/annotations-data.js"></script>
+<script src="./prototype-annotator/runtime/prototype-annotator.js?v=20260901c"></script>
+<!-- /Prototype Annotator runtime -->
+    <script src="inventory_catalog_form.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 服务使用评价</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>数据资源共享</span>
+                <span class="text-gray-300">/</span>
+                <span>申请管理</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">服务使用评价</span>
+            </div>
+
+            <div class="flex-1 p-3 flex flex-col gap-2 overflow-y-auto">
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] py-3 px-5 shrink-0">
+                    <div class="flex items-center gap-6 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">场景名称：</label>
+                            <input type="text" id="search-scene" placeholder="请输入" class="w-[220px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">服务名称：</label>
+                            <input type="text" id="search-name" placeholder="请输入" class="w-[240px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <button onclick="resetSearch()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right text-xs"></i>
+                                重置
+                            </button>
+                            <button onclick="doSearch()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-search text-xs"></i>
+                                查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col">
+                    <div class="mx-3 px-0 py-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+                        <h2 class="text-[16px] font-bold text-[#303133]">服务使用评价列表</h2>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="刷新" onclick="render()">
+                                <i class="fa-solid fa-rotate-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-auto px-3">
+                        <table class="w-full text-sm table-fixed">
+                            <thead>
+                                <tr class="bg-gray-50 whitespace-nowrap">
+                                    <th class="w-[56px] px-4 py-3 text-left font-medium text-[#606266]">序号</th>
+                                    <th class="px-4 py-3 text-left font-medium text-[#606266]">场景名称</th>
+                                    <th class="w-[180px] px-4 py-3 text-left font-medium text-[#606266]">数据资源目录名称</th>
+                                    <th class="w-[180px] px-4 py-3 text-left font-medium text-[#606266]">服务名称</th>
+                                    <th class="w-[80px] px-4 py-3 text-left font-medium text-[#606266]">服务类型</th>
+                                    <th class="w-[130px] px-4 py-3 text-left font-medium text-[#606266]">所属部门</th>
+                                    <th class="w-[96px] px-4 py-3 text-left font-medium text-[#606266]">
+                                        <div class="relative inline-flex items-center gap-1 whitespace-nowrap">
+                                            <span>评价状态</span>
+                                            <button onclick="toggleStatusFilter(event)" class="text-[#909399] hover:text-[#194AD1] transition-colors">
+                                                <i class="fa-solid fa-filter text-xs"></i>
+                                            </button>
+                                            <div id="filter-status" class="hidden absolute left-0 top-full mt-2 w-[110px] bg-white border border-gray-200 rounded-md shadow-lg z-20 py-1 font-normal text-[13px] text-[#606266]">
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyStatusFilter('')">全部</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyStatusFilter('待评价')">待评价</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyStatusFilter('已评价')">已评价</div>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="w-[150px] px-4 py-3 text-left font-medium text-[#606266] cursor-pointer select-none" onclick="toggleTimeSort()">评价时间<i id="time-sort-icon" class="fa-solid fa-sort ml-1 text-[#909399] text-xs"></i></th>
+                                    <th class="w-[100px] px-4 py-3 text-left font-medium text-[#606266]">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="mx-3 px-4 py-4 border-t border-gray-100 flex items-center justify-between shrink-0">
+                        <div class="text-sm text-[#606266]">共 <span class="font-medium" id="total-count">0</span> 条</div>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-left text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-[#194AD1] bg-[#194AD1] text-white rounded text-sm">1</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 评价弹窗 -->
+    <div id="evaluate-modal" class="hidden fixed inset-0 z-[100]">
+        <div class="absolute inset-0 bg-black/30" onclick="closeEvaluateModal()"></div>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] max-w-[94vw] bg-white rounded-lg shadow-2xl">
+            <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between">
+                <h3 id="evaluate-title" class="font-semibold text-base text-[#303133]">服务使用评价</h3>
+                <button onclick="closeEvaluateModal()" class="w-8 h-8 flex items-center justify-center rounded-full text-[#909399] hover:bg-gray-100 hover:text-[#606266] transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="px-6 py-5 space-y-4 text-sm">
+                <div class="flex items-center gap-2">
+                    <span class="text-[#909399] w-[84px] shrink-0 text-right">场景名称：</span>
+                    <span id="evaluate-scene" class="text-[#303133]"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-[#909399] w-[84px] shrink-0 text-right">服务名称：</span>
+                    <span id="evaluate-service" class="text-[#303133]"></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <label class="w-[84px] shrink-0 text-right text-[#606266]"><span class="text-red-500">*</span> 评价等级</label>
+                    <select id="evaluate-level" class="flex-1 h-[32px] px-3 border border-gray-200 rounded-md bg-white outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        <option>满意</option>
+                        <option>一般</option>
+                        <option>不满意</option>
+                    </select>
+                </div>
+                <div class="flex items-start gap-3">
+                    <label class="w-[84px] shrink-0 text-right text-[#606266] pt-1.5">评价内容</label>
+                    <textarea id="evaluate-content" rows="4" placeholder="请输入评价内容" class="flex-1 px-3 py-2 border border-gray-200 rounded-md outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all resize-none"></textarea>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+                <button onclick="closeEvaluateModal()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+                <button id="evaluate-submit" onclick="submitEvaluate()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">提交评价</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tableData = [
+            { id: 1, scene: '婚姻登记查询', catalog: '婚姻登记信息', name: '婚姻登记信息查询服务', type: '接口', dept: '市民政局', status: '已评价', level: '满意', content: '接口响应稳定，数据准确，满足婚姻登记核验需求。', time: '2026-06-10 09:20:31' },
+            { id: 2, scene: '婚姻登记查询', catalog: '婚姻登记信息', name: '婚姻状况核验服务', type: '接口', dept: '市民政局', status: '待评价', level: '', content: '', time: '--' },
+            { id: 3, scene: '企业信用查询', catalog: '企业登记信息', name: '企业基本信息查询服务', type: '接口', dept: '市市场监管局', status: '已评价', level: '一般', content: '接口字段较全，但返回速度偏慢，希望优化。', time: '2026-06-08 14:12:05' },
+            { id: 4, scene: '人口信息查询', catalog: '人口基础信息', name: '人口基础信息查询服务', type: '接口', dept: '市公安局', status: '待评价', level: '', content: '', time: '--' },
+            { id: 5, scene: '健康医疗服务', catalog: '居民健康档案', name: '健康档案查询服务', type: '接口', dept: '市卫健委', status: '已评价', level: '满意', content: '数据更新及时，接口文档清晰。', time: '2026-06-05 10:41:18' },
+            { id: 6, scene: '教育资源查询', catalog: '学籍信息', name: '学籍信息查询服务', type: '库表', dept: '市教育局', status: '待评价', level: '', content: '', time: '--' }
+        ];
+
+        const statusStyle = {
+            '待评价': 'text-[#E6A23C] bg-[#FDF6EC]',
+            '已评价': 'text-green-600 bg-[#f0fdf4]'
+        };
+
+        let statusFilter = '';
+        let timeSort = '';
+        let currentId = null;
+
+        function toggleStatusFilter(event) {
+            event.stopPropagation();
+            document.getElementById('filter-status').classList.toggle('hidden');
+        }
+
+        function applyStatusFilter(value) {
+            statusFilter = value;
+            document.getElementById('filter-status').classList.add('hidden');
+            render();
+        }
+
+        document.addEventListener('click', () => document.getElementById('filter-status').classList.add('hidden'));
+
+        function toggleTimeSort() {
+            timeSort = timeSort === 'asc' ? 'desc' : 'asc';
+            document.getElementById('time-sort-icon').className = timeSort === 'asc'
+                ? 'fa-solid fa-sort-up ml-1 text-[#194AD1] text-xs'
+                : 'fa-solid fa-sort-down ml-1 text-[#194AD1] text-xs';
+            render();
+        }
+
+        function filtered() {
+            const scene = document.getElementById('search-scene').value.trim();
+            const name = document.getElementById('search-name').value.trim();
+            let list = tableData.filter(row =>
+                (!scene || row.scene.includes(scene)) &&
+                (!name || row.name.includes(name)) &&
+                (!statusFilter || row.status === statusFilter));
+            if (timeSort) {
+                list = [...list].sort((a, b) => timeSort === 'asc' ? a.time.localeCompare(b.time) : b.time.localeCompare(a.time));
+            }
+            return list;
+        }
+
+        function render() {
+            const list = filtered();
+            const body = document.getElementById('table-body');
+            body.innerHTML = list.length ? list.map((row, index) => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="px-4 py-4 text-[#606266]">${index + 1}</td>
+                    <td class="px-4 py-4 text-[#303133] truncate" title="${row.scene}">${row.scene}</td>
+                    <td class="px-4 py-4 text-[#606266] truncate" title="${row.catalog}">${row.catalog}</td>
+                    <td class="px-4 py-4 text-[#303133] truncate" title="${row.name}">${row.name}</td>
+                    <td class="px-4 py-4 text-[#606266]">${row.type}</td>
+                    <td class="px-4 py-4 text-[#606266] truncate" title="${row.dept}">${row.dept}</td>
+                    <td class="px-4 py-4">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[13px] whitespace-nowrap ${statusStyle[row.status]}">
+                            <span class="w-1.5 h-1.5 rounded-full bg-current"></span>${row.status}
+                        </span>
+                    </td>
+                    <td class="px-4 py-4 text-[#606266] whitespace-nowrap">${row.time}</td>
+                    <td class="px-4 py-4 whitespace-nowrap">
+                        ${row.status === '待评价'
+                            ? `<button onclick="openEvaluate(${row.id})" class="text-[#194AD1] hover:text-[#143FB2]">评价</button>`
+                            : `<button onclick="openEvaluate(${row.id})" class="text-[#194AD1] hover:text-[#143FB2]">查看</button>`}
+                    </td>
+                </tr>`).join('') : '<tr><td colspan="9" class="py-16 text-center text-[#909399]">暂无数据</td></tr>';
+            document.getElementById('total-count').textContent = list.length;
+        }
+
+        function doSearch() { render(); }
+
+        function resetSearch() {
+            document.getElementById('search-scene').value = '';
+            document.getElementById('search-name').value = '';
+            statusFilter = '';
+            render();
+        }
+
+        function openEvaluate(id) {
+            const row = tableData.find(item => item.id === id);
+            if (!row) return;
+            currentId = id;
+            const readOnly = row.status === '已评价';
+            document.getElementById('evaluate-title').textContent = readOnly ? '评价详情' : '服务使用评价';
+            document.getElementById('evaluate-scene').textContent = row.scene;
+            document.getElementById('evaluate-service').textContent = row.name;
+            document.getElementById('evaluate-level').value = row.level || '满意';
+            document.getElementById('evaluate-level').disabled = readOnly;
+            document.getElementById('evaluate-content').value = row.content || '';
+            document.getElementById('evaluate-content').readOnly = readOnly;
+            document.getElementById('evaluate-submit').classList.toggle('hidden', readOnly);
+            document.getElementById('evaluate-modal').classList.remove('hidden');
+        }
+
+        function closeEvaluateModal() {
+            document.getElementById('evaluate-modal').classList.add('hidden');
+        }
+
+        function submitEvaluate() {
+            const row = tableData.find(item => item.id === currentId);
+            if (!row) return;
+            const date = new Date();
+            const pad = value => String(value).padStart(2, '0');
+            row.level = document.getElementById('evaluate-level').value;
+            row.content = document.getElementById('evaluate-content').value.trim();
+            row.status = '已评价';
+            row.time = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+            closeEvaluateModal();
+            render();
+            showToast('评价提交成功');
+        }
+
+        function showToast(message) {
+            let toast = document.getElementById('page-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'page-toast';
+                toast.className = 'fixed top-6 left-1/2 -translate-x-1/2 z-[200] px-5 py-2.5 rounded-lg shadow-xl text-white text-sm bg-gradient-to-r from-[#194AD1] to-[#0d6efd] opacity-0 -translate-y-5 transition-all duration-300 pointer-events-none';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = message;
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', '-translate-y-5'));
+            setTimeout(() => toast.classList.add('opacity-0', '-translate-y-5'), 2000);
+        }
+
+        render();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 服务申请工单</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="relative group cursor-pointer">
+                <div class="flex items-center gap-2 hover:text-gray-200 transition-colors">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                    <span>admin</span>
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </div>
+                <div class="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg py-1 hidden group-hover:block z-50">
+                    <a href="admin_workbench.html" class="block px-4 py-1.5 text-sm text-gray-700 hover:bg-gray-50">进入后台</a>
+                    <a href="#" class="block px-4 py-1.5 text-sm text-gray-700 hover:bg-gray-50">退出登录</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>数据资源共享</span>
+                <span class="text-gray-300">/</span>
+                <span>申请管理</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">服务申请工单</span>
+            </div>
+
+            <div class="flex-1 p-3 flex flex-col gap-2 overflow-y-auto">
+                <!-- 搜索区 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] py-3 px-5 shrink-0">
+                    <div class="flex items-center gap-6 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium">场景名称：</label>
+                            <input type="text" id="search-scene" placeholder="请输入" class="w-[220px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium">服务名称：</label>
+                            <input type="text" id="search-name" placeholder="请输入" class="w-[220px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium">服务类型：</label>
+                            <select id="search-type" class="w-[160px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                                <option value="">全部</option>
+                                <option>接口</option>
+                                <option>库表</option>
+                                <option>文件</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <button onclick="resetSearch()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right text-xs"></i>
+                                重置
+                            </button>
+                            <button onclick="doSearch()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-search text-xs"></i>
+                                查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 服务申请工单列表 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col">
+                    <div class="mx-3 px-0 py-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+                        <div>
+                            <h2 class="text-[16px] font-bold text-[#303133]">服务申请工单列表</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="刷新">
+                                <i class="fa-solid fa-rotate-right text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="导出">
+                                <i class="fa-solid fa-download text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="设置">
+                                <i class="fa-solid fa-gear text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-auto px-3">
+                        <table class="w-full text-sm table-fixed">
+                            <thead>
+                                <tr class="bg-gray-50 whitespace-nowrap">
+                                    <th class="w-[56px] px-3 py-3 text-left font-medium text-[#606266]">序号</th>
+                                    <th class="w-[125px] px-3 py-3 text-left font-medium text-[#606266]">场景名称</th>
+                                    <th class="w-[145px] px-3 py-3 text-left font-medium text-[#606266]">目录名称</th>
+                                    <th class="w-[160px] px-3 py-3 text-left font-medium text-[#606266]">服务名称</th>
+                                    <th class="w-[76px] px-3 py-3 text-center font-medium text-[#606266]">服务类型</th>
+                                    <th class="w-[110px] px-3 py-3 text-center font-medium text-[#606266]">申请部门</th>
+                                    <th class="w-[110px] px-3 py-3 text-center font-medium text-[#606266]">所属部门</th>
+                                    <th class="w-[88px] px-3 py-3 text-center font-medium text-[#606266]">
+                                        <div class="relative inline-flex items-center justify-center gap-1">
+                                            <span>状态</span>
+                                            <button type="button" onclick="toggleStatusMenu(event)" class="text-[#909399] hover:text-[#194AD1] transition-colors">
+                                                <i class="fa-solid fa-filter text-xs" aria-hidden="true"></i>
+                                            </button>
+                                            <div id="status-filter-menu" class="hidden absolute left-0 top-6 w-[100px] bg-white border border-gray-200 rounded-md shadow-lg py-1 z-20 text-left font-normal">
+                                                <button type="button" onclick="pickStatus('')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">全部</button>
+                                                <button type="button" onclick="pickStatus('待审核')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">待审核</button>
+                                                <button type="button" onclick="pickStatus('已通过')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">已通过</button>
+                                                <button type="button" onclick="pickStatus('已退回')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">已退回</button>
+                                                <button type="button" onclick="pickStatus('已撤回')" class="block w-full text-left px-3 py-1.5 text-sm text-[#606266] hover:bg-gray-50">已撤回</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="w-[140px] px-3 py-3 text-right font-medium text-[#606266] cursor-pointer select-none" onclick="toggleSort()">
+                                        创建时间<i id="sort-icon" class="fa-solid fa-sort ml-1 text-[#909399] text-xs"></i>
+                                    </th>
+                                    <th class="w-[132px] px-3 py-3 text-left font-medium text-[#606266]">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="service-body"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="mx-3 px-5 py-4 border-t border-gray-100 flex items-center justify-between shrink-0">
+                        <div class="text-sm text-[#606266]">
+                            共 <span class="font-medium" id="total-count">0</span> 条
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-left text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-[#194AD1] bg-[#194AD1] text-white rounded">1</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 工单详情抽屉 -->
+    <div id="order-drawer-overlay" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeOrderDrawer()"></div>
+    <div id="order-drawer" class="fixed top-0 right-0 bottom-0 w-[900px] max-w-[96vw] bg-white z-[90] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between shrink-0">
+            <h3 class="font-semibold text-base text-[#303133]">服务申请工单详情</h3>
+            <button onclick="closeOrderDrawer()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="flex border-b border-gray-100 shrink-0">
+            <button id="order-tab-apply" onclick="switchOrderTab('apply')" class="px-6 py-3 font-medium text-sm text-[#194AD1] border-b-2 border-[#194AD1] cursor-pointer">
+                申请信息
+            </button>
+            <button id="order-tab-history" onclick="switchOrderTab('history')" class="px-6 py-3 font-medium text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] cursor-pointer">
+                审批历史
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto">
+            <div id="order-content-apply" class="p-5">
+                <div class="font-medium text-[#303133] mb-4">申请信息</div>
+                <div class="space-y-3 text-sm">
+                    <div class="flex"><span class="w-[104px] shrink-0 text-right text-[#909399]">场景名称：</span><span id="order-scene" class="ml-4 flex-1 text-[#303133]">—</span></div>
+                    <div class="flex"><span class="w-[104px] shrink-0 text-right text-[#909399]">目录名称：</span><span id="order-catalog" class="ml-4 flex-1 text-[#303133]">—</span></div>
+                    <div class="flex"><span class="w-[104px] shrink-0 text-right text-[#909399]">服务名称：</span><span id="order-service" class="ml-4 flex-1 text-[#303133]">—</span></div>
+                    <div class="flex"><span class="w-[104px] shrink-0 text-right text-[#909399]">服务类型：</span><span id="order-type" class="ml-4 flex-1 text-[#303133]">—</span></div>
+                    <div class="flex"><span class="w-[104px] shrink-0 text-right text-[#909399]">申请部门：</span><span id="order-apply-dept" class="ml-4 flex-1 text-[#303133]">—</span></div>
+                    <div class="flex"><span class="w-[104px] shrink-0 text-right text-[#909399]">所属部门：</span><span id="order-owner-dept" class="ml-4 flex-1 text-[#303133]">—</span></div>
+                    <div class="flex"><span class="w-[104px] shrink-0 text-right text-[#909399]">申请时间：</span><span id="order-time" class="ml-4 flex-1 text-[#303133]">—</span></div>
+                    <div class="flex items-center"><span class="w-[104px] shrink-0 text-right text-[#909399]">工单状态：</span><span id="order-status" class="ml-4 text-sm text-amber-600">—</span></div>
+                    <div class="flex"><span class="w-[104px] shrink-0 text-right text-[#909399]">申请说明：</span><span id="order-desc" class="ml-4 flex-1 text-[#303133]">—</span></div>
+                </div>
+            </div>
+
+            <div id="order-content-history" class="p-5 hidden">
+                <div class="font-medium text-[#303133] mb-4">审批历史</div>
+                <div id="order-history-list" class="space-y-4"></div>
+            </div>
+        </div>
+
+        <div class="h-[64px] px-6 flex items-center justify-between border-t border-gray-100 shrink-0">
+            <span class="text-[13px] text-[#909399]">工单编号：<span id="order-no">—</span></span>
+            <button onclick="closeOrderDrawer()" class="px-5 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        const records = [
+            { id: 1, scene: '基层治理数据共享', catalog: '行政复议主表信息', service: '行政复议主表信息接口服务', type: '接口', applyDept: '市司法局', ownerDept: '市大数据局', status: '待审核', time: '2026-04-19 15:31:23' },
+            { id: 2, scene: '政务服务一网通办', catalog: '行政复议答复信息', service: '行政复议答复信息查询服务', type: '接口', applyDept: '市审批服务局', ownerDept: '市司法局', status: '已通过', time: '2026-04-19 15:30:25' },
+            { id: 3, scene: '民生服务分析', catalog: '行政复议申请人信息', service: '行政复议申请人信息服务', type: '库表', applyDept: '市民政局', ownerDept: '市司法局', status: '已退回', time: '2026-04-19 15:30:01' },
+            { id: 4, scene: '基层治理数据共享', catalog: '先行化解信息', service: '先行化解信息文件服务', type: '文件', applyDept: '市市场监管局', ownerDept: '市司法局', status: '待审核', time: '2026-04-19 15:28:04' },
+            { id: 5, scene: '政务服务一网通办', catalog: '行政复议被申请人信息', service: '行政复议被申请人信息服务', type: '库表', applyDept: '市行政审批局', ownerDept: '市司法局', status: '已通过', time: '2026-04-19 15:17:24' },
+            { id: 6, scene: '民生服务分析', catalog: '行政处罚基本信息', service: '行政处罚基本信息查询服务', type: '接口', applyDept: '市司法局', ownerDept: '市大数据局', status: '已退回', time: '2026-04-19 15:04:05' }
+        ];
+
+        const statusStyles = {
+            '待审核': ['bg-amber-500', 'text-amber-600'],
+            '已通过': ['bg-green-500', 'text-green-600'],
+            '已退回': ['bg-red-500', 'text-red-600'],
+            '已撤回': ['bg-gray-400', 'text-gray-500']
+        };
+
+        let statusFilter = '';
+        let sortAsc = false;
+
+        function toggleStatusMenu(event) {
+            event.stopPropagation();
+            document.getElementById('status-filter-menu').classList.toggle('hidden');
+        }
+
+        function pickStatus(value) {
+            statusFilter = value;
+            document.getElementById('status-filter-menu').classList.add('hidden');
+            render();
+        }
+
+        function toggleSort() {
+            sortAsc = !sortAsc;
+            document.getElementById('sort-icon').className = sortAsc
+                ? 'fa-solid fa-sort-up ml-1 text-[#194AD1] text-xs'
+                : 'fa-solid fa-sort-down ml-1 text-[#194AD1] text-xs';
+            render();
+        }
+
+        document.addEventListener('click', () => {
+            document.getElementById('status-filter-menu').classList.add('hidden');
+        });
+
+        function actionLinks(record) {
+            const view = '<a href="javascript:void(0)" onclick="openOrderDrawer(' + record.id + ')" class="text-[#194AD1] hover:text-[#143FB2] text-sm">查看</a>';
+            const edit = '<a href="javascript:void(0)" onclick="showToast(\'重新编辑工单\')" class="text-[#194AD1] hover:text-[#143FB2] text-sm">编辑</a>';
+            const remove = '<a href="javascript:void(0)" onclick="removeRecord(' + record.id + ')" class="text-red-500 hover:text-red-600 text-sm">删除</a>';
+            const withdraw = '<a href="javascript:void(0)" onclick="withdrawRecord(' + record.id + ')" class="text-[#194AD1] hover:text-[#143FB2] text-sm">撤回</a>';
+            if (record.status === '待审核') return view + withdraw;
+            if (record.status === '已通过') return view;
+            return view + edit + remove;
+        }
+
+        function render() {
+            const scene = document.getElementById('search-scene').value.trim();
+            const keyword = document.getElementById('search-name').value.trim();
+            const type = document.getElementById('search-type').value;
+            const list = records.filter(item =>
+                (!scene || item.scene.includes(scene)) &&
+                (!keyword || item.service.includes(keyword)) &&
+                (!type || item.type === type) &&
+                (!statusFilter || item.status === statusFilter)
+            ).sort((a, b) => sortAsc ? a.time.localeCompare(b.time) : b.time.localeCompare(a.time));
+
+            const styleOf = item => statusStyles[item.status];
+            document.getElementById('service-body').innerHTML = list.length ? list.map((item, index) => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors whitespace-nowrap">
+                    <td class="px-3 py-4 text-[#303133]">${index + 1}</td>
+                    <td class="px-3 py-4"><div class="truncate text-[#303133]" title="${item.scene}">${item.scene}</div></td>
+                    <td class="px-3 py-4"><div class="truncate text-[#303133]" title="${item.catalog}">${item.catalog}</div></td>
+                    <td class="px-3 py-4"><div class="truncate text-[#303133]" title="${item.service}">${item.service}</div></td>
+                    <td class="px-3 py-4 text-center text-[#606266]">${item.type}</td>
+                    <td class="px-3 py-4 text-center text-[#606266]"><div class="truncate" title="${item.applyDept}">${item.applyDept}</div></td>
+                    <td class="px-3 py-4 text-center text-[#606266]"><div class="truncate" title="${item.ownerDept}">${item.ownerDept}</div></td>
+                    <td class="px-3 py-4 text-center">
+                        <span class="flex items-center justify-center gap-2">
+                            <span class="w-2 h-2 ${styleOf(item)[0]} rounded-full"></span>
+                            <span class="${styleOf(item)[1]} text-sm">${item.status}</span>
+                        </span>
+                    </td>
+                    <td class="px-3 py-4 text-right text-[#606266]">${item.time}</td>
+                    <td class="px-3 py-4 text-left">
+                        <div class="flex items-center justify-start gap-3">${actionLinks(item)}</div>
+                    </td>
+                </tr>`).join('') : '<tr><td colspan="10" class="py-12 text-center text-[#909399]">暂无数据</td></tr>';
+            document.getElementById('total-count').textContent = list.length;
+        }
+
+        function resetSearch() {
+            document.getElementById('search-scene').value = '';
+            document.getElementById('search-name').value = '';
+            document.getElementById('search-type').value = '';
+            statusFilter = '';
+            render();
+        }
+
+        function doSearch() {
+            render();
+        }
+
+        function withdrawRecord(id) {
+            if (!confirm('确定撤回该需求申请？')) return;
+            records.find(item => item.id === id).status = '已撤回';
+            render();
+            showToast('已撤回');
+        }
+
+        function removeRecord(id) {
+            if (!confirm('删除后不可恢复，确定删除该工单？')) return;
+            const index = records.findIndex(item => item.id === id);
+            if (index > -1) records.splice(index, 1);
+            render();
+            showToast('已删除');
+        }
+
+        function showToast(message) {
+            let toast = document.getElementById('service-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'service-toast';
+                toast.className = 'fixed top-6 left-1/2 -translate-x-1/2 z-[200] px-5 py-2.5 rounded-lg shadow-xl text-white text-sm bg-gradient-to-r from-[#194AD1] to-[#0d6efd] opacity-0 -translate-y-5 transition-all duration-300 pointer-events-none';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = message;
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', '-translate-y-5'));
+            setTimeout(() => toast.classList.add('opacity-0', '-translate-y-5'), 2000);
+        }
+
+        function switchOrderTab(tab) {
+            document.getElementById('order-tab-apply').className = tab === 'apply'
+                ? 'px-6 py-3 font-medium text-sm text-[#194AD1] border-b-2 border-[#194AD1] cursor-pointer'
+                : 'px-6 py-3 font-medium text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] cursor-pointer';
+            document.getElementById('order-tab-history').className = tab === 'history'
+                ? 'px-6 py-3 font-medium text-sm text-[#194AD1] border-b-2 border-[#194AD1] cursor-pointer'
+                : 'px-6 py-3 font-medium text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] cursor-pointer';
+            document.getElementById('order-content-apply').className = tab === 'apply' ? 'p-5' : 'p-5 hidden';
+            document.getElementById('order-content-history').className = tab === 'history' ? 'p-5' : 'p-5 hidden';
+        }
+
+        function renderOrderHistory(item) {
+            const steps = [{
+                title: '提交申请',
+                desc: item.applyDept + ' 提交了服务申请',
+                time: item.time,
+                color: 'bg-[#194AD1]'
+            }];
+            if (item.status === '已通过') {
+                steps.push({ title: '审核通过', desc: '审批人：市大数据局 李强', time: item.time.replace(/\d{2}:\d{2}:\d{2}/, '17:20:11'), color: 'bg-green-500' });
+            } else if (item.status === '已退回') {
+                steps.push({ title: '审核退回', desc: '退回原因：申请材料不完整，请补充数据使用场景说明', time: item.time.replace(/\d{2}:\d{2}:\d{2}/, '16:48:30'), color: 'bg-red-500' });
+            } else if (item.status === '已撤回') {
+                steps.push({ title: '申请人撤回', desc: '申请人主动撤回本次申请', time: item.time, color: 'bg-gray-400' });
+            } else {
+                steps.push({ title: '待审核', desc: '等待市大数据局审核', time: '—', color: 'bg-amber-500' });
+            }
+            document.getElementById('order-history-list').innerHTML = steps.map((step, index) => `
+                <div class="flex gap-3">
+                    <div class="flex flex-col items-center">
+                        <span class="w-2.5 h-2.5 ${step.color} rounded-full mt-1.5"></span>
+                        <span class="flex-1 w-px bg-gray-200 ${index === steps.length - 1 ? 'hidden' : ''}"></span>
+                    </div>
+                    <div class="pb-4">
+                        <div class="text-[#303133] font-medium">${step.title}</div>
+                        <div class="text-[#606266] mt-1">${step.desc}</div>
+                        <div class="text-[#909399] text-[13px] mt-1">${step.time}</div>
+                    </div>
+                </div>`).join('');
+        }
+
+        function openOrderDrawer(id) {
+            const item = records.find(record => record.id === id);
+            if (!item) return;
+            document.getElementById('order-scene').textContent = item.scene;
+            document.getElementById('order-catalog').textContent = item.catalog;
+            document.getElementById('order-service').textContent = item.service;
+            document.getElementById('order-type').textContent = item.type;
+            document.getElementById('order-apply-dept').textContent = item.applyDept;
+            document.getElementById('order-owner-dept').textContent = item.ownerDept;
+            document.getElementById('order-time').textContent = item.time;
+            const status = document.getElementById('order-status');
+            status.textContent = item.status;
+            status.className = 'ml-4 text-sm ' + statusStyles[item.status][1];
+            document.getElementById('order-desc').textContent = '因' + item.scene + '业务需要，申请使用该服务数据，用于内部业务分析与统计。';
+            document.getElementById('order-no').textContent = 'XQ-' + String(item.id).padStart(6, '0');
+            renderOrderHistory(item);
+            switchOrderTab('apply');
+            document.getElementById('order-drawer-overlay').classList.remove('opacity-0', 'invisible');
+            document.getElementById('order-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeOrderDrawer() {
+            document.getElementById('order-drawer-overlay').classList.add('opacity-0', 'invisible');
+            document.getElementById('order-drawer').classList.add('translate-x-full');
+        }
+
+        render();
+    </script>
+
+    <!-- 通用页面标注工具栏（自动注入，每页可复用） -->
+
+
+
+<!-- Prototype Annotator runtime -->
+<script>
+window.PROTOTYPE_ANNOTATOR_CONFIG = Object.assign({}, window.PROTOTYPE_ANNOTATOR_CONFIG || {}, { dataUrl: "./prototype-annotator/annotations.json" });
+</script>
+<link rel="stylesheet" href="./prototype-annotator/runtime/prototype-annotator.css">
+<script id="prototype-annotations-data" type="application/json">
+{"_snapshotGeneratedAt": 1787908662188,
+  "version": 1,
+  "pages": [
+    {
+      "pageKey": "P44",
+      "title": "数据服务平台 - 服务注册",
+      "path": "service_register.html",
+      "route": "/service_register.html"
+    }
+  ],
+  "surfaces": [],
+  "annotations": [],
+  "project": {
+    "id": "prototype",
+    "name": "数据服务平台 - 门户首页",
+    "source": "inline"
+  },
+  "productProfile": {
+    "productName": "数据服务平台 20 yiyun",
+    "productType": "ai_enterprise_app",
+    "productForms": [
+      "B端应用",
+      "AI产品",
+      "数据产品",
+      "SaaS产品",
+      "内容/工具产品"
+    ],
+    "primaryUsers": [
+      "业务用户"
+    ],
+    "annotationMode": "standard",
+    "enabledAnnotationTypes": [
+      "P",
+      "E",
+      "C",
+      "A",
+      "J",
+      "S",
+      "R",
+      "PERM",
+      "DATA",
+      "AI",
+      "PROMPT",
+      "CTX",
+      "HITL",
+      "FALLBACK",
+      "METRIC",
+      "SOURCE",
+      "FILTER",
+      "REFRESH",
+      "DRILL",
+      "ROLE",
+      "PLAN",
+      "TENANT",
+      "CONTENT",
+      "PUBLISH",
+      "MOD",
+      "REC",
+      "TRACK"
+    ],
+    "inferred": true
+  },
+  "audienceMode": "product-review",
+  "productContext": {
+    "productName": "数据服务平台 20 yiyun",
+    "productType": "ai_enterprise_app",
+    "productForms": [
+      "B端应用",
+      "AI产品"
+    ],
+    "primaryUsers": [
+      "业务用户"
+    ],
+    "enabledAnnotationTypes": [
+      "P",
+      "E",
+      "C",
+      "A",
+      "J",
+      "S",
+      "R",
+      "PERM",
+      "DATA",
+      "AI",
+      "PROMPT",
+      "CTX",
+      "HITL",
+      "FALLBACK"
+    ],
+    "roles": [],
+    "coreObjects": [],
+    "coreFlows": [],
+    "pages": [
+      {
+        "pageKey": "P01",
+        "pageName": "_app_test",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「_app_test」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P02",
+        "pageName": "_flow_test",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「_flow_test」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P03",
+        "pageName": "添加弹窗组件 - 占位",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「添加弹窗组件 - 占位」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P04",
+        "pageName": "数据服务平台 - 工作台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 工作台」相关的业务操作。",
+        "primaryTasks": [
+          "5 目录发布审核",
+          "2 需求审核"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P05",
+        "pageName": "数据服务平台 - 告警消息",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 告警消息」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择",
+          "10 条/页",
+          "序号 任务名称 告警底座 消息内容 告警时间 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P06",
+        "pageName": "数据服务平台 - 已申请数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已申请数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 接口 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 资源所属方 资源申请…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P07",
+        "pageName": "数据服务平台 - 已授权数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已授权数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 接口 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 资源所属方 资源申请…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P08",
+        "pageName": "数据服务平台 - 能力封装申请",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 能力封装申请」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 \\u6761/\\u9875",
+          "序号 模型名称 任务名称 关联接口名称 状态 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P09",
+        "pageName": "数据服务平台 - 目录编制",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录编制」相关的业务操作。",
+        "primaryTasks": [
+          "以概况政务数据资源目录内容的标题和“信息”字样…",
+          "请选择 经济建设 教育科技 社会保障 医疗卫生…",
+          "请选择 人口基础信息 法人基础信息 空间地理基…",
+          "has-license",
+          "请选择 政务服务 市场监管 公共安全 城市治理…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P10",
+        "pageName": "数据服务平台 - 目录审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 人民出版社有限公司 xx市民政局 xx…",
+          "序号 数据资源目录代码 数据资源名称 数据资源…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P11",
+        "pageName": "数据服务平台 - 目录编制",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录编制」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 无条件共享 有条件共享 不予共享",
+          "10条/页 20条/页 50条/页 100条/页",
+          "序号 数据资源目录代码 数据资源目录名称 共享…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P12",
+        "pageName": "数据服务平台 - 数据模型",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据模型」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 数据模型名称 数据模型描述 数据资源提供…",
+          "连接状态"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P13",
+        "pageName": "数据服务平台 - 场景配置",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景配置」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 场景名称 数据目录数 状态 更新时间 操作",
+          "选择 目录名称 服务类型 所属单位"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P14",
+        "pageName": "数据服务平台 - 数据篮",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据篮」相关的业务操作。",
+        "primaryTasks": [
+          "需求级别 需求目录 需求服务 服务类型 数据提…",
+          "序号 附件名称 附件类型 上传人 所属数据 说…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P15",
+        "pageName": "数据服务平台 - 已申请数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已申请数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P16",
+        "pageName": "数据服务平台 - 数据申请审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据申请审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P17",
+        "pageName": "数据服务平台 - 资源续期工单",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源续期工单」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 目录名称 服务名称 服务类型 数据申请方…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P18",
+        "pageName": "数据服务平台 - 资源续期审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源续期审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 目录名称 服务名称 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P19",
+        "pageName": "数据服务平台 - 需求受理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 需求受理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 需求场景 需求类型 需求目录 需求服务 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P20",
+        "pageName": "数据服务平台 - 帮助中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 帮助中心」相关的业务操作。",
+        "primaryTasks": [
+          "查看解答\u003e\u003e",
+          "请输入",
+          "10 条/页"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P21",
+        "pageName": "数据服务平台 - 门户首页",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 门户首页」相关的业务操作。",
+        "primaryTasks": [
+          "01 2026-08 数据服务平台 3.0 版…",
+          "28 2026-07 智能问答助手升级：支持自…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P22",
+        "pageName": "数据服务平台 - 监控看板",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 监控看板」相关的业务操作。",
+        "primaryTasks": [
+          "今日 本周 本月 本季度"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P23",
+        "pageName": "数据服务平台 - 供给服务监控",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 供给服务监控」相关的业务操作。",
+        "primaryTasks": [
+          "请输入服务名称",
+          "请选择 市民政局 市公安局 市市场监管局 市卫…",
+          "序号 服务名称 所属部门 更新时间 操作 1 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P24",
+        "pageName": "数据服务平台 - 我的消息",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 我的消息」相关的业务操作。",
+        "primaryTasks": [
+          "10 条/页",
+          "序号 消息 审批结果 发送时间 操作 1 【进…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P25",
+        "pageName": "数据服务平台 - 异议受理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 异议受理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 资源申请 其他",
+          "10条/页 20条/页 50条/页",
+          "异议标题 异议对象 服务名称 异议提出单位 创…",
+          "异议标题 异议对象 服务名称 异议提出单位 受…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P26",
+        "pageName": "数据服务平台 - 在线开发",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 在线开发」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P27",
+        "pageName": "数据服务平台 - 应用中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 应用中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索应用名称..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P28",
+        "pageName": "应用详情 - 数据服务平台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「应用详情 - 数据服务平台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P29",
+        "pageName": "数据服务平台 - 数据中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据中心」相关的业务操作。",
+        "primaryTasks": [
+          "请输入关键词搜索数据目录...",
+          "税务登记信息 有条件共享 有条件开放 提供机构…",
+          "电子证照信息 无条件共享 无条件开放 提供机构…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P30",
+        "pageName": "数据服务平台 - 数据详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据详情」相关的业务操作。",
+        "primaryTasks": [
+          "字段名称 字段描述 类型 是否必填 enter…",
+          "字段名称 字段描述 字段类型 字段长度 是否主…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P31",
+        "pageName": "数据服务平台 - 材料中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 材料中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索材料名称...",
+          "最新发布 下载量 名称"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P32",
+        "pageName": "数据服务平台 - 场景中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索场景名称...",
+          "政务服务 婚姻登记查询 提供婚姻登记信息查询服…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P33",
+        "pageName": "数据服务平台 - 场景详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景详情」相关的业务操作。",
+        "primaryTasks": [
+          "搜索数据资源..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P34",
+        "pageName": "数据服务平台 - 工作动态",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 工作动态」相关的业务操作。",
+        "primaryTasks": [
+          "搜索动态标题..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P35",
+        "pageName": "数据服务平台 - 配额申请工单",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 配额申请工单」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 条/页 20 条/页 50 条/页",
+          "序号 部门名称 申请时间 状态 操作 1 数据…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P36",
+        "pageName": "数据服务平台 - 配额分配审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 配额分配审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 条/页",
+          "序号 部门名称 申请时间 操作 1 数据要素事…",
+          "序号 部门名称 审核结果 已分配 已驳回 确定…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P37",
+        "pageName": "数据服务平台 - 数据超市",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据超市」相关的业务操作。",
+        "primaryTasks": [
+          "搜索",
+          "请输入关键词"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P38",
+        "pageName": "数据服务平台 - 资源详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源详情」相关的业务操作。",
+        "primaryTasks": [
+          "序号 字段名称 字段类型 字段描述 1 id …",
+          "id ip type create_by up…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P39",
+        "pageName": "数据服务平台 - 资源详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源详情」相关的业务操作。",
+        "primaryTasks": [
+          "序号 名称 描述 1 creditCode 统…",
+          "错误代码"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P40",
+        "pageName": "数据服务平台 - 新增场景",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 新增场景」相关的业务操作。",
+        "primaryTasks": [
+          "请输入场景名称",
+          "请输入图标名称，如 fa-building",
+          "请选择所属领域 一码一表 智慧治理 民生保障 …",
+          "目录名称 / 所属部门",
+          "选择框 目录名称 服务类型 所属单位 发布时间…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P41",
+        "pageName": "数据服务平台 - 场景管理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景管理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 已关联 未关联",
+          "10 条/页"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P42",
+        "pageName": "数据服务平台 - 服务交付",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务交付」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 服务名称 接口来源 数据资源目录名称 数…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P43",
+        "pageName": "数据服务平台 - 服务交付",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务交付」相关的业务操作。",
+        "primaryTasks": [
+          "service-type",
+          "请输入",
+          "行政复议主表信息接口服务",
+          "api-type",
+          "return-type"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P44",
+        "pageName": "数据服务平台 - 服务注册",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务注册」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 接口 库表 文件",
+          "序号 服务名称 服务类型 数据资源目录名称 业…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P45",
+        "pageName": "数据服务平台 - 服务注册新增",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务注册新增」相关的业务操作。",
+        "primaryTasks": [
+          "请输入目录名称",
+          "请输入",
+          "service-type",
+          "api-source",
+          "请选择"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P46",
+        "pageName": "智能问答助手 - 数据服务平台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「智能问答助手 - 数据服务平台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P47",
+        "pageName": "数据服务平台 - SQL开发",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - SQL开发」相关的业务操作。",
+        "primaryTasks": [
+          "运行SQL",
+          "enterprise_name credit_…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P48",
+        "pageName": "数据服务平台 - 运营看板",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 运营看板」相关的业务操作。",
+        "primaryTasks": [
+          "本月 上月 本季度 本年度",
+          "全部 市直部门 区县",
+          "部门名称 目录总数 已挂接目录数 挂接率 无条…",
+          "部门/地市名称 资源总数 库表资源数 文件资源…",
+          "部门/地市名称 资源被申请次数 被申请资源数 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P49",
+        "pageName": "数据服务平台 - 任务详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 任务详情」相关的业务操作。",
+        "primaryTasks": [
+          "目录名称 服务名称 服务类型 授权开始时间 授…",
+          "资源名称 资源类型 更新时间 操作 企业标签接…",
+          "姓名 账号 电话 单位名称 张三 zhangs…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P50",
+        "pageName": "数据服务平台 - 开发工作台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 开发工作台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      }
+    ],
+    "generatedAt": "2026-08-13T07:42:38Z",
+    "sources": []
+  },
+  "_draftCreatedAt": 1786956443383
+}
+</script>
+<script src="./prototype-annotator/runtime/markdown-renderer.js"></script>
+<script src="./prototype-annotator/runtime/mermaid-loader.js"></script>
+<script src="./prototype-annotator/annotations-data.js"></script>
+<script src="./prototype-annotator/runtime/prototype-annotator.js?v=20260901c"></script>
+<!-- /Prototype Annotator runtime -->
+</body>
+</html>

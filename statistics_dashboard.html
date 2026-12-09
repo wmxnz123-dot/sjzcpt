@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 运营看板</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        .nav-container {
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+        .nav-container:hover {
+            opacity: 1;
+        }
+        .nav-inner {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .nav-item.active .nav-dot {
+            background: #194AD1 !important;
+            border-color: #194AD1 !important;
+            box-shadow: 0 0 0 4px rgba(25, 74, 209, 0.15);
+        }
+        .nav-item.active .nav-label {
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+            color: #194AD1 !important;
+            font-weight: 600;
+        }
+        .stat-card { transition: all 0.3s ease; }
+        .stat-card:hover { box-shadow: 0 8px 16px rgba(25, 74, 209, 0.1); }
+        .ai-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+        .agent-active { border-color: #667eea; background-color: #f3f0ff; }
+        .drawer-enter { transform: translateX(100%); }
+        .drawer-enter-active { transform: translateX(0); transition: transform 0.3s ease; }
+        .drawer-exit { transform: translateX(0); }
+        .drawer-exit-active { transform: translateX(100%); transition: transform 0.3s ease; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>统计中心</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">统计看板</span>
+            </div>
+            
+            <div id="stat-scroll-container" class="flex-1 p-3 flex flex-col gap-2 overflow-y-auto">
+
+                <div id="section-inventory" class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 mb-5 scroll-mt-6">
+                    <div class="mb-6">
+                        <h2 class="text-[16px] font-bold text-[#303133]">盘点统计</h2>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-4 mb-8">
+                        <div class="stat-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">盘点批次总数</span>
+                                <i class="fa-solid fa-clipboard-list text-[#194AD1] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">128</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">12</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">盘点资源总数</span>
+                                <i class="fa-solid fa-database text-[#36c2aa] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">3,860</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">286</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">发现问题资源数</span>
+                                <i class="fa-solid fa-triangle-exclamation text-[#e6a23c] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">216</div>
+                            <div class="text-xs text-[#909399]">待处置：<span class="text-[#303133] font-medium">48</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">盘点完成率</span>
+                                <i class="fa-solid fa-percent text-[#06b6d4] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">86.4%</div>
+                            <div class="text-xs text-[#909399]">已完成批次：<span class="text-[#303133] font-medium">98</span></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="col-span-2 border border-gray-100 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[14px] font-medium text-[#606266]">盘点趋势</h3>
+                                <div class="flex gap-2 text-xs" id="inventoryTrendRange">
+                                    <button onclick="switchInventoryTrendRange('7d', this)" class="px-2 py-1 bg-blue-50 text-[#194AD1] rounded">7天</button>
+                                    <button onclick="switchInventoryTrendRange('1m', this)" class="px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100">1个月</button>
+                                    <button onclick="switchInventoryTrendRange('12m', this)" class="px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100">12个月</button>
+                                </div>
+                            </div>
+                            <div class="h-[260px]">
+                                <canvas id="inventoryTrendChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="border border-gray-100 rounded-lg p-4">
+                            <h3 class="text-[14px] font-medium text-[#606266] mb-4 text-center">批次状态分布</h3>
+                            <div class="h-[260px]">
+                                <canvas id="inventoryStatusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 flex items-center justify-between border-b border-gray-200">
+                        <div class="flex items-center">
+                            <span class="px-4 py-1.5 text-[14px] font-bold text-[#194AD1] border-b-2 border-[#194AD1]">部门盘点情况</span>
+                        </div>
+                        <a href="statistics_inventory_dept.html?nav=stats-inventory-dept" class="text-[#194AD1] text-xs hover:underline mb-[-1px]">查看更多 <i class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                    </div>
+                    <div class="overflow-x-auto px-3">
+                        <table class="w-full text-[13px] border-collapse table-fixed">
+                            <thead class="bg-gray-50 text-[#606266]">
+                                <tr>
+                                    <th class="py-3 px-4 text-left font-medium w-[60px]">序号</th>
+                                    <th class="py-3 px-4 text-left font-medium">部门名称</th>
+                                    <th class="py-3 px-4 text-center font-medium">盘点批次(个)</th>
+                                    <th class="py-3 px-4 text-center font-medium">盘点资源数(条)</th>
+                                    <th class="py-3 px-4 text-center font-medium">发现问题数(条)</th>
+                                    <th class="py-3 px-4 text-center font-medium">已处置数(条)</th>
+                                    <th class="py-3 px-4 text-center font-medium">完成率</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 text-[#606266]">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">1</td>
+                                    <td class="py-3 px-4 text-[#303133]">客户服务中心</td>
+                                    <td class="py-3 px-4 text-center">26</td>
+                                    <td class="py-3 px-4 text-center">892</td>
+                                    <td class="py-3 px-4 text-center">64</td>
+                                    <td class="py-3 px-4 text-center">52</td>
+                                    <td class="py-3 px-4 text-center">92.7%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">2</td>
+                                    <td class="py-3 px-4 text-[#303133]">信息化中心</td>
+                                    <td class="py-3 px-4 text-center">23</td>
+                                    <td class="py-3 px-4 text-center">765</td>
+                                    <td class="py-3 px-4 text-center">48</td>
+                                    <td class="py-3 px-4 text-center">38</td>
+                                    <td class="py-3 px-4 text-center">88.5%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">3</td>
+                                    <td class="py-3 px-4 text-[#303133]">运营部</td>
+                                    <td class="py-3 px-4 text-center">21</td>
+                                    <td class="py-3 px-4 text-center">704</td>
+                                    <td class="py-3 px-4 text-center">45</td>
+                                    <td class="py-3 px-4 text-center">31</td>
+                                    <td class="py-3 px-4 text-center">85.1%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">4</td>
+                                    <td class="py-3 px-4 text-[#303133]">研发部</td>
+                                    <td class="py-3 px-4 text-center">18</td>
+                                    <td class="py-3 px-4 text-center">612</td>
+                                    <td class="py-3 px-4 text-center">36</td>
+                                    <td class="py-3 px-4 text-center">27</td>
+                                    <td class="py-3 px-4 text-center">83.4%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">5</td>
+                                    <td class="py-3 px-4 text-[#303133]">财务部</td>
+                                    <td class="py-3 px-4 text-center">16</td>
+                                    <td class="py-3 px-4 text-center">587</td>
+                                    <td class="py-3 px-4 text-center">23</td>
+                                    <td class="py-3 px-4 text-center">18</td>
+                                    <td class="py-3 px-4 text-center">81.6%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="section-catalog" class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 mb-5 scroll-mt-6">
+                    <div class="mb-6">
+                        <h2 class="text-[16px] font-bold text-[#303133]">数据目录统计</h2>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-5 mb-8">
+                        <div class="stat-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">数据目录总数</span>
+                                <i class="fa-solid fa-database text-[#194AD1] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">12,580</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">1,350</span></div>
+                        </div>
+
+                        <div class="stat-card bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">已挂接资源目录数</span>
+                                <i class="fa-solid fa-link text-[#36c2aa] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">8,960</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">980</span></div>
+                        </div>
+
+                        <div class="stat-card bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">服务挂载率</span>
+                                <i class="fa-solid fa-percent text-[#e6a23c] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133]">71.2%</div>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="col-span-3 border border-gray-100 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[14px] font-medium text-[#606266]">目录数趋势</h3>
+                                <div class="flex gap-2 text-xs" id="catalogTrendRange">
+                                    <button onclick="switchCatalogTrendRange('7d', this)" class="px-2 py-1 bg-blue-50 text-[#194AD1] rounded">7天</button>
+                                    <button onclick="switchCatalogTrendRange('1m', this)" class="px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100">1个月</button>
+                                    <button onclick="switchCatalogTrendRange('12m', this)" class="px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100">12个月</button>
+                                </div>
+                            </div>
+                            <div class="h-[300px]">
+                                <canvas id="catalogTrendChart"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mt-6">
+                        <div class="mb-4 flex items-center justify-between border-b border-gray-200">
+                            <div class="flex items-center">
+                                <button onclick="switchCatalogTab('dept')" id="catalogTabDeptBtn" class="px-4 py-1.5 text-[14px] font-bold text-[#194AD1] border-b-2 border-[#194AD1]">部门目录基本情况</button>
+                            </div>
+                            <a href="statistics_catalog_dept.html?nav=stats-catalog-dept" class="text-[#194AD1] text-xs hover:underline mb-[-1px]">查看更多 <i class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                        </div>
+                        <div id="catalogTabDept" class="overflow-x-auto px-3">
+                            <table class="w-full text-[13px] border-collapse table-fixed">
+                                <thead class="bg-gray-50 text-[#606266]">
+                                    <tr>
+                                        <th class="py-3 px-4 text-left font-medium w-[60px]">序号</th>
+                                        <th class="py-3 px-4 text-left font-medium">部门名称</th>
+                                        <th class="py-3 px-4 text-center font-medium">已发布目录数(条)</th>
+                                        <th class="py-3 px-4 text-center font-medium">可共享目录数(条)</th>
+                                        <th class="py-3 px-4 text-center font-medium">已开放目录数(条)</th>
+                                        <th class="py-3 px-4 text-center font-medium">挂载目录数(条)</th>
+                                        <th class="py-3 px-4 text-center font-medium">归集数据量(条)</th>
+                                        <th class="py-3 px-4 text-center font-medium">开放数据量(条)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100 text-[#606266]">
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="py-3 px-4">1</td>
+                                        <td class="py-3 px-4 text-[#303133]">xx区人力资源和社会保障局</td>
+                                        <td class="py-3 px-4 text-center">149</td>
+                                        <td class="py-3 px-4 text-center">148</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                        <td class="py-3 px-4 text-center">149</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="py-3 px-4">2</td>
+                                        <td class="py-3 px-4 text-[#303133]">xx市卫生健康委员会</td>
+                                        <td class="py-3 px-4 text-center">144</td>
+                                        <td class="py-3 px-4 text-center">144</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                        <td class="py-3 px-4 text-center">144</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="py-3 px-4">3</td>
+                                        <td class="py-3 px-4 text-[#303133]">xx市公安局</td>
+                                        <td class="py-3 px-4 text-center">143</td>
+                                        <td class="py-3 px-4 text-center">143</td>
+                                        <td class="py-3 px-4 text-center">3</td>
+                                        <td class="py-3 px-4 text-center">134</td>
+                                        <td class="py-3 px-4 text-center">49</td>
+                                        <td class="py-3 px-4 text-center">16</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="py-3 px-4">4</td>
+                                        <td class="py-3 px-4 text-[#303133]">xx区行政审批服务局</td>
+                                        <td class="py-3 px-4 text-center">129</td>
+                                        <td class="py-3 px-4 text-center">129</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                        <td class="py-3 px-4 text-center">129</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="py-3 px-4">5</td>
+                                        <td class="py-3 px-4 text-[#303133]">xx区行政审批服务局</td>
+                                        <td class="py-3 px-4 text-center">113</td>
+                                        <td class="py-3 px-4 text-center">113</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                        <td class="py-3 px-4 text-center">113</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                        <td class="py-3 px-4 text-center">0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="section-resource" class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 mb-5 scroll-mt-6">
+                    <div class="mb-6">
+                        <h2 class="text-[16px] font-bold text-[#303133]">服务统计</h2>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-4 mb-8">
+                        <div class="stat-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">服务总数</span>
+                                <i class="fa-solid fa-server text-[#194AD1] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">12,580</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">1,350</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">接口服务总数</span>
+                                <i class="fa-solid fa-plug text-[#36c2aa] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">1,580</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">180</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">库表服务总数</span>
+                                <i class="fa-solid fa-table text-[#e6a23c] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">8,240</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">850</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">文件服务总数</span>
+                                <i class="fa-solid fa-file text-[#06b6d4] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">2,150</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">210</span></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="col-span-2 border border-gray-100 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[14px] font-medium text-[#606266]">服务数趋势</h3>
+                                <div class="flex gap-2 text-xs" id="serviceTrendRange">
+                                    <button onclick="switchServiceTrendRange('7d', this)" class="px-2 py-1 bg-blue-50 text-[#194AD1] rounded">7天</button>
+                                    <button onclick="switchServiceTrendRange('1m', this)" class="px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100">1个月</button>
+                                    <button onclick="switchServiceTrendRange('12m', this)" class="px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100">12个月</button>
+                                </div>
+                            </div>
+                            <div class="h-[260px]">
+                                <canvas id="serviceTrendChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="border border-gray-100 rounded-lg p-4">
+                            <h3 class="text-[14px] font-medium text-[#606266] mb-4 text-center">服务类型分布</h3>
+                            <div class="h-[260px]">
+                                <canvas id="resourceTypeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 flex items-center justify-between border-b border-gray-200">
+                        <div class="flex items-center">
+                            <button onclick="switchServiceRegTab('city')" id="serviceRegTabCityBtn" class="px-4 py-1.5 text-[14px] font-bold text-[#194AD1] border-b-2 border-[#194AD1]">部门服务基本情况</button>
+                        </div>
+                        <a href="statistics_service_dept.html?nav=stats-service-dept" class="text-[#194AD1] text-xs hover:underline mb-[-1px]">查看更多 <i class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                    </div>
+                    <div id="serviceRegTabCity" class="overflow-x-auto px-3">
+                        <table class="w-full text-[13px] border-collapse text-center table-fixed">
+                            <thead class="bg-gray-50 text-[#606266]">
+                                <tr>
+                                    <th class="py-3 px-4 font-medium text-left w-[60px]">序号</th>
+                                    <th class="py-3 px-4 font-medium text-left">部门名称</th>
+                                    <th class="py-3 px-4 font-medium">服务总数(个)</th>
+                                    <th class="py-3 px-4 font-medium">接口数(个)</th>
+                                    <th class="py-3 px-4 font-medium">库表数(个)</th>
+                                    <th class="py-3 px-4 font-medium">文件数(个)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 text-[#606266]">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">1</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">xx区大数据局</td>
+                                    <td class="py-3 px-4">712</td>
+                                    <td class="py-3 px-4">0</td>
+                                    <td class="py-3 px-4">712</td>
+                                    <td class="py-3 px-4">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">2</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">xx区教育和体育局</td>
+                                    <td class="py-3 px-4">358</td>
+                                    <td class="py-3 px-4">37</td>
+                                    <td class="py-3 px-4">321</td>
+                                    <td class="py-3 px-4">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">3</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">xx区卫生健康局</td>
+                                    <td class="py-3 px-4">238</td>
+                                    <td class="py-3 px-4">55</td>
+                                    <td class="py-3 px-4">183</td>
+                                    <td class="py-3 px-4">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">4</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">xx市卫生健康委员会</td>
+                                    <td class="py-3 px-4">225</td>
+                                    <td class="py-3 px-4">105</td>
+                                    <td class="py-3 px-4">120</td>
+                                    <td class="py-3 px-4">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">5</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">xx区行政审批服务局</td>
+                                    <td class="py-3 px-4">215</td>
+                                    <td class="py-3 px-4">8</td>
+                                    <td class="py-3 px-4">207</td>
+                                    <td class="py-3 px-4">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="section-usage" class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 mb-5 scroll-mt-6">
+                    <div class="mb-6">
+                        <h2 class="text-[16px] font-bold text-[#303133]">申请使用统计</h2>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-4 mb-8">
+                        <div class="stat-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">服务申请总数</span>
+                                <i class="fa-solid fa-file-signature text-[#194AD1] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">3,450</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">420</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">接口申请数</span>
+                                <i class="fa-solid fa-plug text-[#36c2aa] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">8,920</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">805</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">库表申请数</span>
+                                <i class="fa-solid fa-table text-[#e6a23c] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">12,530</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">1,120</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">文件申请数</span>
+                                <i class="fa-solid fa-file text-[#06b6d4] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">5,680</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">512</span></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="col-span-2 border border-gray-100 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[14px] font-medium text-[#606266]">服务申请趋势</h3>
+                                <div class="flex gap-2 text-xs" id="usageTrendRange">
+                                    <button onclick="switchUsageTrendRange('7d', this)" class="px-2 py-1 bg-blue-50 text-[#194AD1] rounded">7天</button>
+                                    <button onclick="switchUsageTrendRange('1m', this)" class="px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100">1个月</button>
+                                    <button onclick="switchUsageTrendRange('12m', this)" class="px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100">12个月</button>
+                                </div>
+                            </div>
+                            <div class="h-[260px]">
+                                <canvas id="usageTrendChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="border border-gray-100 rounded-lg p-4">
+                            <h3 class="text-[14px] font-medium text-[#606266] mb-4 text-center">申请服务类型分布</h3>
+                            <div class="h-[260px]">
+                                <canvas id="usageResourceTypeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 flex items-center justify-between border-b border-gray-200">
+                        <div class="flex items-center">
+                            <button onclick="switchUsageTab('used')" id="usageTabUsedBtn" class="px-4 py-1.5 text-[14px] font-bold text-[#194AD1] border-b-2 border-[#194AD1]">部门申请服务情况</button>
+                            <button onclick="switchUsageTab('use')" id="usageTabUseBtn" class="px-4 py-1.5 text-[14px] font-medium text-[#606266] hover:text-[#303133]">部门服务被申请情况</button>
+                        </div>
+                        <a href="statistics_usage_apply.html?nav=stats-usage-apply" class="text-[#194AD1] text-xs hover:underline mb-[-1px]">查看更多 <i class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                    </div>
+                    <div id="usageTabUsed" class="overflow-x-auto px-3">
+                        <table class="w-full text-[13px] border-collapse table-fixed">
+                            <thead class="bg-gray-50 text-[#606266]">
+                                <tr>
+                                    <th class="py-3 px-4 font-medium text-left w-[60px]">序号</th>
+                                    <th class="py-3 px-4 font-medium text-left">部门名称</th>
+                                    <th class="py-3 px-4 font-medium">需求总数</th>
+                                    <th class="py-3 px-4 font-medium">需求通过数</th>
+                                    <th class="py-3 px-4 font-medium">申请总数</th>
+                                    <th class="py-3 px-4 font-medium">申请通过数</th>
+                                    <th class="py-3 px-4 font-medium">定制数</th>
+                                    <th class="py-3 px-4 font-medium">定制通过数</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 text-[#606266]">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">1</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">人民政府办公室</td>
+                                    <td class="py-3 px-4 text-center">603</td>
+                                    <td class="py-3 px-4 text-center">603</td>
+                                    <td class="py-3 px-4 text-center">603</td>
+                                    <td class="py-3 px-4 text-center">603</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">2</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">智慧城市建设小组</td>
+                                    <td class="py-3 px-4 text-center">588</td>
+                                    <td class="py-3 px-4 text-center">588</td>
+                                    <td class="py-3 px-4 text-center">588</td>
+                                    <td class="py-3 px-4 text-center">588</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">3</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">机构编制委员会办公室</td>
+                                    <td class="py-3 px-4 text-center">555</td>
+                                    <td class="py-3 px-4 text-center">555</td>
+                                    <td class="py-3 px-4 text-center">555</td>
+                                    <td class="py-3 px-4 text-center">555</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">4</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">民族宗教事务局</td>
+                                    <td class="py-3 px-4 text-center">555</td>
+                                    <td class="py-3 px-4 text-center">555</td>
+                                    <td class="py-3 px-4 text-center">555</td>
+                                    <td class="py-3 px-4 text-center">555</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">5</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">中国共产党委员会办公室</td>
+                                    <td class="py-3 px-4 text-center">418</td>
+                                    <td class="py-3 px-4 text-center">418</td>
+                                    <td class="py-3 px-4 text-center">418</td>
+                                    <td class="py-3 px-4 text-center">418</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="usageTabUse" class="overflow-x-auto hidden px-3">
+                        <table class="w-full text-[13px] border-collapse table-fixed">
+                            <thead class="bg-gray-50 text-[#606266]">
+                                <tr>
+                                    <th class="py-3 px-4 font-medium text-left w-[60px]">序号</th>
+                                    <th class="py-3 px-4 font-medium text-left">部门名称</th>
+                                    <th class="py-3 px-4 font-medium">供给总数</th>
+                                    <th class="py-3 px-4 font-medium">供给通过数</th>
+                                    <th class="py-3 px-4 font-medium">被申请总数</th>
+                                    <th class="py-3 px-4 font-medium">被申请通过数</th>
+                                    <th class="py-3 px-4 font-medium">被定制总数</th>
+                                    <th class="py-3 px-4 font-medium">被定制通过数</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 text-[#606266]">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">1</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">卫生健康局</td>
+                                    <td class="py-3 px-4 text-center">1503</td>
+                                    <td class="py-3 px-4 text-center">1503</td>
+                                    <td class="py-3 px-4 text-center">1503</td>
+                                    <td class="py-3 px-4 text-center">1503</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">2</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">市场监督管理局</td>
+                                    <td class="py-3 px-4 text-center">1021</td>
+                                    <td class="py-3 px-4 text-center">1021</td>
+                                    <td class="py-3 px-4 text-center">1021</td>
+                                    <td class="py-3 px-4 text-center">1021</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">3</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">水利局</td>
+                                    <td class="py-3 px-4 text-center">670</td>
+                                    <td class="py-3 px-4 text-center">670</td>
+                                    <td class="py-3 px-4 text-center">670</td>
+                                    <td class="py-3 px-4 text-center">670</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">4</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">司法局</td>
+                                    <td class="py-3 px-4 text-center">520</td>
+                                    <td class="py-3 px-4 text-center">520</td>
+                                    <td class="py-3 px-4 text-center">520</td>
+                                    <td class="py-3 px-4 text-center">520</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-left">5</td>
+                                    <td class="py-3 px-4 text-[#303133] text-left">住房和城乡建设局</td>
+                                    <td class="py-3 px-4 text-center">407</td>
+                                    <td class="py-3 px-4 text-center">407</td>
+                                    <td class="py-3 px-4 text-center">407</td>
+                                    <td class="py-3 px-4 text-center">407</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                    <td class="py-3 px-4 text-center">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="section-asset" class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 mb-5 scroll-mt-6">
+                    <div class="mb-6">
+                        <h2 class="text-[16px] font-bold text-[#303133]">数据资产统计</h2>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-4 mb-8">
+                        <div class="stat-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">数据资产总数</span>
+                                <i class="fa-solid fa-layer-group text-[#194AD1] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">2,860</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">186</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">已登记资产数</span>
+                                <i class="fa-solid fa-circle-check text-[#36c2aa] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">2,145</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">142</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">变更中资产数</span>
+                                <i class="fa-solid fa-pen-to-square text-[#e6a23c] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">96</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">28</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">已注销资产数</span>
+                                <i class="fa-solid fa-ban text-[#06b6d4] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">619</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">16</span></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="col-span-2 border border-gray-100 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[14px] font-medium text-[#606266]">资产登记趋势</h3>
+                                <div class="flex gap-2 text-xs" id="assetTrendRange">
+                                    <button onclick="switchAssetTrendRange('7d', this)" class="px-2 py-1 bg-blue-50 text-[#194AD1] rounded">7天</button>
+                                    <button onclick="switchAssetTrendRange('1m', this)" class="px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100">1个月</button>
+                                    <button onclick="switchAssetTrendRange('12m', this)" class="px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100">12个月</button>
+                                </div>
+                            </div>
+                            <div class="h-[260px]">
+                                <canvas id="assetTrendChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="border border-gray-100 rounded-lg p-4">
+                            <h3 class="text-[14px] font-medium text-[#606266] mb-4 text-center">资产状态分布</h3>
+                            <div class="h-[260px]">
+                                <canvas id="assetStatusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 flex items-center justify-between border-b border-gray-200">
+                        <div class="flex items-center">
+                            <span class="px-4 py-1.5 text-[14px] font-bold text-[#194AD1] border-b-2 border-[#194AD1]">部门资产情况</span>
+                        </div>
+                        <a href="statistics_asset_dept.html?nav=stats-asset-dept" class="text-[#194AD1] text-xs hover:underline mb-[-1px]">查看更多 <i class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                    </div>
+                    <div class="overflow-x-auto px-3">
+                        <table class="w-full text-[13px] border-collapse table-fixed">
+                            <thead class="bg-gray-50 text-[#606266]">
+                                <tr>
+                                    <th class="py-3 px-4 text-left font-medium w-[60px]">序号</th>
+                                    <th class="py-3 px-4 text-left font-medium">部门名称</th>
+                                    <th class="py-3 px-4 text-center font-medium">资产总数(个)</th>
+                                    <th class="py-3 px-4 text-center font-medium">已登记(个)</th>
+                                    <th class="py-3 px-4 text-center font-medium">变更中(个)</th>
+                                    <th class="py-3 px-4 text-center font-medium">已注销(个)</th>
+                                    <th class="py-3 px-4 text-center font-medium">挂载服务数(个)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 text-[#606266]">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">1</td>
+                                    <td class="py-3 px-4 text-[#303133]">客户服务中心</td>
+                                    <td class="py-3 px-4 text-center">682</td>
+                                    <td class="py-3 px-4 text-center">528</td>
+                                    <td class="py-3 px-4 text-center">24</td>
+                                    <td class="py-3 px-4 text-center">130</td>
+                                    <td class="py-3 px-4 text-center">216</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">2</td>
+                                    <td class="py-3 px-4 text-[#303133]">信息化中心</td>
+                                    <td class="py-3 px-4 text-center">596</td>
+                                    <td class="py-3 px-4 text-center">452</td>
+                                    <td class="py-3 px-4 text-center">21</td>
+                                    <td class="py-3 px-4 text-center">123</td>
+                                    <td class="py-3 px-4 text-center">184</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">3</td>
+                                    <td class="py-3 px-4 text-[#303133]">运营部</td>
+                                    <td class="py-3 px-4 text-center">548</td>
+                                    <td class="py-3 px-4 text-center">412</td>
+                                    <td class="py-3 px-4 text-center">18</td>
+                                    <td class="py-3 px-4 text-center">118</td>
+                                    <td class="py-3 px-4 text-center">162</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">4</td>
+                                    <td class="py-3 px-4 text-[#303133]">研发部</td>
+                                    <td class="py-3 px-4 text-center">512</td>
+                                    <td class="py-3 px-4 text-center">386</td>
+                                    <td class="py-3 px-4 text-center">19</td>
+                                    <td class="py-3 px-4 text-center">107</td>
+                                    <td class="py-3 px-4 text-center">148</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4">5</td>
+                                    <td class="py-3 px-4 text-[#303133]">财务部</td>
+                                    <td class="py-3 px-4 text-center">438</td>
+                                    <td class="py-3 px-4 text-center">367</td>
+                                    <td class="py-3 px-4 text-center">14</td>
+                                    <td class="py-3 px-4 text-center">57</td>
+                                    <td class="py-3 px-4 text-center">126</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="section-objection" class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 mb-5 scroll-mt-6 hidden">
+                    <div class="mb-6">
+                        <h2 class="text-[16px] font-bold text-[#303133]">数据异议统计</h2>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-4 mb-8">
+                        <div class="stat-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">数据异议总数</span>
+                                <i class="fa-solid fa-chart-simple text-[#194AD1] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">1,250</div>
+                            <div class="text-xs text-[#909399]">本月新增：<span class="text-[#303133] font-medium">85</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">异议完成率</span>
+                                <i class="fa-solid fa-chart-simple text-[#36c2aa] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">92.5%</div>
+                            <div class="text-xs text-[#909399]">已完成：<span class="text-[#303133] font-medium">1,156</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">异议受理通过率</span>
+                                <i class="fa-solid fa-chart-simple text-[#e6a23c] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">88.4%</div>
+                            <div class="text-xs text-[#909399]">已受理：<span class="text-[#303133] font-medium">1,105</span></div>
+                        </div>
+                        <div class="stat-card bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-lg p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[#909399] text-sm">异议审查通过率</span>
+                                <i class="fa-solid fa-chart-simple text-[#06b6d4] opacity-50"></i>
+                            </div>
+                            <div class="text-[32px] font-bold text-[#303133] mb-1">85.6%</div>
+                            <div class="text-xs text-[#909399]">已审查：<span class="text-[#303133] font-medium">1,070</span></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="border border-gray-100 rounded-lg p-4">
+                            <h3 class="text-[14px] font-medium text-[#606266] mb-4 text-center">异议类型分布</h3>
+                            <div class="h-[220px]">
+                                <canvas id="objectionTypeChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="border border-gray-100 rounded-lg p-4">
+                            <h3 class="text-[14px] font-medium text-[#606266] mb-4 text-center">异议状态分布</h3>
+                            <div class="h-[220px]">
+                                <canvas id="objectionStatusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 flex items-center border-b border-gray-200">
+                        <button class="px-4 py-1.5 text-[14px] font-bold text-[#194AD1] border-b-2 border-[#194AD1]">各省直部门被异议情况</button>
+                        <button class="px-4 py-1.5 text-[14px] font-medium text-[#606266] hover:text-[#303133]">各省直部门提出异议情况</button>
+                    </div>
+                    <div class="overflow-x-auto px-3">
+                        <table class="w-full text-[13px] border-collapse text-center whitespace-nowrap">
+                            <thead class="bg-gray-50 text-[#606266]">
+                                <tr>
+                                    <th class="py-3 px-4 font-medium text-left">部门/地市名称</th>
+                                    <th class="py-3 px-4 font-medium">被异议总数</th>
+                                    <th class="py-3 px-4 font-medium">待核查异议数</th>
+                                    <th class="py-3 px-4 font-medium">待审查异议数</th>
+                                    <th class="py-3 px-4 font-medium">异议审查通过数</th>
+                                    <th class="py-3 px-4 font-medium">异议审查通过率</th>
+                                    <th class="py-3 px-4 font-medium">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-[#303133] text-left">市卫健委</td>
+                                    <td class="py-3 px-4">320</td>
+                                    <td class="py-3 px-4">12</td>
+                                    <td class="py-3 px-4">8</td>
+                                    <td class="py-3 px-4 text-[#00d9a6]">280</td>
+                                    <td class="py-3 px-4 text-[#00d9a6]">87.5%</td>
+                                    <td class="py-3 px-4"><a href="javascript:void(0)" onclick="openObjectionDetailModal('市卫健委')" class="text-[#194AD1] hover:underline text-xs">查看详情</a></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="py-3 px-4 text-[#303133] text-left">市公安局</td>
+                                    <td class="py-3 px-4">250</td>
+                                    <td class="py-3 px-4">5</td>
+                                    <td class="py-3 px-4">3</td>
+                                    <td class="py-3 px-4 text-[#00d9a6]">230</td>
+                                    <td class="py-3 px-4 text-[#00d9a6]">92.0%</td>
+                                    <td class="py-3 px-4"><a href="javascript:void(0)" onclick="openObjectionDetailModal('市公安局')" class="text-[#194AD1] hover:underline text-xs">查看详情</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="fixed right-5 top-1/2 -translate-y-1/2 z-40 nav-container">
+                <div class="nav-inner flex flex-col items-center py-3 px-2.5">
+                    <span class="text-[10px] text-gray-400 font-medium mb-2 tracking-wide">快速定位</span>
+                    <div class="nav-list relative flex flex-col items-center" id="navList">
+                        <a href="#section-inventory" class="nav-item group relative flex items-center justify-center py-2.5 transition-all duration-300" data-target="section-inventory">
+                            <span class="nav-dot w-3 h-3 rounded-full border-2 border-gray-300 bg-white group-hover:border-[#194AD1] transition-all duration-300 relative z-10"></span>
+                            <span class="nav-label absolute right-full mr-3 whitespace-nowrap text-[11px] text-gray-500 bg-white/90 backdrop-blur px-2.5 py-1 rounded-md shadow-sm opacity-0 group-hover:opacity-100 group-hover:text-[#194AD1] transform translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none font-medium">盘点统计</span>
+                        </a>
+                        <a href="#section-catalog" class="nav-item group relative flex items-center justify-center py-2.5 transition-all duration-300" data-target="section-catalog">
+                            <span class="nav-dot w-3 h-3 rounded-full border-2 border-gray-300 bg-white group-hover:border-[#194AD1] transition-all duration-300 relative z-10"></span>
+                            <span class="nav-label absolute right-full mr-3 whitespace-nowrap text-[11px] text-gray-500 bg-white/90 backdrop-blur px-2.5 py-1 rounded-md shadow-sm opacity-0 group-hover:opacity-100 group-hover:text-[#194AD1] transform translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none font-medium">数据目录统计</span>
+                        </a>
+                        <span class="nav-connector w-px h-3 bg-gray-200"></span>
+                        <a href="#section-resource" class="nav-item group relative flex items-center justify-center py-2.5 transition-all duration-300" data-target="section-resource">
+                            <span class="nav-dot w-3 h-3 rounded-full border-2 border-gray-300 bg-white group-hover:border-[#194AD1] transition-all duration-300 relative z-10"></span>
+                            <span class="nav-label absolute right-full mr-3 whitespace-nowrap text-[11px] text-gray-500 bg-white/90 backdrop-blur px-2.5 py-1 rounded-md shadow-sm opacity-0 group-hover:opacity-100 group-hover:text-[#194AD1] transform translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none font-medium">服务统计</span>
+                        </a>
+                        <span class="nav-connector w-px h-3 bg-gray-200"></span>
+                        <a href="#section-usage" class="nav-item group relative flex items-center justify-center py-2.5 transition-all duration-300" data-target="section-usage">
+                            <span class="nav-dot w-3 h-3 rounded-full border-2 border-gray-300 bg-white group-hover:border-[#194AD1] transition-all duration-300 relative z-10"></span>
+                            <span class="nav-label absolute right-full mr-3 whitespace-nowrap text-[11px] text-gray-500 bg-white/90 backdrop-blur px-2.5 py-1 rounded-md shadow-sm opacity-0 group-hover:opacity-100 group-hover:text-[#194AD1] transform translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none font-medium">申请使用统计</span>
+                        </a>
+                        <span class="nav-connector w-px h-3 bg-gray-200"></span>
+                        <span class="nav-connector w-px h-3 bg-gray-200"></span>
+                        <a href="#section-asset" class="nav-item group relative flex items-center justify-center py-2.5 transition-all duration-300" data-target="section-asset">
+                            <span class="nav-dot w-3 h-3 rounded-full border-2 border-gray-300 bg-white group-hover:border-[#194AD1] transition-all duration-300 relative z-10"></span>
+                            <span class="nav-label absolute right-full mr-3 whitespace-nowrap text-[11px] text-gray-500 bg-white/90 backdrop-blur px-2.5 py-1 rounded-md shadow-sm opacity-0 group-hover:opacity-100 group-hover:text-[#194AD1] transform translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none font-medium">数据资产统计</span>
+                        </a>
+                        <span class="nav-connector w-px h-3 bg-gray-200 hidden"></span>
+                        <a href="#section-objection" class="nav-item group relative flex items-center justify-center py-2.5 transition-all duration-300 hidden" data-target="section-objection">
+                            <span class="nav-dot w-3 h-3 rounded-full border-2 border-gray-300 bg-white group-hover:border-[#194AD1] transition-all duration-300 relative z-10"></span>
+                            <span class="nav-label absolute right-full mr-3 whitespace-nowrap text-[11px] text-gray-500 bg-white/90 backdrop-blur px-2.5 py-1 rounded-md shadow-sm opacity-0 group-hover:opacity-100 group-hover:text-[#194AD1] transform translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none font-medium">数据异议统计</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </main>
+    </div>
+
+    <button onclick="toggleAIDrawer()" class="fixed bottom-8 right-8 flex items-center gap-3 px-5 py-3 ai-card text-white rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 z-50">
+        <span class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center pulse-animation">
+            <i class="fa-solid fa-brain"></i>
+        </span>
+        <span class="font-medium">智能助手</span>
+        <i class="fa-solid fa-chevron-left text-sm" id="drawer-arrow"></i>
+    </button>
+
+    <div id="ai-drawer-overlay" class="fixed inset-0 bg-black/30 z-[60] hidden transition-opacity duration-300" onclick="toggleAIDrawer()"></div>
+    <div id="ai-drawer" class="fixed top-0 right-0 w-[900px] h-full bg-white z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-gray-100 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg ai-card flex items-center justify-center">
+                    <i class="fa-solid fa-brain text-white"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-[#303133]">智能助手</h3>
+                    <p class="text-xs text-[#909399]">选择智能体开始对话</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="startNewConversation()" class="px-3 py-1.5 text-[13px] text-[#667eea] border border-[#667eea] rounded-md hover:bg-[#f3f0ff] transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    新建对话
+                </button>
+                <button onclick="toggleHistoryDrawer()" class="px-3 py-1.5 text-[13px] text-[#606266] border border-gray-200 rounded-md hover:text-[#667eea] hover:border-[#667eea] transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock-rotate-left text-xs"></i>
+                    历史对话
+                </button>
+                <button onclick="toggleAIDrawer()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="p-4 border-b border-gray-100 shrink-0">
+            <div class="flex items-center gap-2 mb-3">
+                <i class="fa-solid fa-robot text-[#667eea]"></i>
+                <span class="text-sm font-medium text-[#303133]">选择智能体</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="selectAgent('qa')" class="agent-card p-3 border-2 border-gray-100 rounded-lg cursor-pointer hover:border-[#667eea] hover:bg-[#f3f0ff] transition-all text-left agent-active" id="agent-qa">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-message-question text-[#36c2aa]"></i>
+                        <span class="font-medium text-sm">智能问数智能体</span>
+                    </div>
+                    <p class="text-xs text-[#909399]">自然语言查询统计数据，问答式交互</p>
+                </button>
+                <button onclick="selectAgent('report')" class="agent-card p-3 border-2 border-gray-100 rounded-lg cursor-pointer hover:border-[#667eea] hover:bg-[#f3f0ff] transition-all text-left" id="agent-report">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-file-pen text-[#e6a23c]"></i>
+                        <span class="font-medium text-sm">报告生成智能体</span>
+                    </div>
+                    <p class="text-xs text-[#909399]">上传报告模板，智能生成数据分析报告，支持下载</p>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== 智能问数 - 聊天视图 ===== -->
+        <div id="qa-content" class="flex-1 flex flex-col overflow-hidden">
+            <div class="flex-1 overflow-y-auto p-4" id="chat-container">
+                <div class="flex flex-col gap-4" id="chat-messages">
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: #36c2aa">
+                            <i class="fa-solid fa-message-question text-white text-xs"></i>
+                        </div>
+                        <div class="bg-gray-100 rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%]">
+                            <p class="text-sm text-[#606266]">您好！我是<strong>智能问数智能体</strong>。您可以向我咨询各类统计数据，例如"本月挂接率是多少？"或"资源申请最多的部门是哪个？"。请问有什么需要了解的？</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mx-3 px-5 py-4 border-t border-gray-100 shrink-0">
+                <div class="flex gap-3">
+                    <input type="text" id="chat-input" placeholder="输入您的问题..." class="flex-1 px-4 py-2.5 border border-gray-200 rounded-full text-sm focus:outline-none focus:border-[#667eea] focus:ring-2 focus:ring-[#667eea]/20 transition-all">
+                    <button onclick="sendMessage()" class="w-10 h-10 rounded-full flex items-center justify-center text-white hover:opacity-90 transition-opacity" style="background: #36c2aa">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 mt-3 flex-wrap">
+                    <button onclick="quickQuestion('挂接率最低的部门是哪个？')" class="px-3 py-1 bg-gray-100 text-[#606266] rounded-full text-xs hover:bg-gray-200 transition-colors">挂接率最低的部门</button>
+                    <button onclick="quickQuestion('本月新增目录多少个？')" class="px-3 py-1 bg-gray-100 text-[#606266] rounded-full text-xs hover:bg-gray-200 transition-colors">本月新增目录</button>
+                    <button onclick="quickQuestion('接口调用最多的部门是？')" class="px-3 py-1 bg-gray-100 text-[#606266] rounded-full text-xs hover:bg-gray-200 transition-colors">接口调用最多的部门</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 报告生成 - 聊天视图（与问数同风格） ===== -->
+        <div id="report-content" class="flex-1 flex flex-col overflow-hidden hidden">
+            <div class="flex-1 overflow-y-auto p-4" id="report-chat-container">
+                <div class="flex flex-col gap-4" id="report-chat-messages">
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: #e6a23c">
+                            <i class="fa-solid fa-file-pen text-white text-xs"></i>
+                        </div>
+                        <div class="bg-gray-100 rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%]">
+                            <p class="text-sm text-[#606266]">您好！我是<strong>报告生成智能体</strong>。点击下方按钮上传报告模板文件（支持 .docx / .xlsx / .pptx / .pdf），我将智能为您生成数据分析报告，生成后可下载。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mx-3 px-5 py-4 border-t border-gray-100 shrink-0">
+                <input type="file" id="report-file-input" accept=".docx,.xlsx,.pptx,.doc,.xls,.ppt,.pdf" class="hidden" onchange="handleReportFileUpload(event)">
+                <div class="flex gap-3">
+                    <button onclick="document.getElementById('report-file-input').click()" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-dashed border-[#e6a23c] text-[#e6a23c] rounded-xl text-sm hover:bg-[#fffbf0] transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span id="report-input-label">上传报告模板文件</span>
+                    </button>
+                    <button id="report-generate-btn" onclick="generateReport()" class="px-5 py-2.5 flex items-center gap-1 text-white rounded-xl text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-all" style="background: #e6a23c" disabled>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> 生成
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 mt-3 flex-wrap">
+                    <button onclick="quickReport('word')" class="px-3 py-1 bg-gray-100 text-[#606266] rounded-full text-xs hover:bg-gray-200 transition-colors"><i class="fa-regular fa-file-word mr-1"></i>Word模板</button>
+                    <button onclick="quickReport('excel')" class="px-3 py-1 bg-gray-100 text-[#606266] rounded-full text-xs hover:bg-gray-200 transition-colors"><i class="fa-regular fa-file-excel mr-1"></i>Excel模板</button>
+                    <button onclick="quickReport('pptx')" class="px-3 py-1 bg-gray-100 text-[#606266] rounded-full text-xs hover:bg-gray-200 transition-colors"><i class="fa-regular fa-file-powerpoint mr-1"></i>PPT模板</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 历史对话遮罩 -->
+    <div id="history-drawer-overlay" class="fixed inset-0 bg-black/30 z-[75] hidden transition-opacity duration-300" onclick="toggleHistoryDrawer()"></div>
+    <!-- 历史对话抽屉 -->
+    <div id="history-drawer" class="fixed top-0 right-0 w-[320px] h-full bg-white z-[80] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+            <h3 class="font-semibold text-[#303133] flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-[#667eea]"></i>
+                历史对话
+            </h3>
+            <button onclick="toggleHistoryDrawer()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-3" id="history-list">
+            <div class="history-item group flex items-center gap-2 px-3 py-2.5 rounded-lg cursor-pointer mb-1.5 bg-[#f3f0ff]" data-id="0" onclick="loadHistory(0)">
+                <i class="fa-regular fa-comment-dots text-[#667eea] text-xs shrink-0"></i>
+                <span class="flex-1 text-sm text-[#667eea] line-clamp-1">本月挂接率是多少？</span>
+                <i class="fa-regular fa-trash-can text-[#c0c4cc] text-xs opacity-0 group-hover:opacity-100 hover:text-[#f56c6c] transition-opacity shrink-0" onclick="event.stopPropagation();confirmDeleteHistory(0)"></i>
+            </div>
+            <div class="history-item group flex items-center gap-2 px-3 py-2.5 rounded-lg cursor-pointer mb-1.5 hover:bg-gray-50" data-id="1" onclick="loadHistory(1)">
+                <i class="fa-regular fa-comment-dots text-[#909399] text-xs shrink-0"></i>
+                <span class="flex-1 text-sm text-[#606266] line-clamp-1">资源申请最多的部门</span>
+                <i class="fa-regular fa-trash-can text-[#c0c4cc] text-xs opacity-0 group-hover:opacity-100 hover:text-[#f56c6c] transition-opacity shrink-0" onclick="event.stopPropagation();confirmDeleteHistory(1)"></i>
+            </div>
+            <div class="history-item group flex items-center gap-2 px-3 py-2.5 rounded-lg cursor-pointer mb-1.5 hover:bg-gray-50" data-id="2" onclick="loadHistory(2)">
+                <i class="fa-regular fa-comment-dots text-[#909399] text-xs shrink-0"></i>
+                <span class="flex-1 text-sm text-[#606266] line-clamp-1">如何生成统计报告</span>
+                <i class="fa-regular fa-trash-can text-[#c0c4cc] text-xs opacity-0 group-hover:opacity-100 hover:text-[#f56c6c] transition-opacity shrink-0" onclick="event.stopPropagation();confirmDeleteHistory(2)"></i>
+            </div>
+            <div class="history-item group flex items-center gap-2 px-3 py-2.5 rounded-lg cursor-pointer mb-1.5 hover:bg-gray-50" data-id="3" onclick="loadHistory(3)">
+                <i class="fa-regular fa-comment-dots text-[#909399] text-xs shrink-0"></i>
+                <span class="flex-1 text-sm text-[#606266] line-clamp-1">接口调用趋势分析</span>
+                <i class="fa-regular fa-trash-can text-[#c0c4cc] text-xs opacity-0 group-hover:opacity-100 hover:text-[#f56c6c] transition-opacity shrink-0" onclick="event.stopPropagation();confirmDeleteHistory(3)"></i>
+            </div>
+            <div class="history-item group flex items-center gap-2 px-3 py-2.5 rounded-lg cursor-pointer mb-1.5 hover:bg-gray-50" data-id="4" onclick="loadHistory(4)">
+                <i class="fa-regular fa-comment-dots text-[#909399] text-xs shrink-0"></i>
+                <span class="flex-1 text-sm text-[#606266] line-clamp-1">数据目录共享类型分布</span>
+                <i class="fa-regular fa-trash-can text-[#c0c4cc] text-xs opacity-0 group-hover:opacity-100 hover:text-[#f56c6c] transition-opacity shrink-0" onclick="event.stopPropagation();confirmDeleteHistory(4)"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除历史对话确认弹窗 -->
+    <div id="history-delete-modal" class="fixed inset-0 bg-black/30 z-[90] hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-2xl w-[400px] overflow-hidden">
+            <div class="px-6 py-5 flex items-start gap-3 border-b border-gray-100">
+                <i class="fa-solid fa-triangle-exclamation text-[#f56c6c] text-2xl mt-0.5"></i>
+                <div class="flex-1">
+                    <div class="text-[#303133] text-[15px] font-medium mb-1">删除确认</div>
+                    <span class="text-[#606266] text-[13px] leading-relaxed block">该对话将不可恢复</span>
+                </div>
+            </div>
+            <div class="px-6 py-4 flex justify-end gap-3 bg-white">
+                <button class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors" onclick="closeHistoryDeleteModal()">取 消</button>
+                <button class="px-4 py-1.5 bg-[#f56c6c] text-white rounded-md text-sm hover:bg-[#d9363e] transition-colors" onclick="confirmDeleteHistoryAction()">删除该对话</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 资源情况详情弹窗 -->
+    <div id="resourceDetailModal" class="fixed inset-0 bg-black/30 z-[80] hidden flex items-center justify-center transition-opacity">
+        <div class="bg-white rounded-lg shadow-2xl w-[900px] max-h-[90vh] flex flex-col">
+            <div class="p-5 border-b border-gray-100 flex items-center justify-between shrink-0">
+                <h3 class="font-bold text-[#303133] text-[16px]" id="modalDeptTitle">资源情况详情</h3>
+                <button onclick="closeResourceDetailModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1">
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="border border-gray-100 rounded-lg p-3">
+                        <h4 class="text-xs font-medium text-[#606266] mb-2 text-center">资源类型分布</h4>
+                        <div class="h-[150px]"><canvas id="modalTypeChart"></canvas></div>
+                    </div>
+                    <div class="border border-gray-100 rounded-lg p-3">
+                        <h4 class="text-xs font-medium text-[#606266] mb-2 text-center">共享类型分布</h4>
+                        <div class="h-[150px]"><canvas id="modalShareChart"></canvas></div>
+                    </div>
+                    <div class="border border-gray-100 rounded-lg p-3">
+                        <h4 class="text-xs font-medium text-[#606266] mb-2 text-center">开放类型分布</h4>
+                        <div class="h-[150px]"><canvas id="modalOpenChart"></canvas></div>
+                    </div>
+                </div>
+                
+                <h4 class="text-[14px] font-bold text-[#303133] mb-3">资源详情</h4>
+                <table class="w-full text-[13px] border-collapse text-left">
+                    <thead class="bg-gray-50 text-[#606266]">
+                        <tr>
+                            <th class="py-2 px-3 font-medium">资源名称</th>
+                            <th class="py-2 px-3 font-medium">所属目录</th>
+                            <th class="py-2 px-3 font-medium">资源类型</th>
+                            <th class="py-2 px-3 font-medium">共享类型</th>
+                            <th class="py-2 px-3 font-medium">开放类型</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-2 px-3 text-[#194AD1] cursor-pointer">人口基础信息库</td>
+                            <td class="py-2 px-3">基础数据库/人口库</td>
+                            <td class="py-2 px-3"><span class="px-2 py-0.5 bg-blue-50 text-[#194AD1] rounded text-xs">库表</span></td>
+                            <td class="py-2 px-3">有条件共享</td>
+                            <td class="py-2 px-3">不予开放</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-2 px-3 text-[#194AD1] cursor-pointer">法人基础信息接口</td>
+                            <td class="py-2 px-3">基础数据库/法人库</td>
+                            <td class="py-2 px-3"><span class="px-2 py-0.5 bg-green-50 text-[#36c2aa] rounded text-xs">接口</span></td>
+                            <td class="py-2 px-3">无条件共享</td>
+                            <td class="py-2 px-3">无条件开放</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-2 px-3 text-[#194AD1] cursor-pointer">电子证照目录文件</td>
+                            <td class="py-2 px-3">主题数据库/证照库</td>
+                            <td class="py-2 px-3"><span class="px-2 py-0.5 bg-orange-50 text-[#e6a23c] rounded text-xs">文件</span></td>
+                            <td class="py-2 px-3">不予共享</td>
+                            <td class="py-2 px-3">有条件开放</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentAgent = 'qa';
+        const agents = {
+            qa: { name: '智能问数智能体', icon: 'fa-message-question', color: '#36c2aa', desc: '自然语言查询统计数据，问答式交互' },
+            report: { name: '报告生成智能体', icon: 'fa-file-pen', color: '#e6a23c', desc: '上传报告模板，智能生成分析报告，支持下载' }
+        };
+
+        function toggleAIDrawer() {
+            const drawer = document.getElementById('ai-drawer');
+            const overlay = document.getElementById('ai-drawer-overlay');
+            const arrow = document.getElementById('drawer-arrow');
+            
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                overlay.classList.remove('opacity-0');
+                arrow.classList.remove('fa-chevron-left');
+                arrow.classList.add('fa-chevron-right');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+                arrow.classList.remove('fa-chevron-right');
+                arrow.classList.add('fa-chevron-left');
+            }
+        }
+
+        function selectAgent(agentId) {
+            document.querySelectorAll('.agent-card').forEach(card => {
+                card.classList.remove('agent-active');
+            });
+            document.getElementById('agent-' + agentId).classList.add('agent-active');
+            
+            currentAgent = agentId;
+
+            // 切换视图
+            document.getElementById('qa-content').classList.toggle('hidden', agentId !== 'qa');
+            document.getElementById('report-content').classList.toggle('hidden', agentId !== 'report');
+        }
+
+        // 历史对话抽屉切换
+        function toggleHistoryDrawer() {
+            const drawer = document.getElementById('history-drawer');
+            const overlay = document.getElementById('history-drawer-overlay');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // 删除历史对话
+        let pendingDeleteHistoryId = null;
+        function confirmDeleteHistory(id) {
+            pendingDeleteHistoryId = id;
+            document.getElementById('history-delete-modal').classList.remove('hidden');
+        }
+        function closeHistoryDeleteModal() {
+            document.getElementById('history-delete-modal').classList.add('hidden');
+            pendingDeleteHistoryId = null;
+        }
+        function confirmDeleteHistoryAction() {
+            if (pendingDeleteHistoryId !== null) {
+                const item = document.querySelector(`.history-item[data-id="${pendingDeleteHistoryId}"]`);
+                if (item) item.remove();
+            }
+            closeHistoryDeleteModal();
+        }
+
+        // 新建对话
+        function startNewConversation() {
+            // 重置历史选中状态
+            document.querySelectorAll('.history-item').forEach(item => {
+                item.classList.remove('bg-[#f3f0ff]', 'text-[#667eea]');
+                item.classList.add('text-[#606266]');
+            });
+            // 重置问数聊天
+            document.getElementById('chat-messages').innerHTML = `
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: #36c2aa">
+                        <i class="fa-solid fa-message-question text-white text-xs"></i>
+                    </div>
+                    <div class="bg-gray-100 rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%]">
+                        <p class="text-sm text-[#606266]">您好！我是<strong>智能问数智能体</strong>。您可以向我咨询各类统计数据，例如"本月挂接率是多少？"或"资源申请最多的部门是哪个？"。请问有什么需要了解的？</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('chat-container').scrollTop = 0;
+            // 重置报告生成聊天
+            document.getElementById('report-chat-messages').innerHTML = `
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: #e6a23c">
+                        <i class="fa-solid fa-file-pen text-white text-xs"></i>
+                    </div>
+                    <div class="bg-gray-100 rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%]">
+                        <p class="text-sm text-[#606266]">您好！我是<strong>报告生成智能体</strong>。点击下方按钮上传报告模板文件（支持 .docx / .xlsx / .pptx / .pdf），我将智能为您生成数据分析报告，生成后可下载。</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('report-chat-container').scrollTop = 0;
+        }
+
+        // 加载历史对话
+        function loadHistory(id) {
+            document.querySelectorAll('.history-item').forEach(item => {
+                item.classList.remove('bg-[#f3f0ff]', 'text-[#667eea]');
+                item.classList.add('text-[#606266]');
+            });
+            const activeItem = document.querySelector(`.history-item[data-id="${id}"]`);
+            if (activeItem) {
+                activeItem.classList.add('bg-[#f3f0ff]', 'text-[#667eea]');
+                activeItem.classList.remove('text-[#606266]');
+            }
+            // 模拟加载历史消息
+            const historyMessages = {
+                0: [
+                    { role: 'user', text: '本月挂接率是多少？' },
+                    { role: 'ai', text: '截至本月，资源挂接率为 <strong>78.5%</strong>，较上月上升 2.3 个百分点。其中：<br>• 无条件共享目录挂接率 92.1%<br>• 有条件共享目录挂接率 68.4%<br>• 不予共享目录挂接率 45.2%' }
+                ],
+                1: [
+                    { role: 'user', text: '资源申请最多的部门是哪个？' },
+                    { role: 'ai', text: '本月资源申请量排名前三的部门是：<br>1. <strong>市发改委</strong> - 128 次申请<br>2. <strong>市公安局</strong> - 96 次申请<br>3. <strong>市政务服务中心</strong> - 73 次申请' }
+                ],
+                2: [
+                    { role: 'user', text: '如何生成统计报告？' },
+                    { role: 'ai', text: '您可以切换到<strong>报告生成智能体</strong>，上传报告模板文件（支持 Word/Excel/PPT/PDF），我将为您智能生成数据分析报告并支持下载。' }
+                ],
+                3: [
+                    { role: 'user', text: '接口调用趋势分析' },
+                    { role: 'ai', text: '近 6 个月接口调用量呈稳步上升趋势：<br>• 月均调用量 <strong>128.6 万次</strong><br>• 同比增长 <strong>35.2%</strong><br>• 峰值出现在 8 月，达 156.3 万次' }
+                ],
+                4: [
+                    { role: 'user', text: '数据目录共享类型分布' },
+                    { role: 'ai', text: '当前数据目录共享类型分布：<br>• <strong>无条件共享</strong> - 1,286 个（42.3%）<br>• <strong>有条件共享</strong> - 1,543 个（50.8%）<br>• <strong>不予共享</strong> - 210 个（6.9%）' }
+                ]
+            };
+            const messages = historyMessages[id] || [];
+            if (messages.length > 0) {
+                const chatMessages = document.getElementById('chat-messages');
+                chatMessages.innerHTML = messages.map(m => {
+                    if (m.role === 'user') {
+                        return `<div class="flex gap-3 justify-end"><div class="bg-[#667eea] text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-[85%] text-sm">${m.text}</div><div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center shrink-0"><i class="fa-solid fa-user text-gray-500 text-xs"></i></div></div>`;
+                    } else {
+                        return `<div class="flex gap-3"><div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: #36c2aa"><i class="fa-solid fa-message-question text-white text-xs"></i></div><div class="bg-gray-100 rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%] text-sm text-[#606266]">${m.text}</div></div>`;
+                    }
+                }).join('');
+                document.getElementById('chat-container').scrollTop = 0;
+            }
+        }
+
+        // 服务注册情况 - Tab切换
+        function switchServiceRegTab(tab) {
+            const btnMap = { city: 'serviceRegTabCityBtn' };
+            const panelMap = { city: 'serviceRegTabCity' };
+            const visiblePanel = panelMap[tab];
+            Object.entries(btnMap).forEach(([key, btnId]) => {
+                const btnEl = document.getElementById(btnId);
+                if (!btnEl) return;
+                const isActive = (key === tab);
+                if (isActive) {
+                    btnEl.classList.add('font-bold', 'text-[#194AD1]', 'border-b-2', 'border-[#194AD1]');
+                    btnEl.classList.remove('font-medium', 'text-[#606266]');
+                } else {
+                    btnEl.classList.remove('font-bold', 'text-[#194AD1]', 'border-b-2', 'border-[#194AD1]');
+                    btnEl.classList.add('font-medium', 'text-[#606266]');
+                }
+            });
+            Object.values(panelMap).forEach(panelId => {
+                const panelEl = document.getElementById(panelId);
+                if (panelEl) panelEl.classList.toggle('hidden', panelId !== visiblePanel);
+            });
+        }
+
+        // 数据目录统计 - Tab切换
+        function switchCatalogTab(tab) {
+            const btnMap = { dept: 'catalogTabDeptBtn' };
+            const panelMap = { dept: 'catalogTabDept' };
+            const visiblePanel = panelMap[tab];
+            Object.entries(btnMap).forEach(([key, btnId]) => {
+                const btnEl = document.getElementById(btnId);
+                if (!btnEl) return;
+                const isActive = (key === tab);
+                if (isActive) {
+                    btnEl.classList.add('font-bold', 'text-[#194AD1]', 'border-b-2', 'border-[#194AD1]');
+                    btnEl.classList.remove('font-medium', 'text-[#606266]');
+                } else {
+                    btnEl.classList.remove('font-bold', 'text-[#194AD1]', 'border-b-2', 'border-[#194AD1]');
+                    btnEl.classList.add('font-medium', 'text-[#606266]');
+                }
+            });
+            Object.values(panelMap).forEach(panelId => {
+                const panelEl = document.getElementById(panelId);
+                if (panelEl) panelEl.classList.toggle('hidden', panelId !== visiblePanel);
+            });
+        }
+
+        // 申请使用统计 - Tab切换
+        function switchUsageTab(tab) {
+            const btnMap = { used: 'usageTabUsedBtn', use: 'usageTabUseBtn' };
+            const panelMap = { used: 'usageTabUsed', use: 'usageTabUse' };
+            const visiblePanel = panelMap[tab];
+            Object.entries(btnMap).forEach(([key, btnId]) => {
+                const btnEl = document.getElementById(btnId);
+                if (!btnEl) return;
+                const isActive = (key === tab);
+                if (isActive) {
+                    btnEl.classList.add('font-bold', 'text-[#194AD1]', 'border-b-2', 'border-[#194AD1]');
+                    btnEl.classList.remove('font-medium', 'text-[#606266]');
+                } else {
+                    btnEl.classList.remove('font-bold', 'text-[#194AD1]', 'border-b-2', 'border-[#194AD1]');
+                    btnEl.classList.add('font-medium', 'text-[#606266]');
+                }
+            });
+            Object.values(panelMap).forEach(panelId => {
+                const panelEl = document.getElementById(panelId);
+                if (panelEl) panelEl.classList.toggle('hidden', panelId !== visiblePanel);
+            });
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            input.value = '';
+            
+            const container = document.getElementById('chat-messages');
+            
+            container.innerHTML += `
+                <div class="flex gap-3 justify-end">
+                    <div class="bg-[#36c2aa] text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-[85%]">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-user text-gray-500 text-xs"></i>
+                    </div>
+                </div>
+            `;
+            
+            const loadingHtml = `
+                <div class="flex gap-3" id="msg-loading">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: #36c2aa">
+                        <i class="fa-solid fa-message-question text-white text-xs"></i>
+                    </div>
+                    <div class="bg-gray-100 rounded-2xl rounded-tl-none px-4 py-3">
+                        <p class="text-sm text-[#606266] animate-pulse">智能问数智能体正在分析...</p>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += loadingHtml;
+            container.scrollTop = container.scrollHeight;
+            
+            setTimeout(() => {
+                const loading = document.getElementById('msg-loading');
+                if (loading) loading.remove();
+                container.innerHTML += `
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: #36c2aa">
+                            <i class="fa-solid fa-message-question text-white text-xs"></i>
+                        </div>
+                        <div class="bg-gray-100 rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%]">
+                            <p class="text-sm text-[#606266]">${generateAnswer(message)}</p>
+                        </div>
+                    </div>
+                `;
+                container.scrollTop = container.scrollHeight;
+            }, 1200);
+        }
+
+        function generateAnswer(question) {
+            if (question.includes('挂接率') || question.includes('最低')) {
+                return '根据统计数据，挂接率最低的部门是<b>市卫健委</b>（71.8%），其次是<b>市教育局</b>（73.5%）。建议优先关注这些部门的挂接补全工作。';
+            } else if (question.includes('新增目录') || question.includes('本月新增')) {
+                return '本月新增目录共<b>1,350</b>个，同比增长12.5%。其中市大数据局贡献最大，新增380个。';
+            } else if (question.includes('接口') && (question.includes('最多') || question.includes('最大') || question.includes('申请'))) {
+                return '接口申请最多的部门是<b>人民政府办公室</b>（共申请603件，全部通过）。';
+            } else if (question.includes('被申请') || question.includes('供给')) {
+                return '被申请最多的部门是<b>卫生健康局</b>（供给总数1503件，被申请1503件，通过率100%）。';
+            } else if (question.includes('共享') || question.includes('开放')) {
+                return '当前无条件共享目录4,580个（36.4%），有条件共享6,250个（49.7%），不予共享1,750个（13.9%）。建议对不予共享目录进行复核，挖掘共享潜力。';
+            } else {
+                return '当前数据目录总数<b>12,580</b>个，已挂接8,960个，挂接率71.2%。服务申请总数3,450件。如需更详细的分析，请提供具体的数据维度。';
+            }
+        }
+
+        function quickQuestion(question) {
+            document.getElementById('chat-input').value = question;
+            sendMessage();
+        }
+
+        // ===== 报告生成智能体（聊天风格） =====
+        let uploadedReportFile = null;
+
+        function handleReportFileUpload(e) {
+            const files = e.target.files;
+            if (!files || !files.length) return;
+            const file = files[0];
+            uploadedReportFile = file;
+            document.getElementById('report-generate-btn').disabled = false;
+            document.getElementById('report-input-label').innerHTML = '<i class="fa-regular fa-file-lines"></i> ' + file.name;
+        }
+
+        function quickReport(type) {
+            const icons = { word: 'fa-regular fa-file-word', excel: 'fa-regular fa-file-excel', pptx: 'fa-regular fa-file-powerpoint' };
+            const labels = { word: 'Word模板', excel: 'Excel模板', pptx: 'PPT模板' };
+            document.getElementById('report-input-label').innerHTML = '<i class="' + icons[type] + '"></i> ' + labels[type] + '（请选择文件）';
+            document.getElementById('report-file-input').click();
+        }
+
+        function generateReport() {
+            if (!uploadedReportFile) return;
+            const file = uploadedReportFile;
+            const ext = file.name.match(/\.[^.]+$/)?.[0] || '.docx';
+            const baseName = file.name.replace(/\.[^.]+$/, '');
+            const container = document.getElementById('report-chat-messages');
+
+            // 发送"用户消息"显示已上传文件
+            container.innerHTML += `
+                <div class="flex gap-3 justify-end">
+                    <div class="bg-[#e6a23c] text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-[85%]">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-regular fa-file-lines"></i>
+                            <span class="text-sm">已上传模板：${file.name}</span>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-user text-gray-500 text-xs"></i>
+                    </div>
+                </div>
+            `;
+
+            // AI回复（含进度条）
+            const msgId = 'rmsg-' + Date.now();
+            container.innerHTML += `
+                <div class="flex gap-3" id="${msgId}">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: #e6a23c">
+                        <i class="fa-solid fa-file-pen text-white text-xs"></i>
+                    </div>
+                    <div class="bg-gray-100 rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%] min-w-[280px]">
+                        <div class="mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="flex-1 h-2 bg-white rounded-full overflow-hidden">
+                                    <div id="r-progress-bar" class="h-full bg-gradient-to-r from-[#e6a23c] to-[#f5a623] rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                                <span id="r-progress-text" class="text-sm text-[#606266] w-12 text-right shrink-0">0%</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-xs">
+                                <span id="r-step1-icon" class="w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-[9px] shrink-0">1</span>
+                                <span id="r-step1-text" class="text-[#909399]">正在解析模板结构...</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span id="r-step2-icon" class="w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-[9px] shrink-0">2</span>
+                                <span id="r-step2-text" class="text-[#909399]">正在查询统计数据...</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span id="r-step3-icon" class="w-4 h-4 rounded-full border border-gray-300 flex items-center justify-center text-[9px] shrink-0">3</span>
+                                <span id="r-step3-text" class="text-[#909399]">正在生成报告文件...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.scrollTop = container.scrollHeight;
+
+            const steps = [
+                { pct: 30, step: 1, td: '正在解析模板结构...', dd: '模板结构解析完成' },
+                { pct: 60, step: 2, td: '正在查询统计数据...', dd: '统计数据查询完成' },
+                { pct: 100, step: 3, td: '正在生成报告文件...', dd: '报告文件生成完成' }
+            ];
+            let cur = 0, progress = 0;
+            setRStepChat(1, 'doing');
+
+            const timer = setInterval(() => {
+                progress += 2;
+                if (progress >= steps[cur].pct) {
+                    setRStepChat(steps[cur].step, 'done', steps[cur].dd);
+                    cur++;
+                    if (cur < steps.length) setRStepChat(steps[cur].step, 'doing', steps[cur].td);
+                }
+                document.getElementById('r-progress-bar').style.width = progress + '%';
+                document.getElementById('r-progress-text').textContent = progress + '%';
+
+                if (progress >= 100) {
+                    clearInterval(timer);
+                    setTimeout(() => {
+                        const msg = document.getElementById(msgId);
+                        if (msg) {
+                            msg.innerHTML = `
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: #e6a23c">
+                                    <i class="fa-solid fa-file-pen text-white text-xs"></i>
+                                </div>
+                                <div class="bg-gray-100 rounded-2xl rounded-tl-none px-4 py-3 max-w-[85%]">
+                                    <div class="flex items-center gap-2 text-green-600 font-medium mb-2">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span class="text-sm">报告已生成</span>
+                                    </div>
+                                    <p class="text-xs text-[#909399] mb-3">已根据模板 "<strong>${file.name}</strong>" 生成数据分析报告</p>
+                                    <div class="flex gap-2">
+                                        <a href="#" onclick="downloadReport(event, '${baseName}_分析报告${ext}')" class="px-4 py-1.5 bg-[#e6a23c] text-white rounded-lg text-xs hover:bg-[#d4942a] transition-colors flex items-center gap-1">
+                                            <i class="fa-solid fa-download"></i> 下载报告
+                                        </a>
+                                        <button onclick="resetReport()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-lg text-xs hover:bg-gray-50 transition-colors">重新生成</button>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                        container.scrollTop = container.scrollHeight;
+                    }, 600);
+                }
+            }, 40);
+        }
+
+        function setRStepChat(step, state, text) {
+            const icon = document.getElementById('r-step' + step + '-icon');
+            const tEl = document.getElementById('r-step' + step + '-text');
+            if (!icon || !tEl) return;
+            if (state === 'doing') {
+                icon.className = 'w-4 h-4 rounded-full border-2 border-[#e6a23c] text-[#e6a23c] flex items-center justify-center text-[9px] shrink-0';
+                icon.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="font-size:8px"></i>';
+                tEl.className = 'text-[#303133] font-medium text-xs';
+            } else {
+                icon.className = 'w-4 h-4 rounded-full bg-[#e6a23c] text-white flex items-center justify-center text-[9px] shrink-0';
+                icon.innerHTML = '<i class="fa-solid fa-check" style="font-size:8px"></i>';
+                tEl.className = 'text-[#e6a23c] text-xs';
+            }
+            if (text) tEl.textContent = text;
+        }
+
+        function downloadReport(e, filename) {
+            e.preventDefault();
+            filename = filename || '分析报告.txt';
+            const content = '数据服务平台 - 分析报告\n\n一、总体概况\n数据目录总数：12,580个\n已挂接资源目录数：8,960个\n资源挂接率：71.2%\n本月新增目录：1,350个\n\n二、数据使用情况\n资源申请总数：3,450件\n资源申请率：27.4%\n库表交换总量：12.5亿\n接口调用总数：8.9亿\n\n三、各部门情况\n- 市卫健委挂接率最低：71.8%\n- 接口调用最多：市公安局 2.8亿次/月\n- 资源被申请最多：市公安局 850次\n\n生成时间：' + new Date().toLocaleString();
+            const blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename.replace(/\.\w+$/, '.txt');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function resetReport() {
+            uploadedReportFile = null;
+            document.getElementById('report-file-input').value = '';
+            document.getElementById('report-generate-btn').disabled = true;
+            document.getElementById('report-input-label').innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> 上传报告模板文件';
+        }
+
+        function showDetail(type) {
+            let title = '', content = '';
+            if (type === 'ai-discovery-1') {
+                title = 'AI发现：挂接推进薄弱';
+                content = 'AI识别到市卫健委（71.8%）、市教育局（73.5%）挂接率连续落后于平均水平。建议优先梳理未挂接目录清单，按部门建立补挂接任务台账。';
+            } else if (type === 'ai-discovery-2') {
+                title = 'AI发现：共享策略待优化';
+                content = '当前不予共享目录1,750个，占比13.9%，主要集中在少数部门。建议先对高频使用目录开展复核，识别可转为有条件共享或无条件共享的资源。';
+            } else if (type === 'ai-advice') {
+                title = '优化建议：优先两步推进';
+                content = '第一步，优先补齐低挂接部门的目录映射和资源挂接；第二步，针对不予共享目录建立复核清单，分类推进共享策略优化，预计可同步提升挂接率与共享率。';
+            }
+            alert(`${title}\n\n${content}`);
+        }
+
+        // 趋势图实例与数据集
+        let catalogTrendChartInstance = null;
+        let serviceTrendChartInstance = null;
+        let usageTrendChartInstance = null;
+        let inventoryTrendChartInstance = null;
+        let assetTrendChartInstance = null;
+
+        const catalogTrendData = {
+            '7d': {
+                labels: ['08-27', '08-28', '08-29', '08-30', '08-31', '09-01', '09-02'],
+                total: [12310, 12335, 12360, 12390, 12420, 12455, 12580],
+                linked: [8780, 8810, 8845, 8875, 8900, 8935, 8960]
+            },
+            '1m': {
+                labels: ['08-03', '08-07', '08-11', '08-15', '08-19', '08-23', '08-27', '09-01'],
+                total: [11980, 12060, 12150, 12220, 12290, 12360, 12455, 12580],
+                linked: [8540, 8620, 8700, 8770, 8840, 8900, 8935, 8960]
+            },
+            '12m': {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+                total: [8500, 8900, 9200, 9600, 10100, 10500, 10900, 11300, 11700, 12100, 12350, 12580],
+                linked: [5800, 6100, 6400, 6800, 7200, 7500, 7800, 8100, 8400, 8700, 8850, 8960]
+            }
+        };
+
+        const serviceTrendData = {
+            '7d': {
+                labels: ['08-27', '08-28', '08-29', '08-30', '08-31', '09-01', '09-02'],
+                total: [12380, 12420, 12460, 12495, 12525, 12555, 12580],
+                api: [1540, 1548, 1555, 1562, 1568, 1575, 1580],
+                db: [8150, 8175, 8195, 8210, 8222, 8232, 8240],
+                file: [2120, 2128, 2135, 2140, 2144, 2147, 2150]
+            },
+            '1m': {
+                labels: ['08-03', '08-07', '08-11', '08-15', '08-19', '08-23', '08-27', '09-01'],
+                total: [12080, 12180, 12260, 12320, 12380, 12460, 12525, 12580],
+                api: [1480, 1500, 1520, 1540, 1552, 1565, 1572, 1580],
+                db: [8000, 8060, 8110, 8150, 8185, 8210, 8228, 8240],
+                file: [2050, 2075, 2095, 2110, 2122, 2135, 2144, 2150]
+            },
+            '12m': {
+                labels: ['9月', '10月', '11月', '12月', '1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月'],
+                total: [7200, 7600, 7980, 8400, 8850, 9350, 9900, 10480, 11080, 11680, 12120, 12580],
+                api: [880, 920, 960, 1000, 1050, 1100, 1160, 1220, 1290, 1360, 1470, 1580],
+                db: [4800, 5080, 5380, 5700, 6020, 6360, 6720, 7100, 7480, 7820, 8030, 8240],
+                file: [1280, 1360, 1440, 1520, 1600, 1680, 1760, 1840, 1920, 2000, 2070, 2150]
+            }
+        };
+
+        const usageTrendData = {
+            '7d': {
+                labels: ['08-27', '08-28', '08-29', '08-30', '08-31', '09-01', '09-02'],
+                total: [2190, 2270, 2350, 2640, 2890, 2530, 2880],
+                api: [820, 850, 870, 980, 1080, 940, 1060],
+                db: [1050, 1080, 1120, 1240, 1360, 1180, 1320],
+                file: [320, 340, 360, 420, 450, 410, 500]
+            },
+            '1m': {
+                labels: ['08-03', '08-07', '08-11', '08-15', '08-19', '08-23', '08-27', '09-01'],
+                total: [1850, 2100, 2280, 2420, 2550, 2680, 2890, 3050],
+                api: [680, 780, 850, 900, 950, 1000, 1080, 1140],
+                db: [880, 1000, 1080, 1150, 1210, 1270, 1360, 1440],
+                file: [290, 320, 350, 370, 390, 410, 450, 470]
+            },
+            '12m': {
+                labels: ['10月', '11月', '12月', '1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月'],
+                total: [18500, 21200, 23800, 26500, 29200, 32500, 35800, 38600, 41200, 43800, 45200, 47800],
+                api: [6800, 7800, 8800, 9800, 10800, 12000, 13200, 14200, 15200, 16200, 16800, 17800],
+                db: [8800, 10100, 11300, 12600, 13900, 15400, 17000, 18300, 19500, 20800, 21400, 22600],
+                file: [2900, 3300, 3700, 4100, 4500, 5100, 5600, 6100, 6500, 6800, 7000, 7400]
+            }
+        };
+
+        const inventoryTrendData = {
+            '7d': {
+                labels: ['08-27', '08-28', '08-29', '08-30', '08-31', '09-01', '09-02'],
+                batch: [118, 120, 121, 123, 125, 126, 128],
+                resource: [3480, 3520, 3565, 3610, 3690, 3780, 3860]
+            },
+            '1m': {
+                labels: ['08-03', '08-07', '08-11', '08-15', '08-19', '08-23', '08-27', '09-01'],
+                batch: [98, 103, 108, 113, 117, 121, 126, 128],
+                resource: [2860, 2980, 3110, 3240, 3390, 3560, 3700, 3860]
+            },
+            '12m': {
+                labels: ['9月', '10月', '11月', '12月', '1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月'],
+                batch: [42, 48, 55, 63, 70, 76, 84, 92, 101, 110, 120, 128],
+                resource: [1120, 1280, 1450, 1640, 1860, 2090, 2350, 2640, 2960, 3280, 3600, 3860]
+            }
+        };
+
+        const assetTrendData = {
+            '7d': {
+                labels: ['08-27', '08-28', '08-29', '08-30', '08-31', '09-01', '09-02'],
+                total: [2740, 2762, 2786, 2808, 2826, 2843, 2860],
+                registered: [2048, 2062, 2078, 2096, 2112, 2129, 2145]
+            },
+            '1m': {
+                labels: ['08-03', '08-07', '08-11', '08-15', '08-19', '08-23', '08-27', '09-01'],
+                total: [2380, 2440, 2500, 2560, 2620, 2690, 2760, 2860],
+                registered: [1780, 1830, 1880, 1930, 1980, 2030, 2080, 2145]
+            },
+            '12m': {
+                labels: ['9月', '10月', '11月', '12月', '1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月'],
+                total: [1180, 1320, 1460, 1620, 1790, 1960, 2140, 2320, 2500, 2660, 2780, 2860],
+                registered: [860, 960, 1060, 1180, 1310, 1450, 1590, 1720, 1850, 1960, 2060, 2145]
+            }
+        };
+
+        function updateTrendRangeButtons(containerId, activeBtn) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.querySelectorAll('button').forEach(btn => {
+                btn.className = 'px-2 py-1 bg-gray-50 text-[#606266] rounded hover:bg-gray-100';
+            });
+            activeBtn.className = 'px-2 py-1 bg-blue-50 text-[#194AD1] rounded';
+        }
+
+        function switchCatalogTrendRange(range, btn) {
+            if (!catalogTrendChartInstance) return;
+            updateTrendRangeButtons('catalogTrendRange', btn);
+            const d = catalogTrendData[range];
+            catalogTrendChartInstance.data.labels = d.labels;
+            catalogTrendChartInstance.data.datasets[0].data = d.total;
+            catalogTrendChartInstance.data.datasets[1].data = d.linked;
+            catalogTrendChartInstance.update();
+        }
+
+        function switchServiceTrendRange(range, btn) {
+            if (!serviceTrendChartInstance) return;
+            updateTrendRangeButtons('serviceTrendRange', btn);
+            const d = serviceTrendData[range];
+            serviceTrendChartInstance.data.labels = d.labels;
+            serviceTrendChartInstance.data.datasets[0].data = d.total;
+            serviceTrendChartInstance.data.datasets[1].data = d.api;
+            serviceTrendChartInstance.data.datasets[2].data = d.db;
+            serviceTrendChartInstance.data.datasets[3].data = d.file;
+            serviceTrendChartInstance.update();
+        }
+
+        function switchUsageTrendRange(range, btn) {
+            if (!usageTrendChartInstance) return;
+            updateTrendRangeButtons('usageTrendRange', btn);
+            const d = usageTrendData[range];
+            usageTrendChartInstance.data.labels = d.labels;
+            usageTrendChartInstance.data.datasets[0].data = d.total;
+            usageTrendChartInstance.data.datasets[1].data = d.api;
+            usageTrendChartInstance.data.datasets[2].data = d.db;
+            usageTrendChartInstance.data.datasets[3].data = d.file;
+            usageTrendChartInstance.update();
+        }
+
+        function switchInventoryTrendRange(range, btn) {
+            if (!inventoryTrendChartInstance) return;
+            updateTrendRangeButtons('inventoryTrendRange', btn);
+            const d = inventoryTrendData[range];
+            inventoryTrendChartInstance.data.labels = d.labels;
+            inventoryTrendChartInstance.data.datasets[0].data = d.batch;
+            inventoryTrendChartInstance.data.datasets[1].data = d.resource;
+            inventoryTrendChartInstance.update();
+        }
+
+        function switchAssetTrendRange(range, btn) {
+            if (!assetTrendChartInstance) return;
+            updateTrendRangeButtons('assetTrendRange', btn);
+            const d = assetTrendData[range];
+            assetTrendChartInstance.data.labels = d.labels;
+            assetTrendChartInstance.data.datasets[0].data = d.total;
+            assetTrendChartInstance.data.datasets[1].data = d.registered;
+            assetTrendChartInstance.update();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const ctx1 = document.getElementById('catalogTrendChart').getContext('2d');
+            catalogTrendChartInstance = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: catalogTrendData['7d'].labels,
+                    datasets: [
+                        {
+                            label: '数据目录总数',
+                            data: catalogTrendData['7d'].total,
+                            borderColor: '#194AD1',
+                            backgroundColor: 'rgba(25, 74, 209, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '已挂接资源目录数',
+                            data: catalogTrendData['7d'].linked,
+                            borderColor: '#36c2aa',
+                            backgroundColor: 'rgba(54, 194, 170, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } }
+                    },
+                    scales: { y: { beginAtZero: true, grid: { color: '#f0f0f0' } }, x: { grid: { display: false } } }
+                }
+            });
+
+            // 环形图百分比标签插件：在扇区中部绘制百分比
+            const doughnutPercentLabels = {
+                id: 'doughnutPercentLabels',
+                afterDatasetsDraw(chart) {
+                    const { ctx } = chart;
+                    const meta = chart.getDatasetMeta(0);
+                    if (!meta || chart.config.type !== 'doughnut') return;
+                    const total = chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                    if (!total) return;
+                    meta.data.forEach((arc, i) => {
+                        const { x, y, startAngle, endAngle, outerRadius, innerRadius } = arc.getProps(['x', 'y', 'startAngle', 'endAngle', 'outerRadius', 'innerRadius'], true);
+                        const midAngle = (startAngle + endAngle) / 2;
+                        const r = (outerRadius + innerRadius) / 2;
+                        const px = x + Math.cos(midAngle) * r;
+                        const py = y + Math.sin(midAngle) * r;
+                        const value = chart.data.datasets[0].data[i];
+                        const pct = (value / total * 100).toFixed(1) + '%';
+                        ctx.save();
+                        ctx.fillStyle = '#fff';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.font = 'bold 11px sans-serif';
+                        ctx.fillText(value.toLocaleString(), px, py - 7);
+                        ctx.font = '10px sans-serif';
+                        ctx.fillText(pct, px, py + 7);
+                        ctx.restore();
+                    });
+                }
+            };
+
+            // 数据资源统计相关图表
+            serviceTrendChartInstance = new Chart(document.getElementById('serviceTrendChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: serviceTrendData['7d'].labels,
+                    datasets: [
+                        {
+                            label: '服务总数',
+                            data: serviceTrendData['7d'].total,
+                            borderColor: '#194AD1',
+                            backgroundColor: 'rgba(25, 74, 209, 0.1)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '接口',
+                            data: serviceTrendData['7d'].api,
+                            borderColor: '#e6a23c',
+                            backgroundColor: 'rgba(230, 162, 60, 0.05)',
+                            fill: false,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '库表',
+                            data: serviceTrendData['7d'].db,
+                            borderColor: '#36c2aa',
+                            backgroundColor: 'rgba(54, 194, 170, 0.05)',
+                            fill: false,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '文件',
+                            data: serviceTrendData['7d'].file,
+                            borderColor: '#f56c6c',
+                            backgroundColor: 'rgba(245, 108, 108, 0.05)',
+                            fill: false,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { usePointStyle: true, padding: 15 } } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+            new Chart(document.getElementById('resourceTypeChart').getContext('2d'), {
+                type: 'doughnut',
+                plugins: [doughnutPercentLabels],
+                data: {
+                    labels: ['库表', '文件', '接口'],
+                    datasets: [{ data: [8240, 2150, 1580], backgroundColor: ['#194AD1', '#36c2aa', '#e6a23c'], borderWidth: 0, hoverOffset: 6 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 10 } } }, cutout: '62%', radius: '78%' }
+            });
+
+            new Chart(document.getElementById('usageResourceTypeChart').getContext('2d'), {
+                type: 'doughnut',
+                plugins: [doughnutPercentLabels],
+                data: {
+                    labels: ['库表', '接口', '文件'],
+                    datasets: [{ data: [1620, 980, 620], backgroundColor: ['#194AD1', '#36c2aa', '#e6a23c'], borderWidth: 0, hoverOffset: 6 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 10 } } }, cutout: '62%', radius: '78%' }
+            });
+
+            usageTrendChartInstance = new Chart(document.getElementById('usageTrendChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: usageTrendData['7d'].labels,
+                    datasets: [
+                        {
+                            label: '服务申请总数',
+                            data: usageTrendData['7d'].total,
+                            borderColor: '#194AD1',
+                            backgroundColor: 'rgba(25, 74, 209, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '接口申请',
+                            data: usageTrendData['7d'].api,
+                            borderColor: '#e6a23c',
+                            backgroundColor: 'rgba(230, 162, 60, 0.05)',
+                            fill: false,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '库表申请',
+                            data: usageTrendData['7d'].db,
+                            borderColor: '#36c2aa',
+                            backgroundColor: 'rgba(54, 194, 170, 0.05)',
+                            fill: false,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '文件申请',
+                            data: usageTrendData['7d'].file,
+                            borderColor: '#f56c6c',
+                            backgroundColor: 'rgba(245, 108, 108, 0.05)',
+                            fill: false,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } } },
+                    scales: { y: { beginAtZero: true, grid: { color: '#f0f0f0' } }, x: { grid: { display: false } } }
+                }
+            });
+
+            new Chart(document.getElementById('objectionTypeChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['数据不一致', '数据缺失', '更新不及时', '字段含义', '其他'],
+                    datasets: [{ data: [420, 310, 260, 180, 80], backgroundColor: ['#194AD1', '#36c2aa', '#e6a23c', '#f56c6c', '#7a6df4'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 10 } } }, cutout: '60%' }
+            });
+
+            new Chart(document.getElementById('objectionStatusChart').getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: ['待核查', '待审查', '审查通过', '已关闭'],
+                    datasets: [{ data: [48, 32, 1070, 100], backgroundColor: ['#e6a23c', '#f56c6c', '#36c2aa', '#909399'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10 } } } }
+            });
+
+            // 盘点统计图表
+            inventoryTrendChartInstance = new Chart(document.getElementById('inventoryTrendChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: inventoryTrendData['7d'].labels,
+                    datasets: [
+                        {
+                            label: '盘点批次',
+                            data: inventoryTrendData['7d'].batch,
+                            borderColor: '#194AD1',
+                            backgroundColor: 'rgba(25, 74, 209, 0.1)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '盘点资源',
+                            data: inventoryTrendData['7d'].resource,
+                            borderColor: '#36c2aa',
+                            backgroundColor: 'rgba(54, 194, 170, 0.05)',
+                            fill: false,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { usePointStyle: true, padding: 15 } } },
+                    scales: { y: { beginAtZero: true, grid: { color: '#f0f0f0' } }, x: { grid: { display: false } } }
+                }
+            });
+            new Chart(document.getElementById('inventoryStatusChart').getContext('2d'), {
+                type: 'doughnut',
+                plugins: [doughnutPercentLabels],
+                data: {
+                    labels: ['盘点中', '待确认', '已完成', '已取消'],
+                    datasets: [{ data: [18, 12, 98, 0], backgroundColor: ['#194AD1', '#e6a23c', '#36c2aa', '#909399'], borderWidth: 0, hoverOffset: 6 }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 10 } } },
+                    cutout: '62%',
+                    radius: '78%'
+                }
+            });
+
+            // 数据资产统计图表
+            assetTrendChartInstance = new Chart(document.getElementById('assetTrendChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: assetTrendData['7d'].labels,
+                    datasets: [
+                        {
+                            label: '资产总数',
+                            data: assetTrendData['7d'].total,
+                            borderColor: '#194AD1',
+                            backgroundColor: 'rgba(25, 74, 209, 0.1)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '已登记',
+                            data: assetTrendData['7d'].registered,
+                            borderColor: '#36c2aa',
+                            backgroundColor: 'rgba(54, 194, 170, 0.05)',
+                            fill: false,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { usePointStyle: true, padding: 15 } } },
+                    scales: { y: { beginAtZero: true, grid: { color: '#f0f0f0' } }, x: { grid: { display: false } } }
+                }
+            });
+            new Chart(document.getElementById('assetStatusChart').getContext('2d'), {
+                type: 'doughnut',
+                plugins: [doughnutPercentLabels],
+                data: {
+                    labels: ['已登记', '变更中', '已注销'],
+                    datasets: [{ data: [2145, 96, 619], backgroundColor: ['#36c2aa', '#e6a23c', '#909399'], borderWidth: 0, hoverOffset: 6 }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 10 } } },
+                    cutout: '62%',
+                    radius: '78%'
+                }
+            });
+
+        });
+        function openResourceDetailModal(deptName) {
+            document.getElementById('modalDeptTitle').innerText = deptName + ' 资源情况详情';
+            document.getElementById('resourceDetailModal').classList.remove('hidden');
+            if (!modalChartsInit) {
+                new Chart(document.getElementById('modalTypeChart').getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['库表', '文件', '接口', '其他'],
+                        datasets: [{ data: [820, 210, 150, 70], backgroundColor: ['#194AD1', '#36c2aa', '#e6a23c', '#f56c6c'], borderWidth: 0 }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 8, font: { size: 10 } } } }, cutout: '50%' }
+                });
+                new Chart(document.getElementById('modalShareChart').getContext('2d'), {
+                    type: 'pie',
+                    data: {
+                        labels: ['无条件', '有条件', '不予'],
+                        datasets: [{ data: [450, 680, 120], backgroundColor: ['#36c2aa', '#194AD1', '#e6a23c'], borderWidth: 0 }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 10 } } } } }
+                });
+                new Chart(document.getElementById('modalOpenChart').getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['可开放', '部分开放', '不开放'],
+                        datasets: [{ data: [520, 380, 350], backgroundColor: ['#194AD1', '#e6a23c', '#f56c6c'], borderWidth: 0 }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 10 } } } }, cutout: '50%' }
+                });
+                modalChartsInit = true;
+            }
+        }
+        function closeResourceDetailModal() {
+            document.getElementById('resourceDetailModal').classList.add('hidden');
+        }
+
+        // 右侧路径导航 - 滚动监听高亮
+        const navItems = document.querySelectorAll('.nav-item');
+        const scrollContainer = document.getElementById('stat-scroll-container');
+        const sections = ['section-catalog', 'section-resource', 'section-usage', 'section-inventory', 'section-asset'].map(id => document.getElementById(id)).filter(Boolean);
+
+        function updateActiveNav() {
+            const scrollTop = scrollContainer ? scrollContainer.scrollTop : (window.scrollY || document.documentElement.scrollTop);
+            let activeIndex = 0;
+            sections.forEach((sec, i) => {
+                if (sec && sec.offsetTop - 120 <= scrollTop) activeIndex = i;
+            });
+            navItems.forEach((item, i) => {
+                if (i === activeIndex) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // 点击导航项平滑滚动
+        navItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-target');
+                const target = document.getElementById(targetId);
+                if (target && scrollContainer) {
+                    scrollContainer.scrollTo({ top: target.offsetTop - 20, behavior: 'smooth' });
+                }
+            });
+        });
+
+        if (scrollContainer) {
+            scrollContainer.addEventListener('scroll', updateActiveNav);
+        }
+        updateActiveNav();
+    </script>
+    <!-- 通用页面标注工具栏（自动注入，每页可复用） -->
+
+
+
+<!-- Prototype Annotator runtime -->
+<script>
+window.PROTOTYPE_ANNOTATOR_CONFIG = Object.assign({}, window.PROTOTYPE_ANNOTATOR_CONFIG || {}, { dataUrl: "./prototype-annotator/annotations.json" });
+</script>
+<link rel="stylesheet" href="./prototype-annotator/runtime/prototype-annotator.css">
+<script id="prototype-annotations-data" type="application/json">
+{"_snapshotGeneratedAt": 1787908662188,
+  "version": 1,
+  "pages": [
+    {
+      "pageKey": "P48",
+      "title": "数据服务平台 - 运营看板",
+      "path": "statistics_dashboard.html",
+      "route": "/statistics_dashboard.html"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "surface-P48-ai-drawer-overlay",
+      "type": "drawer",
+      "name": "surface-P48-ai-drawer-overlay",
+      "pageKey": "P48",
+      "openSelector": "#ai-drawer-overlay",
+      "visibility": "on-trigger",
+      "scanSource": "static-inferred",
+      "scanQuality": "static-inferred"
+    },
+    {
+      "id": "surface-P48-ai-drawer",
+      "type": "drawer",
+      "name": "智能助手",
+      "pageKey": "P48",
+      "openSelector": "#ai-drawer",
+      "visibility": "on-trigger",
+      "scanSource": "static-inferred",
+      "scanQuality": "static-inferred",
+      "titleText": "智能助手"
+    },
+    {
+      "id": "surface-P48-resourcedetailmodal",
+      "type": "modal",
+      "name": "资源情况详情",
+      "pageKey": "P48",
+      "openSelector": "#resourceDetailModal",
+      "visibility": "on-trigger",
+      "scanSource": "static-inferred",
+      "scanQuality": "static-inferred",
+      "titleText": "资源情况详情"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "ANN-P48-001",
+      "pageKey": "P48",
+      "target": {
+        "selector": "h1",
+        "fallbackText": "统计看板",
+        "strategy": "manual",
+        "sourceElementId": "P48-E006",
+        "boundsHint": {
+          "text": "统计看板",
+          "tag": "h1"
+        }
+      },
+      "title": "统计看板 · 页面介绍",
+      "contentMarkdown": "### 业务逻辑\n\n- 面向监管方、运维方角色使用",
+      "devNotesMarkdown": null,
+      "audienceMode": "product-review",
+      "annotationType": "P",
+      "kind": "note",
+      "topics": [
+        "source",
+        "business",
+        "flow"
+      ],
+      "dimension": "Page overview",
+      "priority": "high",
+      "visible": true,
+      "source": {
+        "type": "prototype",
+        "ref": "page-map:P48-E006"
+      },
+      "evidence": [
+        "页面：统计看板",
+        "路由：/statistics_dashboard.html",
+        "页面文本：统计看板",
+        "selector：h1"
+      ],
+      "nextActions": [],
+      "dependencies": [
+        "需确认本页在完整业务流程中的入口、出口和服务对象。"
+      ],
+      "risks": [],
+      "openQuestions": [
+        "该说明基于原型结构推断，需确认 PRD、上游页面级需求说明文档或人工评审中的最终规则。"
+      ],
+      "candidateId": "CAND-P48-005",
+      "selectorQuality": {
+        "level": "coarse",
+        "issues": [
+          "区域级 tag 选择器仅适合页面介绍，元素级标注应改用 id/data-ann/按钮级 selector"
+        ]
+      },
+      "createdBy": "ai",
+      "review": {
+        "required": true,
+        "status": "pending",
+        "reason": "product-copy-draft"
+      },
+      "updatedAt": "2026-08-14T06:24:23.301Z",
+      "order": 1
+    },
+    {
+      "id": "ANN-P48-006",
+      "pageKey": "P48",
+      "target": {
+        "selector": "#chat-input",
+        "fallbackText": "输入您的问题...",
+        "strategy": "manual",
+        "sourceElementId": "P48-E081",
+        "boundsHint": {
+          "text": "输入您的问题...",
+          "tag": "input"
+        }
+      },
+      "title": "输入您的问题",
+      "contentMarkdown": "### 业务含义\n未输入内容时，按钮置灰不可点击",
+      "devNotesMarkdown": null,
+      "audienceMode": "product-review",
+      "annotationType": "C",
+      "kind": "form",
+      "topics": [
+        "surface",
+        "form",
+        "field",
+        "field-rule"
+      ],
+      "dimension": "Surface field",
+      "priority": "medium",
+      "visible": true,
+      "source": {
+        "type": "prototype",
+        "ref": "page-map:P48-E081"
+      },
+      "evidence": [
+        "页面文本：输入您的问题...",
+        "selector：#chat-input",
+        "二级界面：智能助手"
+      ],
+      "nextActions": [],
+      "dependencies": [],
+      "risks": [],
+      "openQuestions": [
+        "该说明基于原型结构推断，需确认 PRD、上游页面级需求说明文档或人工评审中的最终规则。"
+      ],
+      "candidateId": "CAND-P48-079",
+      "selectorQuality": {
+        "level": "stable",
+        "issues": []
+      },
+      "createdBy": "ai",
+      "review": {
+        "required": true,
+        "status": "pending",
+        "reason": "product-copy-draft"
+      },
+      "updatedAt": "2026-08-14T05:56:47.350Z",
+      "surfaceId": "surface-P48-ai-drawer",
+      "displayWhenClosed": "sidebar-only",
+      "order": 6
+    },
+    {
+      "id": "ANN-P48-007",
+      "pageKey": "P48",
+      "target": {
+        "selector": "#report-file-input",
+        "fallbackText": "",
+        "strategy": "id",
+        "sourceElementId": "P48-E086",
+        "boundsHint": {
+          "text": "",
+          "tag": "input"
+        }
+      },
+      "title": "未命名标注",
+      "contentMarkdown": "### 业务含义\n\n「当前区域」是当前二级界面中的业务字段，用于记录、筛选或确认与当前操作直接相关的信息。\n\n### 填写规则\n\n- 优先以字段标签、分组标题和页面说明确定字段含义，placeholder 只能作为输入示例。\n- 必填字段为空时，应在提交前提示用户补充；非必填字段应允许留空。\n- 字段内容变更后，应只影响当前二级界面中的待保存内容，提交成功前不直接改动主页面数据。\n\n### 状态与异常\n\n- 校验失败时，应在字段附近展示错误提示。\n- 保存失败时，应保留用户已填写内容。\n- 关闭界面前，如果存在未保存内容，应根据业务需要提示用户确认。\n\n### 待确认\n\n- 字段是否必填？\n- 默认值从哪里来？\n",
+      "devNotesMarkdown": null,
+      "audienceMode": "product-review",
+      "annotationType": "C",
+      "kind": "form",
+      "topics": [
+        "surface",
+        "form",
+        "field",
+        "field-rule"
+      ],
+      "dimension": "Surface field",
+      "priority": "medium",
+      "visible": true,
+      "source": {
+        "type": "prototype",
+        "ref": "page-map:P48-E086"
+      },
+      "evidence": [
+        "selector：#report-file-input",
+        "二级界面：智能助手"
+      ],
+      "nextActions": [],
+      "dependencies": [],
+      "risks": [],
+      "openQuestions": [
+        "该说明基于原型结构推断，需确认 PRD、上游页面级需求说明文档或人工评审中的最终规则。"
+      ],
+      "candidateId": "CAND-P48-083",
+      "selectorQuality": {
+        "level": "stable",
+        "issues": []
+      },
+      "createdBy": "ai",
+      "review": {
+        "required": true,
+        "status": "pending",
+        "reason": "product-copy-draft"
+      },
+      "updatedAt": "2026-08-13T07:42:57Z",
+      "surfaceId": "surface-P48-ai-drawer",
+      "displayWhenClosed": "sidebar-only",
+      "order": 7
+    },
+    {
+      "id": "ANN-P48-008",
+      "pageKey": "P48",
+      "target": {
+        "selector": "#agent-report",
+        "fallbackText": "报告生成智能体 上传报告模板，智能生成数据分析报告，支持下载",
+        "strategy": "manual",
+        "boundsHint": {
+          "tag": "button"
+        }
+      },
+      "title": "报告生成智能体 上传报告模板，智能生成数据分析报",
+      "contentMarkdown": "### 业务含义\n\n优先级低，当前版本先不做",
+      "devNotesMarkdown": null,
+      "annotationType": "C",
+      "audienceMode": "product-review",
+      "evidence": [],
+      "kind": "form",
+      "priority": "medium",
+      "order": 8,
+      "visible": true,
+      "source": {
+        "type": "manual",
+        "ref": "页面内新增"
+      },
+      "createdBy": "manual",
+      "updatedAt": "2026-08-14T03:36:41.908Z",
+      "surfaceId": "surface-P48-ai-drawer",
+      "displayWhenClosed": "sidebar-only",
+      "topics": [
+        "surface",
+        "form",
+        "field"
+      ]
+    },
+    {
+      "id": "ANN-P48-009",
+      "pageKey": "P48",
+      "target": {
+        "selector": "div:nth-of-type(2) \u003e div:nth-of-type(2) \u003e div:nth-of-type(5) \u003e div:nth-of-type(1) \u003e a",
+        "fallbackText": "查看更多",
+        "strategy": "manual",
+        "boundsHint": {
+          "tag": "a"
+        }
+      },
+      "title": "查看更多",
+      "contentMarkdown": "### 业务含义\n\n点击链接到已发布目录清单页面",
+      "devNotesMarkdown": null,
+      "annotationType": "C",
+      "audienceMode": "product-review",
+      "evidence": [],
+      "kind": "note",
+      "priority": "medium",
+      "order": 9,
+      "visible": true,
+      "source": {
+        "type": "manual",
+        "ref": "页面内新增"
+      },
+      "createdBy": "manual",
+      "updatedAt": "2026-08-14T06:14:32.042Z"
+    },
+    {
+      "id": "ANN-P48-010",
+      "pageKey": "P48",
+      "target": {
+        "selector": "main \u003e div:nth-of-type(2) \u003e div:nth-of-type(3) \u003e div:nth-of-type(4) \u003e a",
+        "fallbackText": "查看更多",
+        "strategy": "manual",
+        "boundsHint": {
+          "tag": "a"
+        }
+      },
+      "title": "查看更多",
+      "contentMarkdown": "### 业务含义\n\n点击链接到已发布服务清单页面",
+      "devNotesMarkdown": null,
+      "annotationType": "C",
+      "audienceMode": "product-review",
+      "evidence": [],
+      "kind": "note",
+      "priority": "medium",
+      "order": 10,
+      "visible": true,
+      "source": {
+        "type": "manual",
+        "ref": "页面内新增"
+      },
+      "createdBy": "manual",
+      "updatedAt": "2026-08-14T06:15:04.340Z"
+    }
+  ],
+  "project": {
+    "id": "prototype",
+    "name": "数据服务平台 - 门户首页",
+    "source": "inline"
+  },
+  "productProfile": {
+    "productName": "数据服务平台 20 yiyun",
+    "productType": "ai_enterprise_app",
+    "productForms": [
+      "B端应用",
+      "AI产品",
+      "数据产品",
+      "SaaS产品",
+      "内容/工具产品"
+    ],
+    "primaryUsers": [
+      "业务用户"
+    ],
+    "annotationMode": "standard",
+    "enabledAnnotationTypes": [
+      "P",
+      "E",
+      "C",
+      "A",
+      "J",
+      "S",
+      "R",
+      "PERM",
+      "DATA",
+      "AI",
+      "PROMPT",
+      "CTX",
+      "HITL",
+      "FALLBACK",
+      "METRIC",
+      "SOURCE",
+      "FILTER",
+      "REFRESH",
+      "DRILL",
+      "ROLE",
+      "PLAN",
+      "TENANT",
+      "CONTENT",
+      "PUBLISH",
+      "MOD",
+      "REC",
+      "TRACK"
+    ],
+    "inferred": true
+  },
+  "audienceMode": "product-review",
+  "productContext": {
+    "productName": "数据服务平台 20 yiyun",
+    "productType": "ai_enterprise_app",
+    "productForms": [
+      "B端应用",
+      "AI产品"
+    ],
+    "primaryUsers": [
+      "业务用户"
+    ],
+    "enabledAnnotationTypes": [
+      "P",
+      "E",
+      "C",
+      "A",
+      "J",
+      "S",
+      "R",
+      "PERM",
+      "DATA",
+      "AI",
+      "PROMPT",
+      "CTX",
+      "HITL",
+      "FALLBACK"
+    ],
+    "roles": [],
+    "coreObjects": [],
+    "coreFlows": [],
+    "pages": [
+      {
+        "pageKey": "P01",
+        "pageName": "_app_test",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「_app_test」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P02",
+        "pageName": "_flow_test",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「_flow_test」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P03",
+        "pageName": "添加弹窗组件 - 占位",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「添加弹窗组件 - 占位」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P04",
+        "pageName": "数据服务平台 - 工作台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 工作台」相关的业务操作。",
+        "primaryTasks": [
+          "5 目录发布审核",
+          "2 需求审核"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P05",
+        "pageName": "数据服务平台 - 告警消息",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 告警消息」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择",
+          "10 条/页",
+          "序号 任务名称 告警底座 消息内容 告警时间 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P06",
+        "pageName": "数据服务平台 - 已申请数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已申请数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 接口 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 资源所属方 资源申请…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P07",
+        "pageName": "数据服务平台 - 已授权数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已授权数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 接口 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 资源所属方 资源申请…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P08",
+        "pageName": "数据服务平台 - 能力封装申请",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 能力封装申请」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 \\u6761/\\u9875",
+          "序号 模型名称 任务名称 关联接口名称 状态 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P09",
+        "pageName": "数据服务平台 - 目录编制",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录编制」相关的业务操作。",
+        "primaryTasks": [
+          "以概况政务数据资源目录内容的标题和“信息”字样…",
+          "请选择 经济建设 教育科技 社会保障 医疗卫生…",
+          "请选择 人口基础信息 法人基础信息 空间地理基…",
+          "has-license",
+          "请选择 政务服务 市场监管 公共安全 城市治理…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P10",
+        "pageName": "数据服务平台 - 目录审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 人民出版社有限公司 xx市民政局 xx…",
+          "序号 数据资源目录代码 数据资源名称 数据资源…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P11",
+        "pageName": "数据服务平台 - 目录编制",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录编制」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 无条件共享 有条件共享 不予共享",
+          "10条/页 20条/页 50条/页 100条/页",
+          "序号 数据资源目录代码 数据资源目录名称 共享…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P12",
+        "pageName": "数据服务平台 - 数据模型",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据模型」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 数据模型名称 数据模型描述 数据资源提供…",
+          "连接状态"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P13",
+        "pageName": "数据服务平台 - 场景配置",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景配置」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 场景名称 数据目录数 状态 更新时间 操作",
+          "选择 目录名称 服务类型 所属单位"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P14",
+        "pageName": "数据服务平台 - 数据篮",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据篮」相关的业务操作。",
+        "primaryTasks": [
+          "需求级别 需求目录 需求服务 服务类型 数据提…",
+          "序号 附件名称 附件类型 上传人 所属数据 说…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P15",
+        "pageName": "数据服务平台 - 已申请数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已申请数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P16",
+        "pageName": "数据服务平台 - 数据申请审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据申请审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P17",
+        "pageName": "数据服务平台 - 资源续期工单",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源续期工单」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 目录名称 服务名称 服务类型 数据申请方…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P18",
+        "pageName": "数据服务平台 - 资源续期审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源续期审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 目录名称 服务名称 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P19",
+        "pageName": "数据服务平台 - 需求受理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 需求受理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 需求场景 需求类型 需求目录 需求服务 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P20",
+        "pageName": "数据服务平台 - 帮助中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 帮助中心」相关的业务操作。",
+        "primaryTasks": [
+          "查看解答\u003e\u003e",
+          "请输入",
+          "10 条/页"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P21",
+        "pageName": "数据服务平台 - 门户首页",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 门户首页」相关的业务操作。",
+        "primaryTasks": [
+          "01 2026-08 数据服务平台 3.0 版…",
+          "28 2026-07 智能问答助手升级：支持自…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P22",
+        "pageName": "数据服务平台 - 监控看板",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 监控看板」相关的业务操作。",
+        "primaryTasks": [
+          "今日 本周 本月 本季度"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P23",
+        "pageName": "数据服务平台 - 供给服务监控",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 供给服务监控」相关的业务操作。",
+        "primaryTasks": [
+          "请输入服务名称",
+          "请选择 市民政局 市公安局 市市场监管局 市卫…",
+          "序号 服务名称 所属部门 更新时间 操作 1 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P24",
+        "pageName": "数据服务平台 - 我的消息",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 我的消息」相关的业务操作。",
+        "primaryTasks": [
+          "10 条/页",
+          "序号 消息 审批结果 发送时间 操作 1 【进…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P25",
+        "pageName": "数据服务平台 - 异议受理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 异议受理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 资源申请 其他",
+          "10条/页 20条/页 50条/页",
+          "异议标题 异议对象 服务名称 异议提出单位 创…",
+          "异议标题 异议对象 服务名称 异议提出单位 受…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P26",
+        "pageName": "数据服务平台 - 在线开发",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 在线开发」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P27",
+        "pageName": "数据服务平台 - 应用中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 应用中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索应用名称..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P28",
+        "pageName": "应用详情 - 数据服务平台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「应用详情 - 数据服务平台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P29",
+        "pageName": "数据服务平台 - 数据中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据中心」相关的业务操作。",
+        "primaryTasks": [
+          "请输入关键词搜索数据目录...",
+          "税务登记信息 有条件共享 有条件开放 提供机构…",
+          "电子证照信息 无条件共享 无条件开放 提供机构…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P30",
+        "pageName": "数据服务平台 - 数据详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据详情」相关的业务操作。",
+        "primaryTasks": [
+          "字段名称 字段描述 类型 是否必填 enter…",
+          "字段名称 字段描述 字段类型 字段长度 是否主…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P31",
+        "pageName": "数据服务平台 - 材料中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 材料中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索材料名称...",
+          "最新发布 下载量 名称"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P32",
+        "pageName": "数据服务平台 - 场景中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索场景名称...",
+          "政务服务 婚姻登记查询 提供婚姻登记信息查询服…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P33",
+        "pageName": "数据服务平台 - 场景详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景详情」相关的业务操作。",
+        "primaryTasks": [
+          "搜索数据资源..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P34",
+        "pageName": "数据服务平台 - 工作动态",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 工作动态」相关的业务操作。",
+        "primaryTasks": [
+          "搜索动态标题..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P35",
+        "pageName": "数据服务平台 - 配额申请工单",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 配额申请工单」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 条/页 20 条/页 50 条/页",
+          "序号 部门名称 申请时间 状态 操作 1 数据…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P36",
+        "pageName": "数据服务平台 - 配额分配审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 配额分配审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 条/页",
+          "序号 部门名称 申请时间 操作 1 数据要素事…",
+          "序号 部门名称 审核结果 已分配 已驳回 确定…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P37",
+        "pageName": "数据服务平台 - 数据超市",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据超市」相关的业务操作。",
+        "primaryTasks": [
+          "搜索",
+          "请输入关键词"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P38",
+        "pageName": "数据服务平台 - 资源详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源详情」相关的业务操作。",
+        "primaryTasks": [
+          "序号 字段名称 字段类型 字段描述 1 id …",
+          "id ip type create_by up…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P39",
+        "pageName": "数据服务平台 - 资源详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源详情」相关的业务操作。",
+        "primaryTasks": [
+          "序号 名称 描述 1 creditCode 统…",
+          "错误代码"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P40",
+        "pageName": "数据服务平台 - 新增场景",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 新增场景」相关的业务操作。",
+        "primaryTasks": [
+          "请输入场景名称",
+          "请输入图标名称，如 fa-building",
+          "请选择所属领域 一码一表 智慧治理 民生保障 …",
+          "目录名称 / 所属部门",
+          "选择框 目录名称 服务类型 所属单位 发布时间…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P41",
+        "pageName": "数据服务平台 - 场景管理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景管理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 已关联 未关联",
+          "10 条/页"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P42",
+        "pageName": "数据服务平台 - 服务交付",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务交付」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 服务名称 接口来源 数据资源目录名称 数…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P43",
+        "pageName": "数据服务平台 - 服务交付",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务交付」相关的业务操作。",
+        "primaryTasks": [
+          "service-type",
+          "请输入",
+          "行政复议主表信息接口服务",
+          "api-type",
+          "return-type"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P44",
+        "pageName": "数据服务平台 - 服务注册",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务注册」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 接口 库表 文件",
+          "序号 服务名称 服务类型 数据资源目录名称 业…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P45",
+        "pageName": "数据服务平台 - 服务注册新增",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务注册新增」相关的业务操作。",
+        "primaryTasks": [
+          "请输入目录名称",
+          "请输入",
+          "service-type",
+          "api-source",
+          "请选择"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P46",
+        "pageName": "智能问答助手 - 数据服务平台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「智能问答助手 - 数据服务平台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P47",
+        "pageName": "数据服务平台 - SQL开发",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - SQL开发」相关的业务操作。",
+        "primaryTasks": [
+          "运行SQL",
+          "enterprise_name credit_…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P48",
+        "pageName": "数据服务平台 - 运营看板",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 运营看板」相关的业务操作。",
+        "primaryTasks": [
+          "本月 上月 本季度 本年度",
+          "全部 市直部门 区县",
+          "部门名称 目录总数 已挂接目录数 挂接率 无条…",
+          "部门/地市名称 资源总数 库表资源数 文件资源…",
+          "部门/地市名称 资源被申请次数 被申请资源数 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P49",
+        "pageName": "数据服务平台 - 任务详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 任务详情」相关的业务操作。",
+        "primaryTasks": [
+          "目录名称 服务名称 服务类型 授权开始时间 授…",
+          "资源名称 资源类型 更新时间 操作 企业标签接…",
+          "姓名 账号 电话 单位名称 张三 zhangs…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P50",
+        "pageName": "数据服务平台 - 开发工作台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 开发工作台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      }
+    ],
+    "generatedAt": "2026-08-13T07:42:38Z",
+    "sources": []
+  },
+  "_draftCreatedAt": 1786956443383
+}
+</script>
+<script src="./prototype-annotator/runtime/markdown-renderer.js"></script>
+<script src="./prototype-annotator/runtime/mermaid-loader.js"></script>
+<script src="./prototype-annotator/annotations-data.js"></script>
+<script src="./prototype-annotator/runtime/prototype-annotator.js?v=20260901c"></script>
+<!-- /Prototype Annotator runtime -->
+</body>
+</html>

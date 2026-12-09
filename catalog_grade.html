@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 分级认责</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>数据资源管理</span>
+                <span class="text-gray-300">/</span>
+                <span>资源配置管理</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">分级认责</span>
+            </div>
+
+            <div class="flex-1 p-3 flex gap-2 overflow-hidden">
+                <!-- 分级树 -->
+                <div class="w-[210px] bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex flex-col shrink-0 overflow-hidden">
+                    <div class="p-3 shrink-0">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#c0c4cc] text-xs"></i>
+                            <input type="text" id="tree-search" oninput="filterLevelTree()" placeholder="搜索" class="w-full h-[32px] pl-8 pr-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-y-auto pb-3 text-sm">
+                        <div class="flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#303133] font-medium hover:bg-blue-50 transition-colors level-all" onclick="selectLevelNode(this, '', '')">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-xs"></i>全部级别</span>
+                            <span class="text-xs text-[#909399]" id="count-all">10</span>
+                        </div>
+                        <div id="level-children" class="pl-3 space-y-0.5">
+                            <div class="level-item flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors" data-level="核心数据" data-general="" onclick="selectLevelNode(this, '核心数据', '')">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>核心数据<span class="text-xs text-[#909399] level-count" data-level="核心数据">1</span></span>
+                            </div>
+                            <div class="level-item flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors" data-level="重要数据" data-general="" onclick="selectLevelNode(this, '重要数据', '')">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>重要数据<span class="text-xs text-[#909399] level-count" data-level="重要数据">2</span></span>
+                            </div>
+                            <div class="level-item flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors" data-level="一般数据" data-general="" onclick="selectLevelNode(this, '一般数据', '')">
+                                <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>一般数据<span class="text-xs text-[#909399] level-count" data-level="一般数据">7</span></span>
+                            </div>
+                            <div class="pl-4 space-y-0.5">
+                                <div class="level-item flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors" data-level="一般数据" data-general="1级（公开级）" onclick="selectLevelNode(this, '一般数据', '1级（公开级）')">
+                                    <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>1级（公开级）<span class="text-xs text-[#909399] level-count" data-general="1级（公开级）">2</span></span>
+                                </div>
+                                <div class="level-item flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors" data-level="一般数据" data-general="2级（内部级）" onclick="selectLevelNode(this, '一般数据', '2级（内部级）')">
+                                    <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>2级（内部级）<span class="text-xs text-[#909399] level-count" data-general="2级（内部级）">3</span></span>
+                                </div>
+                                <div class="level-item flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors" data-level="一般数据" data-general="3级（受限级）" onclick="selectLevelNode(this, '一般数据', '3级（受限级）')">
+                                    <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>3级（受限级）<span class="text-xs text-[#909399] level-count" data-general="3级（受限级）">1</span></span>
+                                </div>
+                                <div class="level-item flex items-center justify-between pr-3 pl-3 py-1.5 rounded-md cursor-pointer text-[#606266] hover:bg-blue-50 hover:text-[#194AD1] transition-colors" data-level="一般数据" data-general="4级（严格受限级）" onclick="selectLevelNode(this, '一般数据', '4级（严格受限级）')">
+                                    <span class="flex items-center gap-2"><i class="fa-regular fa-folder text-xs"></i>4级（严格受限级）<span class="text-xs text-[#909399] level-count" data-general="4级（严格受限级）">1</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col gap-2 overflow-y-auto min-w-0">
+                <!-- 检索区 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] py-3 px-5 shrink-0">
+                    <div class="flex items-center gap-5 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">资源名称：</label>
+                            <input type="text" id="search-name" placeholder="请输入" class="w-[200px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">数据分级：</label>
+                            <span class="relative inline-flex items-center group">
+                                <i class="fa-regular fa-circle-question text-[13px] text-[#909399] hover:text-[#194AD1] cursor-help"></i>
+                                <div class="hidden group-hover:block absolute left-0 top-full z-[95] w-[560px]">
+                                    <div class="pt-2">
+                                        <div class="bg-white border border-gray-200 rounded-lg shadow-xl p-3 text-[12px] leading-5 text-[#606266]">
+                                            <p class="text-center font-semibold text-[13px] text-[#303133] mb-2">表1　数据级别确定规则表</p>
+                                            <table class="w-full table-fixed border-collapse">
+                                                <thead>
+                                                    <tr>
+                                                        <th rowspan="2" class="w-[132px] border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">影响对象</th>
+                                                        <th colspan="3" class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">影响程度</th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">特别严重危害</th>
+                                                        <th class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">严重危害</th>
+                                                        <th class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">一般危害</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td class="border border-gray-300 px-2 py-1.5 text-center">国家安全</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td></tr>
+                                                    <tr><td class="border border-gray-300 px-2 py-1.5 text-center">经济运行</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                                    <tr><td class="border border-gray-300 px-2 py-1.5 text-center">社会秩序</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                                    <tr><td class="border border-gray-300 px-2 py-1.5 text-center">公共利益</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                                    <tr><td class="border border-gray-300 px-2 py-1.5 text-center">组织权益、个人权益</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                                </tbody>
+                                            </table>
+                                            <p class="mt-2">注：如果影响大规模的个人或组织权益，影响对象可能不只包括个人权益或组织权益，也可能对国家安全、经济运行、社会秩序或公共利益造成影响。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </span>
+                            <select id="search-level" onchange="syncSearchGeneral()" class="w-[140px] h-[32px] px-3 border border-gray-200 rounded-md text-sm bg-white outline-none focus:border-[#194AD1]">
+                                <option value="">请选择</option>
+                                <option>核心数据</option>
+                                <option>重要数据</option>
+                                <option>一般数据</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">一般数据分级：</label>
+                            <span class="relative inline-flex items-center group">
+                                <i class="fa-regular fa-circle-question text-[13px] text-[#909399] hover:text-[#194AD1] cursor-help"></i>
+                                <div class="hidden group-hover:block absolute left-0 top-full z-[95] w-[560px]">
+                                    <div class="pt-2">
+                                        <div class="max-h-[360px] overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-xl p-4 text-[12px] leading-5 text-[#606266]">
+                                            <p class="mb-2">按照数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对经济运行、社会秩序、公共利益或个人、组织合法权益等造成的危害程度，将一般数据从低到高分为1级、2级、3级、4级共四个级别。</p>
+                                            <p class="mb-2">a) 1级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，不会对个人权益、组织权益等造成危害。1级数据具有公共传播属性，可对外公开发布、转发传播，但也需考虑公开的数据量及类别，避免由于类别较多或者数量过大被用于关联分析。</p>
+                                            <p class="mb-2">b) 2级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对个人权益、组织权益造成一般危害。2级数据通常在组织内部、关联方共享和使用，相关方授权后可向组织外部共享。</p>
+                                            <p class="mb-2">c) 3级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对个人权益、组织权益造成严重危害。3级数据仅可由授权的内部机构或人员访问，如果要将数据共享到外部，需要满足相关条件并获得相关方的授权。</p>
+                                            <p>d) 4级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对个人权益、组织权益造成特别严重危害，或对经济运行、社会秩序、公共利益造成一般危害。4级数据按照批准的授权列表严格管理，仅能在受控范围内经过严格审批、评估后才可共享或传播。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </span>
+                            <select id="search-general" disabled class="w-[160px] h-[32px] px-3 border border-gray-200 rounded-md text-sm bg-white outline-none focus:border-[#194AD1] disabled:bg-gray-100 disabled:text-[#c0c4cc] disabled:cursor-not-allowed">
+                                <option value="">请选择</option>
+                                <option>1级（公开级）</option>
+                                <option>2级（内部级）</option>
+                                <option>3级（受限级）</option>
+                                <option>4级（严格受限级）</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">责任部门：</label>
+                            <select id="search-dept" class="w-[150px] h-[32px] px-3 border border-gray-200 rounded-md text-sm bg-white outline-none focus:border-[#194AD1]">
+                                <option value="">请选择</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <button onclick="resetSearch()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right text-xs"></i>
+                                重置
+                            </button>
+                            <button onclick="doSearch()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-search text-xs"></i>
+                                查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 资源列表 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col">
+                    <div class="mx-3 px-0 py-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+                        <h2 class="text-[16px] font-bold text-[#303133]">分级认责列表</h2>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="刷新" onclick="doSearch()">
+                                <i class="fa-solid fa-rotate-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-auto px-3">
+                        <table class="w-full text-sm table-fixed">
+                            <thead>
+                                <tr class="bg-gray-50 whitespace-nowrap">
+                                    <th class="w-[56px] px-4 py-3 text-left font-medium text-[#606266]">序号</th>
+                                    <th class="px-4 py-3 text-left font-medium text-[#606266]">数据资源名称</th>
+                                    <th class="w-[128px] px-4 py-3 text-left font-medium text-[#606266]">编码</th>
+                                    <th class="w-[96px] px-4 py-3 text-left font-medium text-[#606266]">数据分级</th>
+                                    <th class="w-[160px] px-4 py-3 text-left font-medium text-[#606266]">一般数据分级</th>
+                                    <th class="w-[120px] px-4 py-3 text-left font-medium text-[#606266]">责任部门</th>
+                                    <th class="w-[86px] px-4 py-3 text-left font-medium text-[#606266]">责任人</th>
+                                    <th class="w-[96px] px-4 py-3 text-left font-medium text-[#606266]">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="grade-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="mx-3 px-5 py-4 border-t border-gray-100 flex items-center justify-between shrink-0">
+                        <span class="text-sm text-[#606266]">共 <span id="total-count">0</span> 条</span>
+                        <div class="flex items-center gap-1.5">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-[#c0c4cc] cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left text-xs"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#194AD1] text-[#194AD1] rounded bg-blue-50/40">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-[#c0c4cc] cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 目录详情抽屉 -->
+    <div id="view-overlay" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeViewDrawer()"></div>
+    <aside id="view-drawer" class="fixed top-0 right-0 bottom-0 w-[900px] max-w-[96vw] bg-white z-[90] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between shrink-0">
+            <h2 class="font-semibold text-base text-[#303133]">目录详情</h2>
+            <button onclick="closeViewDrawer()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-5">
+            <div class="rounded-lg bg-gray-50 p-4 flex items-start gap-3 mb-5">
+                <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-database text-[#194AD1]"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="font-semibold text-[15px] text-[#303133] truncate" id="v-name"></div>
+                    <div class="text-sm text-[#606266] mt-1">
+                        <span>目录代码：<span id="v-code" class="text-[#303133]"></span></span>
+                        <span class="ml-4">所属部门：<span id="v-dept" class="text-[#303133]"></span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <div class="font-medium text-[#303133] mb-3">基本信息</div>
+                <div class="space-y-2.5 text-sm">
+                    <div class="flex">
+                        <span class="w-[140px] text-right text-[#606266]">所属领域：</span>
+                        <span class="ml-3 flex-1 text-[#303133]" id="v-industry"></span>
+                        <span class="w-[140px] text-right text-[#606266]">来源系统：</span>
+                        <span class="ml-3 flex-1 text-[#303133]">营销业务应用系统</span>
+                    </div>
+                    <div class="flex">
+                        <span class="w-[140px] text-right text-[#606266]">数据更新周期：</span>
+                        <span class="ml-3 flex-1 text-[#303133]">日更新</span>
+                        <span class="w-[140px] text-right text-[#606266]">目录展示范围：</span>
+                        <span class="ml-3 flex-1 text-[#303133]">企业内跨部门可见</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="font-medium text-[#303133] mb-3">分级认责信息</div>
+                <div class="space-y-2.5 text-sm">
+                    <div class="flex">
+                        <span class="w-[140px] text-right text-[#606266]">数据分级：</span>
+                        <span class="ml-3 flex-1 text-[#303133]" id="v-level"></span>
+                        <span class="w-[140px] text-right text-[#606266]">一般数据分级：</span>
+                        <span class="ml-3 flex-1 text-[#303133]" id="v-general"></span>
+                    </div>
+                    <div class="flex">
+                        <span class="w-[140px] text-right text-[#606266]">责任部门：</span>
+                        <span class="ml-3 flex-1 text-[#303133]" id="v-responsible-dept"></span>
+                        <span class="w-[140px] text-right text-[#606266]">责任人：</span>
+                        <span class="ml-3 flex-1 text-[#303133]" id="v-owner"></span>
+                    </div>
+                    <div class="flex">
+                        <span class="w-[140px] text-right text-[#606266]">责任期限：</span>
+                        <span class="ml-3 flex-1 text-[#303133]" id="v-due"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 修改分级认责抽屉 -->
+    <div id="grade-overlay" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeDrawer()"></div>
+    <aside id="grade-drawer" class="fixed top-0 right-0 bottom-0 w-[480px] max-w-[96vw] bg-white z-[90] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between shrink-0">
+            <h2 class="font-semibold text-base text-[#303133]">修改分级认责</h2>
+            <button onclick="closeDrawer()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-5 space-y-4">
+            <div class="flex items-start gap-3">
+                <label class="w-[112px] shrink-0 text-right text-[#606266] leading-8 whitespace-nowrap">数据资源名称：</label>
+                <div id="d-name" class="flex-1 leading-8 text-[#303133] break-all">--</div>
+            </div>
+            <div class="flex items-start gap-3">
+                <label class="w-[112px] shrink-0 text-right text-[#606266] leading-8 whitespace-nowrap"><span class="text-red-500 mr-0.5">*</span>数据分级：</label>
+                <span class="relative inline-flex items-center group shrink-0 mt-[9px]">
+                    <i class="fa-regular fa-circle-question text-[13px] text-[#909399] hover:text-[#194AD1] cursor-help"></i>
+                    <div class="hidden group-hover:block absolute -left-[120px] top-full z-[95] w-[440px]">
+                        <div class="pt-2">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-xl p-3 text-[12px] leading-5 text-[#606266]">
+                                <p class="text-center font-semibold text-[13px] text-[#303133] mb-2">表1　数据级别确定规则表</p>
+                                <table class="w-full table-fixed border-collapse">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2" class="w-[128px] border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">影响对象</th>
+                                            <th colspan="3" class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">影响程度</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">特别严重危害</th>
+                                            <th class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">严重危害</th>
+                                            <th class="border border-gray-300 bg-gray-50 px-2 py-1.5 text-center font-medium text-[#303133]">一般危害</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td class="border border-gray-300 px-2 py-1.5 text-center">国家安全</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td></tr>
+                                        <tr><td class="border border-gray-300 px-2 py-1.5 text-center">经济运行</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                        <tr><td class="border border-gray-300 px-2 py-1.5 text-center">社会秩序</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                        <tr><td class="border border-gray-300 px-2 py-1.5 text-center">公共利益</td><td class="border border-gray-300 px-2 py-1.5 text-center">核心数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">重要数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                        <tr><td class="border border-gray-300 px-2 py-1.5 text-center">组织权益、个人权益</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td><td class="border border-gray-300 px-2 py-1.5 text-center">一般数据</td></tr>
+                                    </tbody>
+                                </table>
+                                <p class="mt-2">注：如果影响大规模的个人或组织权益，影响对象可能不只包括个人权益或组织权益，也可能对国家安全、经济运行、社会秩序或公共利益造成影响。</p>
+                            </div>
+                        </div>
+                    </div>
+                </span>
+                <select id="d-level" onchange="syncDrawerGeneral()" class="flex-1 h-8 px-3 border border-gray-200 rounded-md text-sm bg-white outline-none focus:border-[#194AD1]">
+                    <option>核心数据</option>
+                    <option>重要数据</option>
+                    <option>一般数据</option>
+                </select>
+            </div>
+            <div class="flex items-start gap-3">
+                <label class="w-[112px] shrink-0 text-right text-[#606266] leading-8 whitespace-nowrap"><span id="d-general-required" class="text-red-500 mr-0.5 hidden">*</span>一般数据分级：</label>
+                <span class="relative inline-flex items-center group shrink-0 mt-[9px]">
+                    <i class="fa-regular fa-circle-question text-[13px] text-[#909399] hover:text-[#194AD1] cursor-help"></i>
+                    <div class="hidden group-hover:block absolute -left-[120px] top-full z-[95] w-[440px]">
+                            <div class="pt-2">
+                                <div class="max-h-[340px] overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-xl p-4 text-[12px] leading-5 text-[#606266]">
+                                    <p class="mb-2">按照数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对经济运行、社会秩序、公共利益或个人、组织合法权益等造成的危害程度，将一般数据从低到高分为1级、2级、3级、4级共四个级别。</p>
+                                    <p class="mb-2">a) 1级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，不会对个人权益、组织权益等造成危害。1级数据具有公共传播属性，可对外公开发布、转发传播，但也需考虑公开的数据量及类别，避免由于类别较多或者数量过大被用于关联分析。</p>
+                                    <p class="mb-2">b) 2级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对个人权益、组织权益造成一般危害。2级数据通常在组织内部、关联方共享和使用，相关方授权后可向组织外部共享。</p>
+                                    <p class="mb-2">c) 3级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对个人权益、组织权益造成严重危害。3级数据仅可由授权的内部机构或人员访问，如果要将数据共享到外部，需要满足相关条件并获得相关方的授权。</p>
+                                    <p>d) 4级数据：数据一旦遭到泄露、篡改、损毁或者非法获取、非法使用、非法共享，对个人权益、组织权益造成特别严重危害，或对经济运行、社会秩序、公共利益造成一般危害。4级数据按照批准的授权列表严格管理，仅能在受控范围内经过严格审批、评估后才可共享或传播。</p>
+                                </div>
+                            </div>
+                    </div>
+                </span>
+                <select id="d-general" disabled class="flex-1 h-8 px-3 border border-gray-200 rounded-md text-sm bg-white outline-none focus:border-[#194AD1] disabled:bg-gray-100 disabled:text-[#c0c4cc] disabled:cursor-not-allowed">
+                    <option value="">请选择</option>
+                    <option>1级（公开级）</option>
+                    <option>2级（内部级）</option>
+                    <option>3级（受限级）</option>
+                    <option>4级（严格受限级）</option>
+                </select>
+            </div>
+            <div class="flex items-start gap-3">
+                <label class="w-[112px] shrink-0 text-right text-[#606266] leading-8 whitespace-nowrap"><span class="text-red-500 mr-0.5">*</span>责任部门：</label>
+                <input id="d-dept" type="text" class="flex-1 h-8 px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1]">
+            </div>
+            <div class="flex items-start gap-3">
+                <label class="w-[112px] shrink-0 text-right text-[#606266] leading-8 whitespace-nowrap"><span class="text-red-500 mr-0.5">*</span>责任人：</label>
+                <input id="d-owner" type="text" class="flex-1 h-8 px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1]">
+            </div>
+            <div class="flex items-center gap-3">
+                <label class="w-[112px] shrink-0 text-right text-[#606266] whitespace-nowrap">责任期限：</label>
+                <input id="d-due" type="date" class="w-[180px] h-8 px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1]">
+                <label class="flex items-center gap-1.5 text-[#606266] cursor-pointer">
+                    <input id="d-unlimited" type="checkbox" class="w-4 h-4 text-[#194AD1] rounded border-gray-300" onchange="toggleUnlimited()">
+                    无期限
+                </label>
+            </div>
+        </div>
+        <div class="h-14 px-5 border-t border-gray-100 flex items-center justify-end gap-3 shrink-0">
+            <button onclick="closeDrawer()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+            <button onclick="saveGrade()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">保存</button>
+        </div>
+    </aside>
+
+    <script>
+        const gradeData = [
+            { id: 1, name: '招标信息V2', code: '230XV2', industry: '制造业', level: '一般数据', general: '1级（公开级）', dept: '信息化中心', owner: '李伟', due: '2027-12-31' },
+            { id: 2, name: '客户信息管理', code: 'EHOOGL', industry: '电力、热力', level: '一般数据', general: '2级（内部级）', dept: '研发部', owner: '谈先生', due: '2027-12-31' },
+            { id: 3, name: '招标信息', code: '23BX', industry: '制造业', level: '一般数据', general: '1级（公开级）', dept: '信息化中心', owner: '李伟', due: '2027-12-31' },
+            { id: 4, name: '供应链智慧预警数据', code: 'OYUNL3G5', industry: '制造业', level: '重要数据', general: '', dept: '信息化中心', owner: '李伟', due: '2027-06-30' },
+            { id: 5, name: '营配信息', code: 'CGXX', industry: '电力、热力', level: '一般数据', general: '2级（内部级）', dept: '信息化中心', owner: '李伟', due: '2027-06-30' },
+            { id: 6, name: '企业碳排放监测数据', code: 'QWQYQ5GI', industry: '电力、热力', level: '重要数据', general: '', dept: '运营部', owner: '李伟', due: '2026-12-31' },
+            { id: 7, name: '秒级电量计量（优先级）', code: 'CBCIGBI62', industry: '电力、热力', level: '核心数据', general: '', dept: '运营部', owner: '王敏', due: '2026-12-31' },
+            { id: 8, name: '凯云客户管理', code: 'XTKHGL', industry: '电力、热力', level: '一般数据', general: '2级（内部级）', dept: '客户服务中心', owner: '赵磊', due: '2028-06-30' },
+            { id: 9, name: '金卡客户画像', code: 'JXYHGL', industry: '电力、热力', level: '一般数据', general: '3级（受限级）', dept: '客户服务中心', owner: '赵磊', due: '2026-12-31' },
+            { id: 10, name: '客户档案信息', code: 'KHDAAXX', industry: '电力、热力', level: '一般数据', general: '4级（严格受限级）', dept: '客户服务中心', owner: '赵磊', due: '2026-12-31' }
+        ];
+
+        let currentId = null;
+
+        function openViewDrawer(id) {
+            const row = gradeData.find(item => item.id === id);
+            if (!row) return;
+            document.getElementById('v-name').textContent = row.name;
+            document.getElementById('v-code').textContent = row.code;
+            document.getElementById('v-dept').textContent = row.dept;
+            document.getElementById('v-industry').textContent = row.industry;
+            document.getElementById('v-level').textContent = row.level;
+            document.getElementById('v-general').textContent = row.general || '-';
+            document.getElementById('v-responsible-dept').textContent = row.dept;
+            document.getElementById('v-owner').textContent = row.owner;
+            document.getElementById('v-due').textContent = row.due || '无期限';
+            document.getElementById('view-overlay').classList.remove('opacity-0', 'invisible');
+            document.getElementById('view-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeViewDrawer() {
+            document.getElementById('view-overlay').classList.add('opacity-0', 'invisible');
+            document.getElementById('view-drawer').classList.add('translate-x-full');
+        }
+
+        function renderTable(rows) {
+            const tbody = document.getElementById('grade-body');
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-[#909399]">暂无数据</td></tr>';
+            } else {
+                tbody.innerHTML = rows.map((row, index) => `
+                    <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                        <td class="px-4 py-4 text-[#303133]">${index + 1}</td>
+                        <td class="px-4 py-4 text-[#303133] truncate" title="${row.name}">${row.name}</td>
+                        <td class="px-4 py-4 text-[#606266] whitespace-nowrap">${row.code}</td>
+                        <td class="px-4 py-4 text-[#606266] whitespace-nowrap">${row.level}</td>
+                        <td class="px-4 py-4 text-[#606266] whitespace-nowrap">${row.general || '-'}</td>
+                        <td class="px-4 py-4 text-[#606266] whitespace-nowrap truncate" title="${row.dept}">${row.dept}</td>
+                        <td class="px-4 py-4 text-[#606266] whitespace-nowrap">${row.owner}</td>
+                        <td class="px-4 py-4 whitespace-nowrap">
+                            <a href="#" onclick="openViewDrawer(${row.id});return false;" class="text-[#194AD1] hover:text-[#143FB2] mr-3">查看</a>
+                            <a href="#" onclick="openDrawer(${row.id});return false;" class="text-[#194AD1] hover:text-[#143FB2]">修改</a>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+            document.getElementById('total-count').textContent = rows.length;
+        }
+
+        let treeLevel = '';
+        let treeGeneral = '';
+
+        function selectLevelNode(el, level, general) {
+            treeLevel = level;
+            treeGeneral = general;
+            document.querySelectorAll('.level-all, .level-item').forEach(node => {
+                node.classList.remove('bg-blue-50', 'text-[#194AD1]', 'font-medium');
+            });
+            el.classList.add('bg-blue-50', 'text-[#194AD1]', 'font-medium');
+            document.getElementById('search-level').value = '';
+            document.getElementById('search-general').value = '';
+            syncSearchGeneral();
+            doSearch();
+        }
+
+        function filterLevelTree() {
+            const keyword = document.getElementById('tree-search').value.trim();
+            document.querySelectorAll('#level-children .level-item').forEach(node => {
+                const hit = !keyword || node.textContent.includes(keyword);
+                node.classList.toggle('hidden', !hit);
+            });
+        }
+
+        function doSearch() {
+            const name = document.getElementById('search-name').value.trim();
+            const level = document.getElementById('search-level').value;
+            const general = document.getElementById('search-general').value;
+            const dept = document.getElementById('search-dept').value;
+            renderTable(gradeData.filter(row =>
+                (!name || row.name.includes(name)) &&
+                (!level || row.level === level) &&
+                (!general || row.general === general) &&
+                (!dept || row.dept === dept) &&
+                (!treeLevel || row.level === treeLevel) &&
+                (!treeGeneral || row.general === treeGeneral)
+            ));
+        }
+
+        function resetSearch() {
+            document.getElementById('search-name').value = '';
+            document.getElementById('search-level').value = '';
+            document.getElementById('search-general').value = '';
+            document.getElementById('search-dept').value = '';
+            treeLevel = '';
+            treeGeneral = '';
+            document.querySelectorAll('.level-all, .level-item').forEach(node => {
+                node.classList.remove('bg-blue-50', 'text-[#194AD1]', 'font-medium');
+            });
+            document.querySelector('.level-all').classList.add('bg-blue-50', 'text-[#194AD1]', 'font-medium');
+            syncSearchGeneral();
+            doSearch();
+        }
+
+        function initLevelCounts() {
+            document.querySelectorAll('.level-item').forEach(node => {
+                const level = node.dataset.level;
+                const general = node.dataset.general;
+                const count = gradeData.filter(row =>
+                    (!level || row.level === level) &&
+                    (!general || row.general === general)
+                ).length;
+                node.querySelector('.level-count').textContent = count;
+            });
+            document.getElementById('count-all').textContent = gradeData.length;
+        }
+
+        function syncSearchGeneral() {
+            const isGeneral = document.getElementById('search-level').value === '一般数据';
+            const general = document.getElementById('search-general');
+            general.disabled = !isGeneral;
+            if (!isGeneral) general.value = '';
+        }
+
+        function syncDrawerGeneral() {
+            const isGeneral = document.getElementById('d-level').value === '一般数据';
+            const general = document.getElementById('d-general');
+            general.disabled = !isGeneral;
+            if (!isGeneral) general.value = '';
+            document.getElementById('d-general-required').classList.toggle('hidden', !isGeneral);
+        }
+
+        function initDeptOptions() {
+            const select = document.getElementById('search-dept');
+            [...new Set(gradeData.map(row => row.dept))].forEach(dept => {
+                const option = document.createElement('option');
+                option.textContent = dept;
+                select.append(option);
+            });
+        }
+
+        function openDrawer(id) {
+            const row = gradeData.find(item => item.id === id);
+            if (!row) return;
+            currentId = id;
+            document.getElementById('d-name').textContent = row.name;
+            document.getElementById('d-level').value = row.level;
+            syncDrawerGeneral();
+            document.getElementById('d-general').value = row.general;
+            document.getElementById('d-dept').value = row.dept;
+            document.getElementById('d-owner').value = row.owner;
+            document.getElementById('d-due').value = row.due || '';
+            document.getElementById('d-unlimited').checked = !row.due;
+            document.getElementById('d-due').disabled = !row.due;
+            document.getElementById('grade-overlay').classList.remove('opacity-0', 'invisible');
+            document.getElementById('grade-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeDrawer() {
+            document.getElementById('grade-overlay').classList.add('opacity-0', 'invisible');
+            document.getElementById('grade-drawer').classList.add('translate-x-full');
+        }
+
+        function toggleUnlimited() {
+            const unlimited = document.getElementById('d-unlimited').checked;
+            const due = document.getElementById('d-due');
+            due.disabled = unlimited;
+            if (unlimited) due.value = '';
+        }
+
+        function saveGrade() {
+            const row = gradeData.find(item => item.id === currentId);
+            if (!row) return;
+            const dept = document.getElementById('d-dept').value.trim();
+            const owner = document.getElementById('d-owner').value.trim();
+            const level = document.getElementById('d-level').value;
+            const general = document.getElementById('d-general').value;
+            if (level === '一般数据' && !general) {
+                alert('请选择一般数据分级');
+                return;
+            }
+            if (!dept || !owner) {
+                alert('请填写责任部门和责任人');
+                return;
+            }
+            const unlimited = document.getElementById('d-unlimited').checked;
+            const due = document.getElementById('d-due').value;
+            row.level = level;
+            row.general = level === '一般数据' ? general : '';
+            row.dept = dept;
+            row.owner = owner;
+            row.due = unlimited ? '' : due;
+            closeDrawer();
+            doSearch();
+        }
+
+        initDeptOptions();
+        initLevelCounts();
+        document.querySelector('.level-all').classList.add('bg-blue-50', 'text-[#194AD1]', 'font-medium');
+        renderTable(gradeData);
+    </script>
+</body>
+</html>

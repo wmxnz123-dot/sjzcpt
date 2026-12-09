@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 已授权的服务</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>数据资源共享</span>
+                <span class="text-gray-300">/</span>
+                <span>授权管理</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">已授权的服务</span>
+            </div>
+
+            <div class="flex-1 p-3 flex flex-col gap-2 overflow-y-auto">
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] py-3 px-5 shrink-0">
+                    <div class="flex items-center gap-6 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">服务名称：</label>
+                            <input type="text" id="search-name" placeholder="请输入" class="w-[240px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">所属部门：</label>
+                            <select id="search-dept" class="w-[200px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                                <option value="">全部</option>
+                                <option>市民政局</option>
+                                <option>市市场监管局</option>
+                                <option>市公安局</option>
+                                <option>市卫健委</option>
+                                <option>市教育局</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <button onclick="resetSearch()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right text-xs"></i>
+                                重置
+                            </button>
+                            <button onclick="doSearch()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-search text-xs"></i>
+                                查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col">
+                    <div class="mx-3 px-0 py-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+                        <h2 class="text-[16px] font-bold text-[#303133]">已授权服务列表</h2>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="刷新" onclick="render()">
+                                <i class="fa-solid fa-rotate-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-auto px-3">
+                        <table class="w-full text-sm table-fixed">
+                            <thead>
+                                <tr class="bg-gray-50 whitespace-nowrap">
+                                    <th class="w-[56px] px-4 py-3 text-left font-medium text-[#606266]">序号</th>
+                                    <th class="w-[148px] px-4 py-3 text-left font-medium text-[#606266]">场景名称</th>
+                                    <th class="w-[160px] px-4 py-3 text-left font-medium text-[#606266]">数据资源目录名称</th>
+                                    <th class="px-4 py-3 text-left font-medium text-[#606266]">服务名称</th>
+                                    <th class="w-[86px] px-4 py-3 text-left font-medium text-[#606266]">服务类型</th>
+                                    <th class="w-[120px] px-4 py-3 text-left font-medium text-[#606266]">申请部门</th>
+                                    <th class="w-[132px] px-4 py-3 text-left font-medium text-[#606266]">所属部门</th>
+                                    <th class="w-[104px] px-4 py-3 text-left font-medium text-[#606266]">授权到期</th>
+                                    <th class="w-[96px] px-4 py-3 text-left font-medium text-[#606266]">
+                                        <div class="relative inline-flex items-center gap-1 whitespace-nowrap">
+                                            <span>状态</span>
+                                            <button onclick="toggleStatusFilter(event)" class="text-[#909399] hover:text-[#194AD1] transition-colors">
+                                                <i class="fa-solid fa-filter text-xs"></i>
+                                            </button>
+                                            <div id="filter-status" class="hidden absolute left-0 top-full mt-2 w-[110px] bg-white border border-gray-200 rounded-md shadow-lg z-20 py-1 font-normal text-[13px] text-[#606266]">
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyStatusFilter('')">全部</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyStatusFilter('已授权')">已授权</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyStatusFilter('已停用')">已停用</div>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="w-[110px] px-4 py-3 text-left font-medium text-[#606266]">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="mx-3 px-4 py-4 border-t border-gray-100 flex items-center justify-between shrink-0">
+                        <div class="text-sm text-[#606266]">共 <span class="font-medium" id="total-count">0</span> 条</div>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-left text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-[#194AD1] bg-[#194AD1] text-white rounded text-sm">1</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 详情抽屉 -->
+    <div id="drawer-mask" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeDrawer()"></div>
+    <div id="detail-drawer" class="fixed top-0 right-0 bottom-0 w-[900px] max-w-[96vw] bg-white z-[90] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between shrink-0">
+            <h3 class="font-semibold text-base text-[#303133]">授权服务详情</h3>
+            <button onclick="closeDrawer()" class="w-8 h-8 flex items-center justify-center rounded-full text-[#909399] hover:bg-gray-100 hover:text-[#606266] transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6">
+            <div class="text-[14px] font-semibold text-[#303133] mb-3">基本信息</div>
+            <div class="grid grid-cols-2 gap-x-8 gap-y-4 text-sm">
+                <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">服务名称：</span><span id="d-name" class="text-[#303133]"></span></div>
+                <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">场景名称：</span><span id="d-scene" class="text-[#606266]"></span></div>
+                <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">服务类型：</span><span id="d-type" class="text-[#606266]"></span></div>
+                <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">申请部门：</span><span id="d-apply-dept" class="text-[#606266]"></span></div>
+                <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">数据资源目录：</span><span id="d-catalog" class="text-[#606266]"></span></div>
+                <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">所属部门：</span><span id="d-dept" class="text-[#606266]"></span></div>
+                <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">授权时间：</span><span id="d-granted" class="text-[#606266]"></span></div>
+                <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">授权到期：</span><span id="d-expire" class="text-[#606266]"></span></div>
+                <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">授权状态：</span><span id="d-status" class="text-[#606266]"></span></div>
+                <div class="flex gap-2"><span class="text-[#909399] w-[104px] shrink-0">授权对象：</span><span id="d-target" class="text-[#606266]"></span></div>
+            </div>
+            <div class="mt-5 pt-5 border-t border-gray-100">
+                <div class="text-[14px] font-semibold text-[#303133] mb-3">服务说明</div>
+                <p id="d-desc" class="text-sm text-[#606266] leading-relaxed whitespace-pre-wrap"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 停用弹窗 -->
+    <div id="disable-modal" class="hidden fixed inset-0 z-[110]">
+        <div class="absolute inset-0 bg-black/30" onclick="closeDisableModal()"></div>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] max-w-[94vw] bg-white rounded-lg shadow-2xl">
+            <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="font-semibold text-base text-[#303133]">停用服务</h3>
+                <button onclick="closeDisableModal()" class="w-8 h-8 flex items-center justify-center rounded-full text-[#909399] hover:bg-gray-100 hover:text-[#606266] transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="px-6 py-5 space-y-4 text-sm">
+                <div class="flex items-center gap-2">
+                    <span class="text-[#909399] shrink-0">服务名称：</span>
+                    <span id="disable-name" class="text-[#303133]"></span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <label class="w-[84px] shrink-0 text-right text-[#606266] pt-1.5"><span class="text-red-500">*</span> 停用原因</label>
+                    <textarea id="disable-reason" rows="3" placeholder="请输入停用原因" class="flex-1 px-3 py-2 border border-gray-200 rounded-md outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all resize-none"></textarea>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+                <button onclick="closeDisableModal()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+                <button onclick="confirmDisable()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tableData = [
+            { id: 1, name: '婚姻登记信息查询服务', type: '接口', catalog: '婚姻登记信息', dept: '市民政局', granted: '2026-03-01', expire: '2027-03-01', status: '已授权', target: '婚姻登记查询场景', scene: '婚姻登记查询', applyDept: '市民政局', desc: '提供婚姻登记信息查询接口，支持按姓名、身份证号、登记日期等条件检索。' },
+            { id: 2, name: '婚姻状况核验服务', type: '接口', catalog: '婚姻登记信息', dept: '市民政局', granted: '2026-03-15', expire: '2026-09-30', status: '已授权', target: '婚姻登记查询场景', scene: '婚姻登记查询', applyDept: '市民政局', desc: '提供婚姻状况在线核验能力，返回当前婚姻状态与登记机关。' },
+            { id: 3, name: '企业基本信息查询服务', type: '接口', catalog: '企业登记信息', dept: '市市场监管局', granted: '2026-02-01', expire: '2027-01-31', status: '已授权', target: '企业信用查询场景', scene: '企业信用查询', applyDept: '市市场监管局', desc: '提供企业登记基本信息查询，包含统一社会信用代码、法定代表人等。' },
+            { id: 4, name: '人口基础信息查询服务', type: '接口', catalog: '人口基础信息', dept: '市公安局', granted: '2026-01-10', expire: '2027-02-28', status: '已授权', target: '人口信息查询场景', scene: '人口信息查询', applyDept: '市公安局', desc: '提供人口基础信息查询接口，支撑实名核验与民生服务场景。' },
+            { id: 5, name: '学籍信息查询服务', type: '库表', catalog: '学籍信息', dept: '市教育局', granted: '2026-01-20', expire: '2026-08-31', status: '已停用', target: '教育资源查询场景', scene: '教育资源查询', applyDept: '市教育局', desc: '以库表方式共享学籍信息，按学期更新。' },
+            { id: 6, name: '健康档案查询服务', type: '接口', catalog: '居民健康档案', dept: '市卫健委', granted: '2026-04-01', expire: '2027-04-30', status: '已授权', target: '健康医疗服务场景', scene: '健康医疗服务', applyDept: '市卫健委', desc: '提供居民健康档案查询能力，支持按档案编号检索。' }
+        ];
+
+        const statusStyle = {
+            '已授权': 'text-green-600 bg-[#f0fdf4]',
+            '已停用': 'text-[#909399] bg-[#f4f4f5]'
+        };
+
+        let statusFilter = '';
+        let currentId = null;
+
+        function toggleStatusFilter(event) {
+            event.stopPropagation();
+            document.getElementById('filter-status').classList.toggle('hidden');
+        }
+
+        function applyStatusFilter(value) {
+            statusFilter = value;
+            document.getElementById('filter-status').classList.add('hidden');
+            render();
+        }
+
+        document.addEventListener('click', () => document.getElementById('filter-status').classList.add('hidden'));
+
+        function filtered() {
+            const name = document.getElementById('search-name').value.trim();
+            const dept = document.getElementById('search-dept').value;
+            return tableData.filter(row =>
+                (!name || row.name.includes(name)) &&
+                (!dept || row.dept === dept) &&
+                (!statusFilter || row.status === statusFilter));
+        }
+
+        function render() {
+            const list = filtered();
+            const body = document.getElementById('table-body');
+            body.innerHTML = list.length ? list.map((row, index) => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="px-4 py-4 text-[#606266]">${index + 1}</td>
+                    <td class="px-4 py-4 text-[#303133] truncate" title="${row.scene}">${row.scene}</td>
+                    <td class="px-4 py-4 text-[#606266] truncate" title="${row.catalog}">${row.catalog}</td>
+                    <td class="px-4 py-4 text-[#303133] truncate" title="${row.name}">${row.name}</td>
+                    <td class="px-4 py-4 text-[#606266]">${row.type}</td>
+                    <td class="px-4 py-4 text-[#606266] truncate" title="${row.applyDept}">${row.applyDept}</td>
+                    <td class="px-4 py-4 text-[#606266] truncate" title="${row.dept}">${row.dept}</td>
+                    <td class="px-4 py-4 text-[#606266] whitespace-nowrap">${row.expire}</td>
+                    <td class="px-4 py-4">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[13px] whitespace-nowrap ${statusStyle[row.status]}">
+                            <span class="w-1.5 h-1.5 rounded-full bg-current"></span>${row.status}
+                        </span>
+                    </td>
+                    <td class="px-4 py-4 whitespace-nowrap">
+                        <button onclick="openDrawer(${row.id})" class="text-[#194AD1] hover:text-[#143FB2] mr-3">查看</button>
+                        ${row.status === '已授权' ? `<button onclick="openDisableModal(${row.id})" class="text-red-500 hover:text-red-600">停用</button>` : ''}
+                    </td>
+                </tr>`).join('') : '<tr><td colspan="10" class="py-16 text-center text-[#909399]">暂无数据</td></tr>';
+            document.getElementById('total-count').textContent = list.length;
+        }
+
+        function doSearch() { render(); }
+
+        function resetSearch() {
+            document.getElementById('search-name').value = '';
+            document.getElementById('search-dept').value = '';
+            statusFilter = '';
+            render();
+        }
+
+        function openDrawer(id) {
+            const row = tableData.find(item => item.id === id);
+            if (!row) return;
+            document.getElementById('d-name').textContent = row.name;
+            document.getElementById('d-scene').textContent = row.scene;
+            document.getElementById('d-apply-dept').textContent = row.applyDept;
+            document.getElementById('d-type').textContent = row.type;
+            document.getElementById('d-catalog').textContent = row.catalog;
+            document.getElementById('d-dept').textContent = row.dept;
+            document.getElementById('d-granted').textContent = row.granted;
+            document.getElementById('d-expire').textContent = row.expire;
+            document.getElementById('d-status').textContent = row.status;
+            document.getElementById('d-target').textContent = row.target;
+            document.getElementById('d-desc').textContent = row.desc;
+            document.getElementById('drawer-mask').classList.remove('invisible', 'opacity-0');
+            document.getElementById('detail-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeDrawer() {
+            document.getElementById('drawer-mask').classList.add('invisible', 'opacity-0');
+            document.getElementById('detail-drawer').classList.add('translate-x-full');
+        }
+
+        function openDisableModal(id) {
+            const row = tableData.find(item => item.id === id);
+            if (!row) return;
+            currentId = id;
+            document.getElementById('disable-name').textContent = row.name;
+            document.getElementById('disable-reason').value = '';
+            document.getElementById('disable-modal').classList.remove('hidden');
+        }
+
+        function closeDisableModal() {
+            document.getElementById('disable-modal').classList.add('hidden');
+        }
+
+        function confirmDisable() {
+            const row = tableData.find(item => item.id === currentId);
+            if (!row) return;
+            const reason = document.getElementById('disable-reason').value.trim();
+            if (!reason) { showToast('请填写停用原因'); return; }
+            row.status = '已停用';
+            closeDisableModal();
+            render();
+            showToast('服务已停用');
+        }
+
+        function showToast(message) {
+            let toast = document.getElementById('page-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'page-toast';
+                toast.className = 'fixed top-6 left-1/2 -translate-x-1/2 z-[200] px-5 py-2.5 rounded-lg shadow-xl text-white text-sm bg-gradient-to-r from-[#194AD1] to-[#0d6efd] opacity-0 -translate-y-5 transition-all duration-300 pointer-events-none';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = message;
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', '-translate-y-5'));
+            setTimeout(() => toast.classList.add('opacity-0', '-translate-y-5'), 2000);
+        }
+
+        render();
+    </script>
+</body>
+</html>

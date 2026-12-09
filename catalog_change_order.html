@@ -1,0 +1,590 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 资源目录工单</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <section id="inventory-catalog-orders" data-mode="order" class="mx-3 mt-3 shrink-0" hidden></section>
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>数据资源管理</span>
+                <span class="text-gray-300">/</span>
+                <span>数据资源编目</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">资源目录工单</span>
+            </div>
+
+            <div class="flex-1 p-3 flex flex-col gap-2 overflow-y-auto">
+                <!-- 搜索区域 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] py-3 px-5 shrink-0">
+                    <div class="flex items-center gap-6 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">工单编号：</label>
+                            <input type="text" id="search-code" placeholder="请输入" class="w-[220px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">数据资源目录名称：</label>
+                            <input type="text" id="search-name" placeholder="请输入" class="w-[240px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <button class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1" onclick="resetSearch()">
+                                <i class="fa-solid fa-rotate-right text-xs"></i>
+                                重置
+                            </button>
+                            <button class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1" onclick="doSearch()">
+                                <i class="fa-solid fa-search text-xs"></i>
+                                查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 工单列表 -->
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col">
+                    <div class="mx-3 px-0 py-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+                        <h2 class="text-[16px] font-bold text-[#303133]">资源目录工单列表</h2>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="刷新" onclick="renderTable(tableData)">
+                                <i class="fa-solid fa-rotate-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-auto px-3">
+                        <table class="w-full text-sm table-fixed">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] w-[64px] whitespace-nowrap">序号</th>
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] w-[176px] whitespace-nowrap">数据资源目录代码</th>
+                                    <th class="w-[190px] px-5 py-3 text-left font-medium text-[#606266] whitespace-nowrap">数据资源目录名称</th>
+                                    <th class="px-5 py-3 text-left font-medium text-[#606266] whitespace-nowrap">
+                                        <div class="relative inline-flex items-center gap-1 whitespace-nowrap">
+                                            <span>工单类型</span>
+                                            <button onclick="toggleColumnFilter(event, 'type')" class="text-[#909399] hover:text-[#194AD1] transition-colors">
+                                                <i class="fa-solid fa-filter text-xs"></i>
+                                            </button>
+                                            <div id="filter-type" class="hidden absolute left-0 top-full mt-2 w-[110px] bg-white border border-gray-200 rounded-md shadow-lg z-20 py-1 font-normal text-[13px] text-[#606266]">
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyColumnFilter('type', '')">全部</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyColumnFilter('type', '发布')">发布</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyColumnFilter('type', '变更')">变更</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyColumnFilter('type', '下线')">下线</div>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="w-[110px] px-5 py-3 text-left font-medium text-[#606266] whitespace-nowrap">所属部门</th>
+                                    <th class="w-[90px] px-5 py-3 text-left font-medium text-[#606266] whitespace-nowrap">申请人</th>
+                                    <th class="w-[170px] px-5 py-3 text-left font-medium text-[#606266] whitespace-nowrap cursor-pointer select-none" onclick="toggleTimeSort()">申请时间<i id="time-sort-icon" class="fa-solid fa-sort ml-1 text-[#909399] text-xs"></i></th>
+                                    <th class="w-[96px] px-5 py-3 text-left font-medium text-[#606266] whitespace-nowrap">
+                                        <div class="relative inline-flex items-center gap-1 whitespace-nowrap">
+                                            <span>状态</span>
+                                            <button onclick="toggleColumnFilter(event, 'status')" class="text-[#909399] hover:text-[#194AD1] transition-colors">
+                                                <i class="fa-solid fa-filter text-xs"></i>
+                                            </button>
+                                            <div id="filter-status" class="hidden absolute left-0 top-full mt-2 w-[110px] bg-white border border-gray-200 rounded-md shadow-lg z-20 py-1 font-normal text-[13px] text-[#606266]">
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyColumnFilter('status', '')">全部</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyColumnFilter('status', '待审核')">待审核</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyColumnFilter('status', '已通过')">已通过</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyColumnFilter('status', '已退回')">已退回</div>
+                                                <div class="px-3 py-1.5 hover:bg-gray-50 cursor-pointer" onclick="applyColumnFilter('status', '已撤回')">已撤回</div>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th class="w-[146px] px-5 py-3 text-left font-medium text-[#606266] whitespace-nowrap">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="mx-3 px-5 py-4 border-t border-gray-100 flex items-center justify-between shrink-0">
+                        <div class="text-sm text-[#606266]">共 <span class="font-medium" id="total-count">0</span> 条</div>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-left text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-[#194AD1] bg-[#194AD1] text-white rounded text-sm">1</button>
+                            <button class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-[#606266] hover:bg-gray-50 hover:text-[#194AD1] transition-colors">
+                                <i class="fa-solid fa-angle-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 工单详情抽屉 -->
+    <div id="drawer-overlay" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeDrawer()"></div>
+    <div id="detail-drawer" class="fixed top-0 right-0 bottom-0 w-[900px] max-w-[96vw] bg-white z-[90] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="h-14 flex items-center justify-between px-5 border-b border-gray-100 shrink-0">
+            <h3 class="font-semibold text-base text-[#303133]">工单详情</h3>
+            <button onclick="closeDrawer()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-[#909399] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto">
+            <div class="px-5 py-4 border-b border-gray-100 bg-gray-50">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center">
+                            <i class="fa-solid fa-database text-[#194AD1] text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-[#303133]" id="d-name">--</h4>
+                            <div class="flex items-center gap-4 text-sm text-[#606266]">
+                                <span>数据资源目录代码：<span id="d-cat-code">--</span></span>
+                            </div>
+                            <div class="flex items-center gap-4 text-sm text-[#606266] mt-1">
+                                <span>所属部门：<span id="d-dept">--</span></span>
+                                <span>工单类型：<span id="d-type">--</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-[#606266]">
+                        <span id="d-status" class="inline-flex items-center px-2 py-0.5 rounded text-xs">--</span>
+                        <span>申请时间：<span id="d-time">--</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex border-b border-gray-100">
+                <button onclick="switchDrawerTab('info')" id="drawer-tab-info" class="px-6 py-3 font-medium text-sm text-[#194AD1] border-b-2 border-[#194AD1] cursor-pointer">数据资源目录信息</button>
+                <button onclick="switchDrawerTab('items')" id="drawer-tab-items" class="px-6 py-3 font-medium text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] cursor-pointer">信息项信息</button>
+                <button onclick="switchDrawerTab('records')" id="drawer-tab-records" class="px-6 py-3 font-medium text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] cursor-pointer">审批记录</button>
+            </div>
+
+            <div id="drawer-content-info" class="p-5">
+                <div class="font-medium text-[#303133] mb-4">基本信息</div>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">数据资源目录名称：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-name2">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">数据资源目录编码：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-code">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">数据资源目录摘要：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-summary">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">所属分类：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-category">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">来源系统：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-source">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">业务更新周期：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-biz-cycle">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">数据更新周期：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-data-cycle">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">目录展示范围：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-visibility">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">数据分级：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-security-level">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">一般数据分级：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-security-general">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">数据资源目录格式分类：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-format-category">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">数据资源目录格式类型：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-format-type">--</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="w-[180px] text-right text-[#606266]">备注：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-remark">--</span>
+                    </div>
+                </div>
+
+                <div class="font-medium text-[#303133] mt-6 mb-4 pt-5 border-t border-gray-200">数据资源目录提供方信息</div>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">所属部门：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-provider">--</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-[180px] text-right text-[#606266]">联系人：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-contact">--</span>
+                        <span class="w-[180px] text-right text-[#606266]">联系电话：</span>
+                        <span class="ml-4 flex-1 text-[#303133]" id="d-phone">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="drawer-content-items" class="p-5 hidden">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-gray-50 text-[#606266]">
+                            <th class="px-4 py-3 text-left font-medium w-[70px]">序号</th>
+                            <th class="px-4 py-3 text-left font-medium">信息项名称</th>
+                            <th class="px-4 py-3 text-left font-medium w-[110px] whitespace-nowrap">是否脱敏</th>
+                            <th class="px-4 py-3 text-left font-medium">脱敏规则</th>
+                            <th class="px-4 py-3 text-left font-medium w-[130px] whitespace-nowrap">信息项类型</th>
+                            <th class="px-4 py-3 text-left font-medium w-[90px]">长度</th>
+                        </tr>
+                    </thead>
+                    <tbody id="d-items-body"></tbody>
+                </table>
+            </div>
+
+            <div id="drawer-content-records" class="p-5 hidden">
+                <div id="d-records" class="space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑工单弹窗 -->
+    <div id="edit-overlay" class="fixed inset-0 bg-black/40 z-[80] hidden" onclick="closeEditModal()"></div>
+    <div id="edit-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] max-w-[calc(100vw-32px)] bg-white rounded-xl shadow-2xl z-[90] hidden">
+        <div class="h-14 px-6 flex items-center justify-between border-b border-gray-100">
+            <span class="text-[16px] font-bold text-[#303133]">编辑工单</span>
+            <button onclick="closeEditModal()" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-[#194AD1] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="px-6 py-5 space-y-4">
+            <div>
+                <label class="block text-[#606266] font-medium mb-2">数据资源目录名称</label>
+                <div id="edit-name" class="h-[32px] px-3 flex items-center border border-gray-200 rounded-md text-sm bg-gray-50 text-[#606266]">--</div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-[#606266] font-medium mb-2">工单类型</label>
+                    <select id="edit-type" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all bg-white">
+                        <option>发布</option>
+                        <option>变更</option>
+                        <option>下线</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[#606266] font-medium mb-2">申请人</label>
+                    <input id="edit-applicant" type="text" class="w-full h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                </div>
+            </div>
+            <div>
+                <label class="block text-[#606266] font-medium mb-2">工单说明</label>
+                <textarea id="edit-reason" rows="4" class="w-full px-3 py-2 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all resize-none"></textarea>
+            </div>
+        </div>
+        <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+            <button onclick="closeEditModal()" class="px-5 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+            <button onclick="saveEdit()" class="px-5 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">保存</button>
+        </div>
+    </div>
+
+    <script>
+        const tableData = [
+            { id: 1, code: 'BG20260419001', name: '行政强制执行信息', dept: '市大数据局', type: '变更', applicant: '张伟', time: '2026-04-19 10:12:33', status: '待审核', reason: '因业务调整，新增“强制执行决定书编号”信息项，并将“执行标的”字段长度由 200 调整为 500。' },
+            { id: 2, code: 'BG20260418002', name: '行政处罚当事人信息', dept: '市市场监管局', type: '发布', applicant: '李静', time: '2026-04-18 15:40:08', status: '已通过', reason: '目录摘要表述更新，补充数据起始时间说明。' },
+            { id: 3, code: 'BG20260417003', name: '行政处罚执行信息', dept: '市审批服务局', type: '下线', applicant: '王强', time: '2026-04-17 09:05:21', status: '已退回', reason: '申请将目录格式由数据库变更为文件，缺少格式说明材料，予以退回补正。' },
+            { id: 4, code: 'BG20260416004', name: '行政强制措施信息', dept: '市大数据局', type: '变更', applicant: '赵敏', time: '2026-04-16 14:22:47', status: '已通过', reason: '目录维护职责调整，所属部门由市司法局变更为市大数据局。' },
+            { id: 5, code: 'BG20260415005', name: '测试123', dept: '市民政局', type: '变更', applicant: '孙浩', time: '2026-04-15 11:18:02', status: '待审核', reason: '删除冗余信息项“测试字段”，并调整脱敏规则。' },
+            { id: 6, code: 'BG20260414006', name: '行政强制措施信息', dept: '市大数据局', type: '下线', applicant: '赵敏', time: '2026-04-14 10:26:19', status: '已撤回', reason: '原申请下线，因业务仍在用，申请人主动撤回工单。' }
+        ];
+
+        const columnFilters = { type: '', status: '' };
+
+        function toggleColumnFilter(e, key) {
+            e.stopPropagation();
+            const panel = document.getElementById('filter-' + key);
+            const isHidden = panel.classList.contains('hidden');
+            document.querySelectorAll('[id^="filter-type"], [id^="filter-status"]').forEach(el => el.classList.add('hidden'));
+            if (isHidden) panel.classList.remove('hidden');
+        }
+
+        function applyColumnFilter(key, value) {
+            columnFilters[key] = value;
+            document.getElementById('filter-' + key).classList.add('hidden');
+            doSearch();
+        }
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('[id^="filter-type"], [id^="filter-status"]').forEach(el => el.classList.add('hidden'));
+        });
+
+        const statusStyle = {
+            '待审核': 'text-[#E6A23C] bg-[#FDF6EC]',
+            '已通过': 'text-[#67C23A] bg-[#F0F9EB]',
+            '已退回': 'text-[#F56C6C] bg-[#FEF0F0]',
+            '已撤回': 'text-[#909399] bg-gray-100'
+        };
+
+        function renderTable(data) {
+            const tbody = document.getElementById('table-body');
+            if (!data.length) {
+                tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-[#909399]">暂无数据</td></tr>`;
+            } else {
+                tbody.innerHTML = data.map((row, i) => `
+                    <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                        <td class="px-5 py-4 text-[#303133] whitespace-nowrap">${i + 1}</td>
+                        <td class="px-5 py-4 text-[#606266] whitespace-nowrap">${'3707003500420000' + (100 + row.id)}</td>
+                        <td class="px-5 py-4 text-[#303133] whitespace-nowrap truncate">${row.name}</td>
+                        <td class="px-5 py-4 text-[#606266] whitespace-nowrap">${row.type}</td>
+                        <td class="px-5 py-4 text-[#606266] whitespace-nowrap">${row.dept}</td>
+                        <td class="px-5 py-4 text-[#606266] whitespace-nowrap">${row.applicant}</td>
+                        <td class="px-5 py-4 text-[#606266] whitespace-nowrap">${row.time}</td>
+                        <td class="px-5 py-4 whitespace-nowrap">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs ${statusStyle[row.status] || 'text-[#606266] bg-gray-100'}">${row.status}</span>
+                        </td>
+                        <td class="px-5 py-4 whitespace-nowrap">
+                            <div class="flex items-center gap-3">
+                                <a href="#" onclick="openDrawer(${row.id});return false;" class="text-[#194AD1] hover:text-[#143FB2] text-sm">查看</a>
+                                ${row.status === '待审核' ? `<a href="#" onclick="withdrawOrder(${row.id});return false;" class="text-[#E6A23C] hover:opacity-80 text-sm">撤回</a>` : ''}
+                                ${(row.status === '已退回' || row.status === '已撤回') ? `<a href="#" onclick="openEditModal(${row.id});return false;" class="text-[#194AD1] hover:text-[#143FB2] text-sm">编辑</a>` : ''}
+                                ${(row.status === '已退回' || row.status === '已撤回') ? `<a href="#" onclick="deleteOrder(${row.id});return false;" class="text-red-500 hover:text-red-600 text-sm">删除</a>` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+            document.getElementById('total-count').textContent = data.length;
+        }
+
+        let timeSort = '';
+
+        function toggleTimeSort() {
+            timeSort = timeSort === 'asc' ? 'desc' : 'asc';
+            const icon = document.getElementById('time-sort-icon');
+            icon.className = timeSort === 'asc'
+                ? 'fa-solid fa-sort-up ml-1 text-[#194AD1] text-xs'
+                : 'fa-solid fa-sort-down ml-1 text-[#194AD1] text-xs';
+            doSearch();
+        }
+
+        function doSearch() {
+            const code = document.getElementById('search-code').value.trim();
+            const name = document.getElementById('search-name').value.trim();
+            let filtered = tableData.filter(row => {
+                if (code && !row.code.includes(code)) return false;
+                if (name && !row.name.includes(name)) return false;
+                if (columnFilters.type && row.type !== columnFilters.type) return false;
+                if (columnFilters.status && row.status !== columnFilters.status) return false;
+                return true;
+            });
+            if (timeSort) {
+                filtered = [...filtered].sort((a, b) => timeSort === 'asc' ? a.time.localeCompare(b.time) : b.time.localeCompare(a.time));
+            }
+            renderTable(filtered);
+        }
+
+        function resetSearch() {
+            document.getElementById('search-code').value = '';
+            document.getElementById('search-name').value = '';
+            columnFilters.type = '';
+            columnFilters.status = '';
+            renderTable(tableData);
+        }
+
+        function switchDrawerTab(tab) {
+            ['info', 'items', 'records'].forEach(key => {
+                document.getElementById('drawer-tab-' + key).className = key === tab
+                    ? 'px-6 py-3 font-medium text-sm text-[#194AD1] border-b-2 border-[#194AD1] cursor-pointer'
+                    : 'px-6 py-3 font-medium text-sm text-[#606266] border-b-2 border-transparent hover:text-[#194AD1] cursor-pointer';
+                document.getElementById('drawer-content-' + key).className = key === tab ? 'p-5' : 'p-5 hidden';
+            });
+        }
+
+        function buildItems(row) {
+            const base = row.name.replace(/信息$/, '') || row.name;
+            return [
+                { name: base + '编号', masked: '否', rule: '--', type: '字符型', length: '64' },
+                { name: base + '名称', masked: '否', rule: '--', type: '字符型', length: '200' },
+                { name: '当事人证件号码', masked: '是', rule: '保留前 6 位与后 4 位', type: '字符型', length: '18' },
+                { name: '更新时间', masked: '否', rule: '--', type: '日期时间型', length: '--' }
+            ];
+        }
+
+        function renderRecords(row) {
+            const steps = [{
+                title: '提交工单',
+                desc: row.applicant + '（' + row.dept + '）提交了' + row.type + '工单',
+                time: row.time,
+                color: 'bg-[#194AD1]'
+            }];
+            if (row.status === '已通过') {
+                steps.push({ title: '审核通过', desc: '审批人：市大数据局 李强', time: row.time.replace(/:\d{2}$/, ':58'), color: 'bg-green-500' });
+            } else if (row.status === '已退回') {
+                steps.push({ title: '审核退回', desc: '退回原因：' + row.reason, time: row.time.replace(/:\d{2}$/, ':36'), color: 'bg-red-500' });
+            } else if (row.status === '已撤回') {
+                steps.push({ title: '申请人撤回', desc: '申请人主动撤回本次工单', time: row.time.replace(/:\d{2}$/, ':12'), color: 'bg-gray-400' });
+            } else {
+                steps.push({ title: '待审核', desc: '等待市大数据局审核', time: '--', color: 'bg-amber-500' });
+            }
+            document.getElementById('d-records').innerHTML = steps.map((step, index) => `
+                <div class="flex gap-3">
+                    <div class="flex flex-col items-center">
+                        <span class="w-2.5 h-2.5 ${step.color} rounded-full mt-1.5"></span>
+                        <span class="flex-1 w-px bg-gray-200 ${index === steps.length - 1 ? 'hidden' : ''}"></span>
+                    </div>
+                    <div class="pb-4">
+                        <div class="text-[#303133] font-medium">${step.title}</div>
+                        <div class="text-[#606266] mt-1">${step.desc}</div>
+                        <div class="text-[#909399] text-[13px] mt-1">${step.time}</div>
+                    </div>
+                </div>`).join('');
+        }
+
+        function openDrawer(id) {
+            const row = tableData.find(item => item.id === id);
+            if (!row) return;
+            const catCode = '3707003500420000' + (100 + row.id);
+            document.getElementById('d-name').textContent = row.name;
+            document.getElementById('d-name2').textContent = row.name;
+            document.getElementById('d-cat-code').textContent = catCode;
+            document.getElementById('d-code').textContent = catCode;
+            document.getElementById('d-dept').textContent = row.dept;
+            document.getElementById('d-type').textContent = row.type;
+            document.getElementById('d-time').textContent = row.time;
+            const statusEl = document.getElementById('d-status');
+            statusEl.textContent = row.status;
+            statusEl.className = 'inline-flex items-center px-2 py-0.5 rounded text-xs ' + (statusStyle[row.status] || 'text-[#606266] bg-gray-100');
+            document.getElementById('d-summary').textContent = row.reason;
+            const deptMap = {
+                '市大数据局': ['社会民生', '政务数据平台'],
+                '市市场监管局': ['市场监督', '工商登记系统'],
+                '市审批服务局': ['社会民生', '税务管理系统'],
+                '市民政局': ['社会民生', '公安人口系统']
+            };
+            const mapped = deptMap[row.dept] || ['社会民生', '政务数据平台'];
+            document.getElementById('d-category').textContent = mapped[0];
+            document.getElementById('d-source').textContent = mapped[1];
+            document.getElementById('d-biz-cycle').textContent = '实时';
+            document.getElementById('d-data-cycle').textContent = '每日';
+            document.getElementById('d-visibility').textContent = '企业内跨部门可见';
+            document.getElementById('d-security-level').textContent = '一般数据';
+            document.getElementById('d-security-general').textContent = '2级（内部级）';
+            document.getElementById('d-format-category').textContent = '结构化数据';
+            document.getElementById('d-format-type').textContent = '数据库';
+            document.getElementById('d-remark').textContent = '数据来源' + row.dept + '，按月与人社、税务部门核对。';
+
+            document.getElementById('d-provider').textContent = row.dept;
+            document.getElementById('d-contact').textContent = row.applicant;
+            document.getElementById('d-phone').textContent = '15589779987';
+
+            const items = buildItems(row);
+            document.getElementById('d-items-body').innerHTML = items.map((item, index) => `
+                <tr class="border-b border-gray-100">
+                    <td class="px-4 py-3 text-[#606266]">${index + 1}</td>
+                    <td class="px-4 py-3 text-[#303133]">${item.name}</td>
+                    <td class="px-4 py-3 text-[#606266]">${item.masked}</td>
+                    <td class="px-4 py-3 text-[#606266]">${item.rule}</td>
+                    <td class="px-4 py-3 text-[#606266] whitespace-nowrap">${item.type}</td>
+                    <td class="px-4 py-3 text-[#606266]">${item.length}</td>
+                </tr>`).join('');
+
+            renderRecords(row);
+            switchDrawerTab('info');
+            document.getElementById('drawer-overlay').classList.remove('opacity-0', 'invisible');
+            document.getElementById('detail-drawer').classList.remove('translate-x-full');
+        }
+
+        function applyCurrentFilters() {
+            doSearch();
+        }
+
+        function withdrawOrder(id) {
+            const row = tableData.find(item => item.id === id);
+            if (!row) return;
+            if (!confirm('确认撤回该工单？')) return;
+            row.status = '已撤回';
+            applyCurrentFilters();
+        }
+
+        function deleteOrder(id) {
+            const idx = tableData.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            if (!confirm('确认删除该工单？')) return;
+            tableData.splice(idx, 1);
+            applyCurrentFilters();
+        }
+
+        let editingId = null;
+
+        function openEditModal(id) {
+            const row = tableData.find(item => item.id === id);
+            if (!row) return;
+            editingId = id;
+            document.getElementById('edit-name').textContent = row.name;
+            document.getElementById('edit-type').value = row.type;
+            document.getElementById('edit-applicant').value = row.applicant;
+            document.getElementById('edit-reason').value = row.reason;
+            document.getElementById('edit-overlay').classList.remove('hidden');
+            document.getElementById('edit-modal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-overlay').classList.add('hidden');
+            document.getElementById('edit-modal').classList.add('hidden');
+        }
+
+        function saveEdit() {
+            const row = tableData.find(item => item.id === editingId);
+            if (!row) return;
+            row.type = document.getElementById('edit-type').value;
+            row.applicant = document.getElementById('edit-applicant').value.trim();
+            row.reason = document.getElementById('edit-reason').value.trim();
+            closeEditModal();
+            applyCurrentFilters();
+        }
+
+        function closeDrawer() {
+            document.getElementById('drawer-overlay').classList.add('opacity-0', 'invisible');
+            document.getElementById('detail-drawer').classList.add('translate-x-full');
+        }
+
+        renderTable(tableData);
+    </script>
+    <dialog id="inventory-order-dialog" class="w-[min(680px,92vw)] max-h-[85vh] rounded-xl p-0 shadow-xl backdrop:bg-slate-900/40"></dialog>
+    <script src="inventory_store.js"></script>
+    <script src="published_catalog.js"></script>
+    <script src="inventory_differences.js"></script>
+    <script src="inventory_catalog_orders.js"></script>
+</body>
+</html>

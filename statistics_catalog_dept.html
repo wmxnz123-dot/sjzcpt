@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 部门目录情况</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>统计中心</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">部门目录情况</span>
+            </div>
+
+            <div class="flex-1 p-3 flex flex-col gap-2 overflow-hidden">
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] py-3 px-5 shrink-0">
+                    <div class="flex items-center gap-5 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <label class="text-[#606266] font-medium whitespace-nowrap">部门名称：</label>
+                            <input type="text" id="search-name" oninput="doSearch()" placeholder="请输入" class="w-[200px] h-[32px] px-3 border border-gray-200 rounded-md text-sm outline-none focus:border-[#194AD1] focus:ring-1 focus:ring-[#194AD1] transition-all">
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <button onclick="resetSearch()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-right text-xs"></i>
+                                重置
+                            </button>
+                            <button onclick="doSearch()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-search text-xs"></i>
+                                查询
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] flex-1 flex flex-col overflow-hidden">
+                    <div class="mx-3 px-0 py-4 border-b border-gray-100 flex items-center justify-between shrink-0">
+                        <h2 class="text-[16px] font-bold text-[#303133]">部门目录情况</h2>
+                        <button class="w-8 h-8 flex items-center justify-center text-[#909399] hover:text-[#194AD1] hover:bg-blue-50 rounded-md transition-colors" title="刷新" onclick="doSearch()">
+                            <i class="fa-solid fa-rotate-right text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex-1 overflow-auto px-3">
+                        <table class="w-full text-[13px] table-fixed">
+                            <thead>
+                                <tr class="bg-gray-50 text-[#606266] whitespace-nowrap">
+                                    <th class="w-[56px] px-4 py-3 text-left font-medium">序号</th>
+                                    <th class="px-4 py-3 text-left font-medium">部门名称</th>
+                                    <th class="w-[130px] px-4 py-3 text-center font-medium">已发布目录数(条)</th>
+                                    <th class="w-[130px] px-4 py-3 text-center font-medium">可共享目录数(条)</th>
+                                    <th class="w-[130px] px-4 py-3 text-center font-medium">已开放目录数(条)</th>
+                                    <th class="w-[120px] px-4 py-3 text-center font-medium">挂载目录数(条)</th>
+                                    <th class="w-[120px] px-4 py-3 text-center font-medium">归集数据量(条)</th>
+                                    <th class="w-[120px] px-4 py-3 text-center font-medium">开放数据量(条)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="list-body" class="divide-y divide-gray-100 text-[#606266]">
+                                <tr class="hover:bg-gray-50 transition-colors"><td class="px-4 py-3">1</td><td class="px-4 py-3 text-left text-[#303133] whitespace-nowrap">xx区人力资源和社会保障局</td><td class="px-4 py-3 text-center whitespace-nowrap">149</td><td class="px-4 py-3 text-center whitespace-nowrap">148</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td><td class="px-4 py-3 text-center whitespace-nowrap">149</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td></tr>
+                                <tr class="hover:bg-gray-50 transition-colors"><td class="px-4 py-3">2</td><td class="px-4 py-3 text-left text-[#303133] whitespace-nowrap">xx市卫生健康委员会</td><td class="px-4 py-3 text-center whitespace-nowrap">144</td><td class="px-4 py-3 text-center whitespace-nowrap">144</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td><td class="px-4 py-3 text-center whitespace-nowrap">144</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td></tr>
+                                <tr class="hover:bg-gray-50 transition-colors"><td class="px-4 py-3">3</td><td class="px-4 py-3 text-left text-[#303133] whitespace-nowrap">xx市公安局</td><td class="px-4 py-3 text-center whitespace-nowrap">143</td><td class="px-4 py-3 text-center whitespace-nowrap">143</td><td class="px-4 py-3 text-center whitespace-nowrap">3</td><td class="px-4 py-3 text-center whitespace-nowrap">134</td><td class="px-4 py-3 text-center whitespace-nowrap">49</td><td class="px-4 py-3 text-center whitespace-nowrap">16</td></tr>
+                                <tr class="hover:bg-gray-50 transition-colors"><td class="px-4 py-3">4</td><td class="px-4 py-3 text-left text-[#303133] whitespace-nowrap">xx区行政审批服务局</td><td class="px-4 py-3 text-center whitespace-nowrap">129</td><td class="px-4 py-3 text-center whitespace-nowrap">129</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td><td class="px-4 py-3 text-center whitespace-nowrap">129</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td></tr>
+                                <tr class="hover:bg-gray-50 transition-colors"><td class="px-4 py-3">5</td><td class="px-4 py-3 text-left text-[#303133] whitespace-nowrap">xx区行政审批服务局</td><td class="px-4 py-3 text-center whitespace-nowrap">113</td><td class="px-4 py-3 text-center whitespace-nowrap">113</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td><td class="px-4 py-3 text-center whitespace-nowrap">113</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td></tr>
+                                <tr class="hover:bg-gray-50 transition-colors"><td class="px-4 py-3">6</td><td class="px-4 py-3 text-left text-[#303133] whitespace-nowrap">xx区教育和体育局</td><td class="px-4 py-3 text-center whitespace-nowrap">108</td><td class="px-4 py-3 text-center whitespace-nowrap">106</td><td class="px-4 py-3 text-center whitespace-nowrap">2</td><td class="px-4 py-3 text-center whitespace-nowrap">102</td><td class="px-4 py-3 text-center whitespace-nowrap">36</td><td class="px-4 py-3 text-center whitespace-nowrap">12</td></tr>
+                                <tr class="hover:bg-gray-50 transition-colors"><td class="px-4 py-3">7</td><td class="px-4 py-3 text-left text-[#303133] whitespace-nowrap">xx区市场监督管理局</td><td class="px-4 py-3 text-center whitespace-nowrap">96</td><td class="px-4 py-3 text-center whitespace-nowrap">95</td><td class="px-4 py-3 text-center whitespace-nowrap">1</td><td class="px-4 py-3 text-center whitespace-nowrap">92</td><td class="px-4 py-3 text-center whitespace-nowrap">28</td><td class="px-4 py-3 text-center whitespace-nowrap">9</td></tr>
+                                <tr class="hover:bg-gray-50 transition-colors"><td class="px-4 py-3">8</td><td class="px-4 py-3 text-left text-[#303133] whitespace-nowrap">xx区财政局</td><td class="px-4 py-3 text-center whitespace-nowrap">88</td><td class="px-4 py-3 text-center whitespace-nowrap">88</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td><td class="px-4 py-3 text-center whitespace-nowrap">85</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td><td class="px-4 py-3 text-center whitespace-nowrap">0</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mx-3 px-5 py-4 border-t border-gray-100 flex items-center justify-between shrink-0">
+                        <span class="text-sm text-[#606266]">共 <span id="total-count">8</span> 条</span>
+                        <div class="flex items-center gap-1.5">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-[#c0c4cc] cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left text-xs"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#194AD1] text-[#194AD1] rounded bg-blue-50/40">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-[#c0c4cc] cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function doSearch() {
+            const keyword = document.getElementById('search-name').value.trim();
+            let visible = 0;
+            document.querySelectorAll('#list-body tr').forEach(row => {
+                const hit = !keyword || row.cells[1].textContent.includes(keyword);
+                row.classList.toggle('hidden', !hit);
+                if (hit) visible += 1;
+            });
+            document.getElementById('total-count').textContent = visible;
+        }
+
+        function resetSearch() {
+            document.getElementById('search-name').value = '';
+            doSearch();
+        }
+    </script>
+</body>
+</html>

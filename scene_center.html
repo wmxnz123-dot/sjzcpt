@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 我的场景</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center gap-2 text-[13px] text-[#909399] shrink-0 whitespace-nowrap overflow-x-auto">
+                <a href="admin_workbench.html" class="hover:text-[#194AD1] transition-colors">工作台</a>
+                <span class="text-gray-300">/</span>
+                <span>数据资源共享</span>
+                <span class="text-gray-300">/</span>
+                <span>申请管理</span>
+                <span class="text-gray-300">/</span>
+                <span class="text-[#303133]">我的场景</span>
+            </div>
+
+            <div class="flex-1 px-3 pt-3 pb-3 flex flex-col gap-2 overflow-y-auto pr-2">
+                <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-5 flex justify-between items-center shrink-0">
+                    <div class="flex items-center gap-8">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#606266]">场景名称：</span>
+                            <input type="text" placeholder="请输入" class="border border-gray-300 rounded px-3 py-1.5 text-sm w-[220px] focus:outline-none focus:border-[#194AD1] transition-colors placeholder-gray-400">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#606266]">是否关联数据：</span>
+                            <div class="relative">
+                                <select class="border border-gray-300 rounded px-3 py-1.5 text-sm w-[220px] focus:outline-none focus:border-[#194AD1] text-gray-400 bg-white appearance-none cursor-pointer transition-colors">
+                                    <option value="">请选择</option>
+                                    <option value="yes" class="text-gray-700">已关联</option>
+                                    <option value="no" class="text-gray-700">未关联</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="px-5 py-1.5 border border-gray-300 rounded text-[#606266] hover:text-[#194AD1] hover:border-[#194AD1] hover:bg-blue-50 transition-colors text-sm flex items-center gap-1.5 bg-white">
+                            <i class="fa-solid fa-rotate-right"></i> 重置
+                        </button>
+                        <button class="px-5 py-1.5 bg-[#194AD1] border border-[#194AD1] rounded text-white hover:bg-blue-500 transition-colors text-sm flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-magnifying-glass"></i> 查询
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center mt-2 mb-1 px-1 shrink-0">
+                    <h3 class="text-[16px] font-bold text-[#303133]">我的场景列表</h3>
+                    <div class="text-[#606266] text-sm flex items-center gap-1.5 cursor-pointer hover:text-[#194AD1] transition-colors">
+                        创建时间 <i class="fa-solid fa-sort ml-1 text-[#909399] text-xs"></i>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-5 pb-4">
+                    
+                    <div onclick="openCreateSceneModal()" class="group relative bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col h-[210px] transition-all hover:shadow-lg hover:border-blue-200 cursor-pointer">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#ffffff] via-[#f0f6ff] to-[#e1edff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+                            <svg class="absolute bottom-0 right-0 w-full h-full opacity-60 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M100,100 L100,40 C80,70 50,90 0,100 Z" fill="rgba(64,158,255,0.06)"></path>
+                                <path d="M100,100 L100,0 C70,40 30,80 0,100 Z" fill="rgba(64,158,255,0.04)"></path>
+                            </svg>
+                        </div>
+                        <div class="relative z-10 p-5 flex flex-col h-full items-center justify-center text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#194AD1] text-white flex items-center justify-center text-xl shadow-sm mb-3">
+                                <i class="fa-solid fa-plus"></i>
+                            </div>
+                            <span class="text-[#303133] font-bold text-[16px]">新增场景</span>
+                        </div>
+                    </div>
+
+                    <div class="group relative bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col h-[210px] transition-all hover:shadow-lg hover:border-blue-200 cursor-default">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#ffffff] via-[#f0f6ff] to-[#e1edff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+                            <svg class="absolute bottom-0 right-0 w-full h-full opacity-60 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M100,100 L100,40 C80,70 50,90 0,100 Z" fill="rgba(64,158,255,0.06)"></path>
+                                <path d="M100,100 L100,0 C70,40 30,80 0,100 Z" fill="rgba(64,158,255,0.04)"></path>
+                            </svg>
+                        </div>
+                        <div class="relative z-10 p-5 flex flex-col h-full">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-[#194AD1] text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="text-[#303133] font-bold text-[15px] truncate w-32" title="婚姻登记查询">婚姻登记查询</span>
+                                        </div>
+                                        <span class="text-[#909399] text-[12px] mt-0.5">场景ID：CJ20260602001</span>
+                                    </div>
+                                </div>
+                                <div class="bg-green-500 text-white px-2 py-0.5 rounded-full text-[11px] flex items-center shadow-sm whitespace-nowrap">
+                                    <i class="fa-solid fa-link mr-1"></i> 已关联
+                                </div>
+                            </div>
+                            <div class="border-b border-gray-100 mb-3 group-hover:border-blue-100 transition-colors duration-300"></div>
+                            <div class="flex flex-col gap-1.5 mb-auto">
+                                <span class="text-[#606266] text-[13px] truncate" title="用于查询婚姻登记信息，支持在线验证婚姻状态">用于查询婚姻登记信息，支持在线验证婚姻状态</span>
+                                <div class="flex items-center gap-4 text-[#909399] text-[13px] mt-1">
+                                    <span>接口数：3</span>
+                                    <span>库表数：2</span>
+                                    <span>文件数：1</span>
+                                </div>
+                            </div>
+                            <div class="relative h-8 mt-4 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center text-[#909399] text-[12px] transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-4">
+                                    创建时间：2026-06-02 10:00:00
+                                </div>
+                                <div class="absolute inset-0 flex items-center gap-1.5 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                                    <a href="#" onclick="openSceneDetail(this); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">查看详情</a>
+                                    <a href="#" onclick="openCreateSceneModal(); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">编辑场景</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group relative bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col h-[210px] transition-all hover:shadow-lg hover:border-blue-200 cursor-default">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#ffffff] via-[#f0f6ff] to-[#e1edff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+                            <svg class="absolute bottom-0 right-0 w-full h-full opacity-60 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M100,100 L100,40 C80,70 50,90 0,100 Z" fill="rgba(64,158,255,0.06)"></path>
+                                <path d="M100,100 L100,0 C70,40 30,80 0,100 Z" fill="rgba(64,158,255,0.04)"></path>
+                            </svg>
+                        </div>
+                        <div class="relative z-10 p-5 flex flex-col h-full">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-[#194AD1] text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-[#303133] font-bold text-[15px] truncate w-32" title="企业信用查询">企业信用查询</span>
+                                        <span class="text-[#909399] text-[12px] mt-0.5">场景ID：CJ20260521003</span>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-400 text-white px-2 py-0.5 rounded-full text-[11px] flex items-center shadow-sm whitespace-nowrap">
+                                    <i class="fa-solid fa-unlink mr-1"></i> 未关联
+                                </div>
+                            </div>
+                            <div class="border-b border-gray-100 mb-3 group-hover:border-blue-100 transition-colors duration-300"></div>
+                            <div class="flex flex-col gap-1.5 mb-auto">
+                                <span class="text-[#606266] text-[13px] truncate" title="用于查询企业工商信息和信用评级数据">用于查询企业工商信息和信用评级数据</span>
+                                <div class="flex items-center gap-4 text-[#909399] text-[13px] mt-1">
+                                    <span>接口数：0</span>
+                                    <span>库表数：0</span>
+                                    <span>文件数：0</span>
+                                </div>
+                            </div>
+                            <div class="relative h-8 mt-4 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center text-[#909399] text-[12px] transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-4">
+                                    创建时间：2026-05-21 10:00:00
+                                </div>
+                                <div class="absolute inset-0 flex items-center gap-1.5 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                                    <a href="#" onclick="openSceneDetail(this); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">查看详情</a>
+                                    <a href="#" onclick="openCreateSceneModal(); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">编辑场景</a>
+                                    <a href="#" onclick="showConfirm('确定要删除该场景吗？删除后数据将无法恢复，请谨慎操作！'); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">删除场景</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group relative bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col h-[210px] transition-all hover:shadow-lg hover:border-blue-200 cursor-default">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#ffffff] via-[#f0f6ff] to-[#e1edff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+                            <svg class="absolute bottom-0 right-0 w-full h-full opacity-60 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M100,100 L100,40 C80,70 50,90 0,100 Z" fill="rgba(64,158,255,0.06)"></path>
+                                <path d="M100,100 L100,0 C70,40 30,80 0,100 Z" fill="rgba(64,158,255,0.04)"></path>
+                            </svg>
+                        </div>
+                        <div class="relative z-10 p-5 flex flex-col h-full">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-[#194AD1] text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-[#303133] font-bold text-[15px] truncate w-32" title="人口信息查询">人口信息查询</span>
+                                        <span class="text-[#909399] text-[12px] mt-0.5">场景ID：CJ20260521002</span>
+                                    </div>
+                                </div>
+                                <div class="bg-green-500 text-white px-2 py-0.5 rounded-full text-[11px] flex items-center shadow-sm whitespace-nowrap">
+                                    <i class="fa-solid fa-link mr-1"></i> 已关联
+                                </div>
+                            </div>
+                            <div class="border-b border-gray-100 mb-3 group-hover:border-blue-100 transition-colors duration-300"></div>
+                            <div class="flex flex-col gap-1.5 mb-auto">
+                                <span class="text-[#606266] text-[13px] truncate" title="用于查询人口基础信息和户籍数据">用于查询人口基础信息和户籍数据</span>
+                                <div class="flex items-center gap-4 text-[#909399] text-[13px] mt-1">
+                                    <span>接口数：4</span>
+                                    <span>库表数：5</span>
+                                    <span>文件数：0</span>
+                                </div>
+                            </div>
+                            <div class="relative h-8 mt-4 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center text-[#909399] text-[12px] transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-4">
+                                    创建时间：2026-05-21 10:00:00
+                                </div>
+                                <div class="absolute inset-0 flex items-center gap-1.5 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                                    <a href="#" onclick="openSceneDetail(this); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">查看详情</a>
+                                    <a href="#" onclick="openCreateSceneModal(); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">编辑场景</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group relative bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col h-[210px] transition-all hover:shadow-lg hover:border-blue-200 cursor-default">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#ffffff] via-[#f0f6ff] to-[#e1edff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+                            <svg class="absolute bottom-0 right-0 w-full h-full opacity-60 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M100,100 L100,40 C80,70 50,90 0,100 Z" fill="rgba(64,158,255,0.06)"></path>
+                                <path d="M100,100 L100,0 C70,40 30,80 0,100 Z" fill="rgba(64,158,255,0.04)"></path>
+                            </svg>
+                        </div>
+                        <div class="relative z-10 p-5 flex flex-col h-full">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-[#194AD1] text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-[#303133] font-bold text-[15px] truncate w-32" title="健康医疗服务">健康医疗服务</span>
+                                        <span class="text-[#909399] text-[12px] mt-0.5">场景ID：CJ20260521001</span>
+                                    </div>
+                                </div>
+                                <div class="bg-green-500 text-white px-2 py-0.5 rounded-full text-[11px] flex items-center shadow-sm whitespace-nowrap">
+                                    <i class="fa-solid fa-link mr-1"></i> 已关联
+                                </div>
+                            </div>
+                            <div class="border-b border-gray-100 mb-3 group-hover:border-blue-100 transition-colors duration-300"></div>
+                            <div class="flex flex-col gap-1.5 mb-auto">
+                                <span class="text-[#606266] text-[13px] truncate" title="提供健康档案查询和医疗服务数据">提供健康档案查询和医疗服务数据</span>
+                                <div class="flex items-center gap-4 text-[#909399] text-[13px] mt-1">
+                                    <span>接口数：6</span>
+                                    <span>库表数：10</span>
+                                    <span>文件数：0</span>
+                                </div>
+                            </div>
+                            <div class="relative h-8 mt-4 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center text-[#909399] text-[12px] transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-4">
+                                    创建时间：2026-05-21 10:00:00
+                                </div>
+                                <div class="absolute inset-0 flex items-center gap-1.5 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                                    <a href="#" onclick="openSceneDetail(this); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">查看详情</a>
+                                    <a href="#" onclick="openCreateSceneModal(); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">编辑场景</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group relative bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col h-[210px] transition-all hover:shadow-lg hover:border-blue-200 cursor-default">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#ffffff] via-[#f0f6ff] to-[#e1edff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+                            <svg class="absolute bottom-0 right-0 w-full h-full opacity-60 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M100,100 L100,40 C80,70 50,90 0,100 Z" fill="rgba(64,158,255,0.06)"></path>
+                                <path d="M100,100 L100,0 C70,40 30,80 0,100 Z" fill="rgba(64,158,255,0.04)"></path>
+                            </svg>
+                        </div>
+                        <div class="relative z-10 p-5 flex flex-col h-full">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-[#194AD1] text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-[#303133] font-bold text-[15px] truncate w-32" title="教育资源查询">教育资源查询</span>
+                                        <span class="text-[#909399] text-[12px] mt-0.5">场景ID：CJ20260512001</span>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-400 text-white px-2 py-0.5 rounded-full text-[11px] flex items-center shadow-sm whitespace-nowrap">
+                                    <i class="fa-solid fa-unlink mr-1"></i> 未关联
+                                </div>
+                            </div>
+                            <div class="border-b border-gray-100 mb-3 group-hover:border-blue-100 transition-colors duration-300"></div>
+                            <div class="flex flex-col gap-1.5 mb-auto">
+                                <span class="text-[#606266] text-[13px] truncate" title="提供教育机构查询和学籍信息服务">提供教育机构查询和学籍信息服务</span>
+                                <div class="flex items-center gap-4 text-[#909399] text-[13px] mt-1">
+                                    <span>接口数：0</span>
+                                    <span>库表数：0</span>
+                                    <span>文件数：0</span>
+                                </div>
+                            </div>
+                            <div class="relative h-8 mt-4 overflow-hidden">
+                                <div class="absolute inset-0 flex items-center text-[#909399] text-[12px] transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-4">
+                                    创建时间：2026-05-12 10:00:00
+                                </div>
+                                <div class="absolute inset-0 flex items-center gap-1.5 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                                    <a href="#" onclick="openSceneDetail(this); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">查看详情</a>
+                                    <a href="#" onclick="openCreateSceneModal(); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">编辑场景</a>
+                                    <a href="#" onclick="showConfirm('确定要删除该场景吗？删除后数据将无法恢复，请谨慎操作！'); return false;" class="flex-1 text-center py-1.5 bg-white border border-gray-300 rounded text-[#606266] hover:text-white hover:border-[#194AD1] hover:bg-[#194AD1] text-[12px] transition-colors cursor-pointer">删除场景</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                    <div class="flex justify-end items-center text-[#606266] text-sm">
+                        <span class="mr-4">共 6 条</span>
+                        <div class="flex items-center gap-1">
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-[#194AD1] rounded text-[#194AD1] bg-blue-50">1</button>
+                            <button class="w-7 h-7 flex items-center justify-center border border-gray-200 rounded text-gray-400 bg-gray-50 cursor-not-allowed">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative ml-4 w-[90px]">
+                            <select class="w-full border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:border-[#194AD1] appearance-none bg-white cursor-pointer hover:border-gray-400 transition-colors">
+                                <option>10 条/页</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="createSceneOverlay" class="fixed inset-0 bg-black/40 hidden z-40" onclick="closeCreateSceneModal()"></div>
+    <div id="createSceneModal" class="fixed top-1/2 left-1/2 w-[640px] max-w-[calc(100vw-32px)] bg-white rounded-xl shadow-2xl z-50 -translate-x-1/2 -translate-y-1/2 hidden">
+        <div class="h-14 flex items-center justify-between px-6 border-b border-gray-100">
+            <span class="text-[16px] font-bold text-[#303133]">新增场景</span>
+            <button onclick="closeCreateSceneModal()" class="text-gray-400 hover:text-[#194AD1] transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="p-6 flex flex-col gap-5">
+            <div class="flex items-center">
+                <label class="w-[120px] shrink-0 text-right text-[#606266]"><span class="text-red-500 mr-1">*</span>场景名称：</label>
+                <input id="sceneNameInput" type="text" placeholder="请输入场景名称" class="ml-4 flex-1 border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-[#194AD1]">
+            </div>
+            <div class="flex items-start">
+                <label class="w-[120px] shrink-0 text-right text-[#606266] mt-2"><span class="text-red-500 mr-1">*</span>场景描述：</label>
+                <textarea id="sceneDescInput" rows="3" placeholder="请输入场景描述" class="ml-4 flex-1 border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-[#194AD1] resize-none"></textarea>
+            </div>
+        </div>
+        <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+            <button onclick="closeCreateSceneModal()" class="px-6 py-1.5 border border-gray-300 rounded text-[#606266] hover:text-[#194AD1] hover:border-[#194AD1] transition-colors text-sm bg-white">取消</button>
+            <button onclick="createScene()" class="px-6 py-1.5 bg-[#194AD1] text-white rounded hover:bg-blue-500 transition-colors text-sm">确认</button>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 bg-[#f0f9eb] border border-[#e1f3d8] text-[#67c23a] px-4 py-1.5 rounded shadow-sm z-50 flex items-center gap-2 transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>场景创建成功</span>
+    </div>
+
+    <script>
+        function openCreateSceneModal() {
+            document.getElementById('createSceneOverlay').classList.remove('hidden');
+            document.getElementById('createSceneModal').classList.remove('hidden');
+        }
+
+        function closeCreateSceneModal() {
+            document.getElementById('createSceneOverlay').classList.add('hidden');
+            document.getElementById('createSceneModal').classList.add('hidden');
+        }
+
+        function createScene() {
+            const toast = document.getElementById('toast');
+            closeCreateSceneModal();
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 1500);
+        }
+    </script>
+
+    <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-30 z-[110] hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-2xl w-[440px] overflow-hidden">
+            <div class="px-6 py-5 flex items-start gap-3 border-b border-gray-100">
+                <i class="fa-solid fa-triangle-exclamation text-[#f56c6c] text-2xl mt-0.5"></i>
+                <div class="flex-1">
+                    <div class="text-[#303133] text-[15px] font-medium mb-1">操作确认</div>
+                    <span id="confirmMessage" class="text-[#606266] text-[13px] leading-relaxed block"></span>
+                </div>
+            </div>
+            <div class="px-6 py-4 flex justify-end gap-3 bg-white">
+                <button class="px-5 h-8 border border-gray-300 rounded text-[#606266] hover:text-[#194AD1] hover:border-[#194AD1] transition-colors text-sm" onclick="closeConfirm()">取 消</button>
+                <button class="px-5 h-8 bg-[#f56c6c] text-white rounded hover:bg-[#d9363e] transition-colors text-sm" id="confirmOkBtn">确 定</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="alertModal" class="fixed inset-0 bg-black bg-opacity-30 z-[110] hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-2xl w-[400px] overflow-hidden">
+            <div class="px-6 py-5 flex items-center gap-3">
+                <i class="fa-solid fa-circle-check text-green-500 text-2xl"></i>
+                <span id="alertMessage" class="text-[#303133] text-[15px]"></span>
+            </div>
+            <div class="px-6 py-4 flex justify-end gap-3 bg-white border-t border-gray-100">
+                <button class="px-5 h-8 bg-[#194AD1] text-white rounded hover:bg-blue-600 transition-colors text-sm" onclick="closeAlert()">确 定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 场景详情抽屉 -->
+    <div id="scene-detail-mask" class="fixed inset-0 bg-black/30 z-[80] opacity-0 invisible transition-all duration-300" onclick="closeSceneDetail()"></div>
+    <div id="scene-detail-drawer" class="fixed top-0 right-0 bottom-0 w-[900px] max-w-[96vw] bg-white z-[90] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between shrink-0">
+            <h3 class="font-semibold text-base text-[#303133]">场景详情</h3>
+            <button onclick="closeSceneDetail()" class="w-8 h-8 flex items-center justify-center rounded-full text-[#909399] hover:bg-gray-100 hover:text-[#606266] transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <div>
+                <div class="text-[15px] font-semibold text-[#303133] mb-3">场景介绍</div>
+                <div class="border border-gray-100 rounded-lg p-4">
+                    <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
+                        <div class="flex gap-2"><span class="text-[#909399] w-[84px] shrink-0">场景名称：</span><span id="sd-name" class="text-[#303133]"></span></div>
+                        <div class="flex gap-2"><span class="text-[#909399] w-[84px] shrink-0">场景ID：</span><span id="sd-id" class="text-[#606266]"></span></div>
+                        <div class="flex gap-2"><span class="text-[#909399] w-[84px] shrink-0">所属领域：</span><span id="sd-domain" class="text-[#606266]"></span></div>
+                        <div class="flex gap-2"><span class="text-[#909399] w-[84px] shrink-0">关联状态：</span><span id="sd-link" class="text-[#606266]"></span></div>
+                        <div class="flex gap-2"><span class="text-[#909399] w-[84px] shrink-0">接口/库表：</span><span id="sd-count" class="text-[#606266]"></span></div>
+                        <div class="flex gap-2"><span class="text-[#909399] w-[84px] shrink-0">创建时间：</span><span id="sd-created" class="text-[#606266]"></span></div>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-gray-100 text-sm leading-relaxed">
+                        <span class="text-[#909399]">场景说明：</span>
+                        <span id="sd-desc" class="text-[#606266]"></span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <div class="text-[15px] font-semibold text-[#303133]">已申请的服务</div>
+                    <span class="text-[13px] text-[#909399]">共 <span id="sd-service-total">0</span> 项</span>
+                </div>
+                <div class="border border-gray-100 rounded-lg overflow-hidden">
+                    <table class="w-full text-sm table-fixed">
+                        <thead>
+                            <tr class="bg-gray-50 text-[#606266] whitespace-nowrap">
+                                <th class="w-[56px] px-4 py-3 text-left font-medium">序号</th>
+                                <th class="px-4 py-3 text-left font-medium">服务名称</th>
+                                <th class="w-[70px] px-4 py-3 text-left font-medium">类型</th>
+                                <th class="w-[112px] px-4 py-3 text-left font-medium">所属部门</th>
+                                <th class="w-[112px] px-4 py-3 text-left font-medium">授权到期</th>
+                                <th class="w-[86px] px-4 py-3 text-left font-medium">状态</th>
+                                <th class="w-[130px] px-4 py-3 text-left font-medium">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sd-service-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 服务续期弹窗 -->
+    <div id="renew-modal" class="hidden fixed inset-0 z-[110]">
+        <div class="absolute inset-0 bg-black/30" onclick="closeRenewModal()"></div>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] max-w-[94vw] bg-white rounded-lg shadow-2xl">
+            <div class="h-14 px-5 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="font-semibold text-base text-[#303133]">服务续期</h3>
+                <button onclick="closeRenewModal()" class="w-8 h-8 flex items-center justify-center rounded-full text-[#909399] hover:bg-gray-100 hover:text-[#606266] transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="px-6 py-5 space-y-4">
+                <div class="flex items-center gap-2 text-sm">
+                    <span class="text-[#909399] shrink-0">服务名称：</span>
+                    <span id="renew-name" class="text-[#303133]"></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <label class="w-[84px] shrink-0 text-right text-sm text-[#606266]">续期时长</label>
+                    <select id="renew-duration" class="flex-1 h-[32px] px-3 border border-gray-200 rounded-md text-sm bg-white outline-none focus:border-[#194AD1]">
+                        <option value="3">3 个月</option>
+                        <option value="6">6 个月</option>
+                        <option value="12">12 个月</option>
+                    </select>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+                <button onclick="closeRenewModal()" class="px-4 py-1.5 border border-gray-200 text-[#606266] rounded-md text-sm hover:bg-gray-50 transition-colors">取消</button>
+                <button onclick="confirmRenew()" class="px-4 py-1.5 bg-[#194AD1] text-white rounded-md text-sm hover:bg-[#143FB2] transition-colors">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sceneServiceMap = {
+            'CJ20260602001': {
+                domain: '民生保障',
+                services: [
+                    { name: '婚姻登记信息查询服务', type: '接口', dept: '市民政局', expire: '2027-03-01', status: '已授权' },
+                    { name: '婚姻状况核验服务', type: '接口', dept: '市民政局', expire: '2026-09-30', status: '已授权' },
+                    { name: '婚姻登记档案文件服务', type: '文件', dept: '市民政局', expire: '2026-06-30', status: '已过期' }
+                ]
+            },
+            'CJ20260521003': {
+                domain: '市场监管',
+                services: [
+                    { name: '企业基本信息查询服务', type: '接口', dept: '市市场监管局', expire: '2027-01-31', status: '已授权' },
+                    { name: '企业信用评级查询服务', type: '接口', dept: '市市场监管局', expire: '2026-11-30', status: '已授权' },
+                    { name: '经营异常名录信息服务', type: '库表', dept: '市市场监管局', expire: '2026-05-31', status: '已过期' }
+                ]
+            },
+            'CJ20260521002': {
+                domain: '社会治理',
+                services: [
+                    { name: '人口基础信息查询服务', type: '接口', dept: '市公安局', expire: '2027-02-28', status: '已授权' },
+                    { name: '户籍信息核验服务', type: '接口', dept: '市公安局', expire: '2026-12-31', status: '已授权' },
+                    { name: '常住人口库表服务', type: '库表', dept: '市公安局', expire: '2026-08-31', status: '已取消' }
+                ]
+            },
+            'CJ20260521001': {
+                domain: '民生保障',
+                services: [
+                    { name: '健康档案查询服务', type: '接口', dept: '市卫健委', expire: '2027-04-30', status: '已授权' },
+                    { name: '电子病历共享服务', type: '库表', dept: '市卫健委', expire: '2026-10-31', status: '已授权' },
+                    { name: '医疗机构查询服务', type: '接口', dept: '市卫健委', expire: '2027-06-30', status: '已授权' }
+                ]
+            },
+            'CJ20260512001': {
+                domain: '民生保障',
+                services: [
+                    { name: '教育机构查询服务', type: '接口', dept: '市教育局', expire: '2027-05-31', status: '已授权' },
+                    { name: '学籍信息查询服务', type: '库表', dept: '市教育局', expire: '2026-12-31', status: '已授权' },
+                    { name: '学历证书核验服务', type: '接口', dept: '市教育局', expire: '2026-06-30', status: '已过期' }
+                ]
+            }
+        };
+
+        const serviceStatusStyle = {
+            '已授权': 'text-green-600 bg-[#f0fdf4]',
+            '已过期': 'text-[#E6A23C] bg-[#FDF6EC]',
+            '已取消': 'text-[#909399] bg-[#f4f4f5]'
+        };
+
+        let currentScene = null;
+        let renewIndex = null;
+
+        function openSceneDetail(anchor) {
+            const card = anchor.closest('.group');
+            if (!card) return;
+            const text = card.textContent.replace(/\s+/g, ' ');
+            const titles = Array.from(card.querySelectorAll('[title]')).map(el => el.getAttribute('title'));
+            const name = titles[0] || '--';
+            const desc = titles.find(item => item !== name) || '--';
+            const id = (text.match(/场景ID：(\w+)/) || [])[1] || '--';
+            const created = (text.match(/创建时间：([\d\-: ]+)/) || [])[1] || '--';
+            const api = (text.match(/接口数：(\d+)/) || [])[1] || '0';
+            const table = (text.match(/库表数：(\d+)/) || [])[1] || '0';
+            const file = (text.match(/文件数：(\d+)/) || [])[1] || '0';
+            const linked = text.includes('已关联');
+            const extra = sceneServiceMap[id] || { domain: '政务服务', services: [] };
+            currentScene = {
+                name, desc, id, created, linked, domain: extra.domain,
+                counts: linked ? `接口 ${api} 个，库表 ${table} 个，文件 ${file} 个` : '接口 0 个，库表 0 个，文件 0 个',
+                services: linked ? extra.services.map(item => ({ ...item })) : []
+            };
+            document.getElementById('sd-name').textContent = currentScene.name;
+            document.getElementById('sd-id').textContent = currentScene.id;
+            document.getElementById('sd-domain').textContent = currentScene.domain;
+            document.getElementById('sd-link').textContent = linked ? '已关联' : '未关联';
+            document.getElementById('sd-count').textContent = currentScene.counts;
+            document.getElementById('sd-created').textContent = currentScene.created;
+            document.getElementById('sd-desc').textContent = currentScene.desc;
+            renderSceneServices();
+            document.getElementById('scene-detail-mask').classList.remove('invisible', 'opacity-0');
+            document.getElementById('scene-detail-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeSceneDetail() {
+            document.getElementById('scene-detail-mask').classList.add('invisible', 'opacity-0');
+            document.getElementById('scene-detail-drawer').classList.add('translate-x-full');
+        }
+
+        function renderSceneServices() {
+            const body = document.getElementById('sd-service-body');
+            if (!currentScene) return;
+            document.getElementById('sd-service-total').textContent = currentScene.services.length;
+            if (!currentScene.services.length) {
+                body.innerHTML = '<tr><td colspan="7" class="py-12 text-center text-[#909399]">暂无已申请的服务</td></tr>';
+                return;
+            }
+            body.innerHTML = currentScene.services.map((item, index) => {
+                const ops = [];
+                if (item.status === '已授权') {
+                    ops.push(`<button onclick="cancelService(${index})" class="text-red-500 hover:text-red-600 mr-3">取消授权</button>`);
+                }
+                if (item.status !== '已取消') {
+                    ops.push(`<button onclick="openRenew(${index})" class="text-[#194AD1] hover:text-[#143FB2]">续期</button>`);
+                }
+                return `
+                    <tr class="border-b border-gray-100 last:border-0">
+                        <td class="px-4 py-3 text-[#606266]">${index + 1}</td>
+                        <td class="px-4 py-3 text-[#303133] truncate" title="${item.name}">${item.name}</td>
+                        <td class="px-4 py-3 text-[#606266]">${item.type}</td>
+                        <td class="px-4 py-3 text-[#606266] truncate" title="${item.dept}">${item.dept}</td>
+                        <td class="px-4 py-3 text-[#606266] whitespace-nowrap">${item.expire}</td>
+                        <td class="px-4 py-3">
+                            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[13px] whitespace-nowrap ${serviceStatusStyle[item.status]}">
+                                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>${item.status}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap">${ops.join('') || '—'}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function cancelService(index) {
+            const service = currentScene && currentScene.services[index];
+            if (!service) return;
+            showConfirm('取消授权后，该场景将无法继续调用此服务，确定取消吗？', () => {
+                service.status = '已取消';
+                renderSceneServices();
+                showAlert('已取消该服务的授权');
+            });
+        }
+
+        function openRenew(index) {
+            const service = currentScene && currentScene.services[index];
+            if (!service) return;
+            renewIndex = index;
+            document.getElementById('renew-name').textContent = service.name;
+            document.getElementById('renew-duration').value = '3';
+            document.getElementById('renew-modal').classList.remove('hidden');
+        }
+
+        function closeRenewModal() {
+            document.getElementById('renew-modal').classList.add('hidden');
+        }
+
+        function confirmRenew() {
+            const service = currentScene && currentScene.services[renewIndex];
+            if (!service) return;
+            const months = Number(document.getElementById('renew-duration').value);
+            const today = new Date();
+            const current = service.expire ? new Date(service.expire) : today;
+            const base = current > today ? current : today;
+            base.setMonth(base.getMonth() + months);
+            const pad = value => String(value).padStart(2, '0');
+            service.expire = `${base.getFullYear()}-${pad(base.getMonth() + 1)}-${pad(base.getDate())}`;
+            service.status = '已授权';
+            closeRenewModal();
+            renderSceneServices();
+            showAlert('续期成功，授权到期时间已更新');
+        }
+    </script>
+
+    <script>
+        function showConfirm(message, onOk) {
+            document.getElementById('confirmMessage').textContent = message;
+            document.getElementById('confirmOkBtn').onclick = function() {
+                closeConfirm();
+                if (onOk) onOk();
+            };
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirm() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function showAlert(message) {
+            document.getElementById('alertMessage').textContent = message;
+            document.getElementById('alertModal').classList.remove('hidden');
+        }
+
+        function closeAlert() {
+            document.getElementById('alertModal').classList.add('hidden');
+        }
+    </script>
+    <!-- 通用页面标注工具栏（自动注入，每页可复用） -->
+
+
+
+<!-- Prototype Annotator runtime -->
+<script>
+window.PROTOTYPE_ANNOTATOR_CONFIG = Object.assign({}, window.PROTOTYPE_ANNOTATOR_CONFIG || {}, { dataUrl: "./prototype-annotator/annotations.json" });
+</script>
+<link rel="stylesheet" href="./prototype-annotator/runtime/prototype-annotator.css">
+<script id="prototype-annotations-data" type="application/json">
+{"_snapshotGeneratedAt": 1787908662188,
+  "version": 1,
+  "pages": [
+    {
+      "pageKey": "P41",
+      "title": "数据服务平台 - 场景管理",
+      "path": "scene_center.html",
+      "route": "/scene_center.html"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "surface-P41-createscenemodal",
+      "type": "modal",
+      "name": "surface-P41-createscenemodal",
+      "pageKey": "P41",
+      "openSelector": "#createSceneModal",
+      "visibility": "on-trigger",
+      "scanSource": "static-inferred",
+      "scanQuality": "static-inferred"
+    },
+    {
+      "id": "surface-P41-confirmmodal",
+      "type": "confirm",
+      "name": "surface-P41-confirmmodal",
+      "pageKey": "P41",
+      "openSelector": "#confirmModal",
+      "visibility": "on-trigger",
+      "scanSource": "static-inferred",
+      "scanQuality": "static-inferred"
+    },
+    {
+      "id": "surface-P41-alertmodal",
+      "type": "modal",
+      "name": "surface-P41-alertmodal",
+      "pageKey": "P41",
+      "openSelector": "#alertModal",
+      "visibility": "on-trigger",
+      "scanSource": "static-inferred",
+      "scanQuality": "static-inferred"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "ANN-P41-002",
+      "pageKey": "P41",
+      "target": {
+        "selector": "#createSceneOverlay",
+        "fallbackText": "",
+        "strategy": "id",
+        "sourceElementId": "P41-E018",
+        "boundsHint": {
+          "text": "",
+          "tag": "div"
+        }
+      },
+      "title": "未命名标注",
+      "contentMarkdown": "### 业务含义\n\n「跳转」用于连接当前页面与下一步业务流程。\n\n### 跳转规则\n\n- 用户完成当前操作后进入目标页面。\n- 跳转时需要带入当前业务对象的标识信息。\n- 返回时应保留用户上一次的筛选或编辑状态。\n\n### 跳转流程\n\n```mermaid\nflowchart LR\n  A[当前页面] --\u003e B[触发跳转]\n  B --\u003e C{校验通过}\n  C --\u003e|是| D[目标页面]\n  C --\u003e|否| E[停留并提示]\n  D --\u003e F[返回时保留上下文]\n```\n\n### 分支情况\n\n- 成功：进入目标页面。\n- 失败：停留当前页面并提示原因。\n- 权限不足：提示无权限或隐藏入口。\n\n### 待确认\n\n- 跳转目标页面是否已明确？\n- 是否需要区分不同角色的跳转路径？\n",
+      "devNotesMarkdown": null,
+      "audienceMode": "product-review",
+      "annotationType": "J",
+      "kind": "flow",
+      "topics": [
+        "interaction",
+        "flow"
+      ],
+      "dimension": "Flow and navigation",
+      "priority": "medium",
+      "visible": true,
+      "source": {
+        "type": "prototype",
+        "ref": "page-map:P41-E018"
+      },
+      "evidence": [
+        "selector：#createSceneOverlay"
+      ],
+      "nextActions": [
+        "触发 `该元素` 后需要确认目标页面、返回路径或二级承载面。"
+      ],
+      "dependencies": [],
+      "risks": [],
+      "openQuestions": [
+        "该说明基于原型结构推断，需确认 PRD、上游页面级需求说明文档或人工评审中的最终规则。"
+      ],
+      "candidateId": "CAND-P41-017",
+      "selectorQuality": {
+        "level": "stable",
+        "issues": []
+      },
+      "createdBy": "ai",
+      "review": {
+        "required": true,
+        "status": "pending",
+        "reason": "product-copy-draft"
+      },
+      "updatedAt": "2026-08-13T07:42:57Z",
+      "order": 2
+    }
+  ],
+  "project": {
+    "id": "prototype",
+    "name": "数据服务平台 - 门户首页",
+    "source": "inline"
+  },
+  "productProfile": {
+    "productName": "数据服务平台 20 yiyun",
+    "productType": "ai_enterprise_app",
+    "productForms": [
+      "B端应用",
+      "AI产品",
+      "数据产品",
+      "SaaS产品",
+      "内容/工具产品"
+    ],
+    "primaryUsers": [
+      "业务用户"
+    ],
+    "annotationMode": "standard",
+    "enabledAnnotationTypes": [
+      "P",
+      "E",
+      "C",
+      "A",
+      "J",
+      "S",
+      "R",
+      "PERM",
+      "DATA",
+      "AI",
+      "PROMPT",
+      "CTX",
+      "HITL",
+      "FALLBACK",
+      "METRIC",
+      "SOURCE",
+      "FILTER",
+      "REFRESH",
+      "DRILL",
+      "ROLE",
+      "PLAN",
+      "TENANT",
+      "CONTENT",
+      "PUBLISH",
+      "MOD",
+      "REC",
+      "TRACK"
+    ],
+    "inferred": true
+  },
+  "audienceMode": "product-review",
+  "productContext": {
+    "productName": "数据服务平台 20 yiyun",
+    "productType": "ai_enterprise_app",
+    "productForms": [
+      "B端应用",
+      "AI产品"
+    ],
+    "primaryUsers": [
+      "业务用户"
+    ],
+    "enabledAnnotationTypes": [
+      "P",
+      "E",
+      "C",
+      "A",
+      "J",
+      "S",
+      "R",
+      "PERM",
+      "DATA",
+      "AI",
+      "PROMPT",
+      "CTX",
+      "HITL",
+      "FALLBACK"
+    ],
+    "roles": [],
+    "coreObjects": [],
+    "coreFlows": [],
+    "pages": [
+      {
+        "pageKey": "P01",
+        "pageName": "_app_test",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「_app_test」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P02",
+        "pageName": "_flow_test",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「_flow_test」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P03",
+        "pageName": "添加弹窗组件 - 占位",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「添加弹窗组件 - 占位」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P04",
+        "pageName": "数据服务平台 - 工作台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 工作台」相关的业务操作。",
+        "primaryTasks": [
+          "5 目录发布审核",
+          "2 需求审核"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P05",
+        "pageName": "数据服务平台 - 告警消息",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 告警消息」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择",
+          "10 条/页",
+          "序号 任务名称 告警底座 消息内容 告警时间 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P06",
+        "pageName": "数据服务平台 - 已申请数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已申请数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 接口 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 资源所属方 资源申请…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P07",
+        "pageName": "数据服务平台 - 已授权数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已授权数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 接口 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 资源所属方 资源申请…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P08",
+        "pageName": "数据服务平台 - 能力封装申请",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 能力封装申请」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 \\u6761/\\u9875",
+          "序号 模型名称 任务名称 关联接口名称 状态 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P09",
+        "pageName": "数据服务平台 - 目录编制",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录编制」相关的业务操作。",
+        "primaryTasks": [
+          "以概况政务数据资源目录内容的标题和“信息”字样…",
+          "请选择 经济建设 教育科技 社会保障 医疗卫生…",
+          "请选择 人口基础信息 法人基础信息 空间地理基…",
+          "has-license",
+          "请选择 政务服务 市场监管 公共安全 城市治理…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P10",
+        "pageName": "数据服务平台 - 目录审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 人民出版社有限公司 xx市民政局 xx…",
+          "序号 数据资源目录代码 数据资源名称 数据资源…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P11",
+        "pageName": "数据服务平台 - 目录编制",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 目录编制」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 无条件共享 有条件共享 不予共享",
+          "10条/页 20条/页 50条/页 100条/页",
+          "序号 数据资源目录代码 数据资源目录名称 共享…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P12",
+        "pageName": "数据服务平台 - 数据模型",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据模型」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 数据模型名称 数据模型描述 数据资源提供…",
+          "连接状态"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P13",
+        "pageName": "数据服务平台 - 场景配置",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景配置」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 场景名称 数据目录数 状态 更新时间 操作",
+          "选择 目录名称 服务类型 所属单位"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P14",
+        "pageName": "数据服务平台 - 数据篮",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据篮」相关的业务操作。",
+        "primaryTasks": [
+          "需求级别 需求目录 需求服务 服务类型 数据提…",
+          "序号 附件名称 附件类型 上传人 所属数据 说…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P15",
+        "pageName": "数据服务平台 - 已申请数据",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 已申请数据」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P16",
+        "pageName": "数据服务平台 - 数据申请审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据申请审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 资源名称 资源类型 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P17",
+        "pageName": "数据服务平台 - 资源续期工单",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源续期工单」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 目录名称 服务名称 服务类型 数据申请方…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P18",
+        "pageName": "数据服务平台 - 资源续期审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源续期审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "全部 API 库表",
+          "10 条/页",
+          "序号 目录名称 服务名称 数据申请方 数据所属…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P19",
+        "pageName": "数据服务平台 - 需求受理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 需求受理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 需求场景 需求类型 需求目录 需求服务 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P20",
+        "pageName": "数据服务平台 - 帮助中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 帮助中心」相关的业务操作。",
+        "primaryTasks": [
+          "查看解答\u003e\u003e",
+          "请输入",
+          "10 条/页"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P21",
+        "pageName": "数据服务平台 - 门户首页",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 门户首页」相关的业务操作。",
+        "primaryTasks": [
+          "01 2026-08 数据服务平台 3.0 版…",
+          "28 2026-07 智能问答助手升级：支持自…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P22",
+        "pageName": "数据服务平台 - 监控看板",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 监控看板」相关的业务操作。",
+        "primaryTasks": [
+          "今日 本周 本月 本季度"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P23",
+        "pageName": "数据服务平台 - 供给服务监控",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 供给服务监控」相关的业务操作。",
+        "primaryTasks": [
+          "请输入服务名称",
+          "请选择 市民政局 市公安局 市市场监管局 市卫…",
+          "序号 服务名称 所属部门 更新时间 操作 1 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P24",
+        "pageName": "数据服务平台 - 我的消息",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 我的消息」相关的业务操作。",
+        "primaryTasks": [
+          "10 条/页",
+          "序号 消息 审批结果 发送时间 操作 1 【进…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P25",
+        "pageName": "数据服务平台 - 异议受理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 异议受理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 资源申请 其他",
+          "10条/页 20条/页 50条/页",
+          "异议标题 异议对象 服务名称 异议提出单位 创…",
+          "异议标题 异议对象 服务名称 异议提出单位 受…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P26",
+        "pageName": "数据服务平台 - 在线开发",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 在线开发」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P27",
+        "pageName": "数据服务平台 - 应用中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 应用中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索应用名称..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P28",
+        "pageName": "应用详情 - 数据服务平台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「应用详情 - 数据服务平台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P29",
+        "pageName": "数据服务平台 - 数据中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据中心」相关的业务操作。",
+        "primaryTasks": [
+          "请输入关键词搜索数据目录...",
+          "税务登记信息 有条件共享 有条件开放 提供机构…",
+          "电子证照信息 无条件共享 无条件开放 提供机构…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P30",
+        "pageName": "数据服务平台 - 数据详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据详情」相关的业务操作。",
+        "primaryTasks": [
+          "字段名称 字段描述 类型 是否必填 enter…",
+          "字段名称 字段描述 字段类型 字段长度 是否主…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P31",
+        "pageName": "数据服务平台 - 材料中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 材料中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索材料名称...",
+          "最新发布 下载量 名称"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P32",
+        "pageName": "数据服务平台 - 场景中心",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景中心」相关的业务操作。",
+        "primaryTasks": [
+          "搜索场景名称...",
+          "政务服务 婚姻登记查询 提供婚姻登记信息查询服…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P33",
+        "pageName": "数据服务平台 - 场景详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景详情」相关的业务操作。",
+        "primaryTasks": [
+          "搜索数据资源..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P34",
+        "pageName": "数据服务平台 - 工作动态",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 工作动态」相关的业务操作。",
+        "primaryTasks": [
+          "搜索动态标题..."
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P35",
+        "pageName": "数据服务平台 - 配额申请工单",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 配额申请工单」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 条/页 20 条/页 50 条/页",
+          "序号 部门名称 申请时间 状态 操作 1 数据…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P36",
+        "pageName": "数据服务平台 - 配额分配审核",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 配额分配审核」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "10 条/页",
+          "序号 部门名称 申请时间 操作 1 数据要素事…",
+          "序号 部门名称 审核结果 已分配 已驳回 确定…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P37",
+        "pageName": "数据服务平台 - 数据超市",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 数据超市」相关的业务操作。",
+        "primaryTasks": [
+          "搜索",
+          "请输入关键词"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P38",
+        "pageName": "数据服务平台 - 资源详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源详情」相关的业务操作。",
+        "primaryTasks": [
+          "序号 字段名称 字段类型 字段描述 1 id …",
+          "id ip type create_by up…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P39",
+        "pageName": "数据服务平台 - 资源详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 资源详情」相关的业务操作。",
+        "primaryTasks": [
+          "序号 名称 描述 1 creditCode 统…",
+          "错误代码"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P40",
+        "pageName": "数据服务平台 - 新增场景",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 新增场景」相关的业务操作。",
+        "primaryTasks": [
+          "请输入场景名称",
+          "请输入图标名称，如 fa-building",
+          "请选择所属领域 一码一表 智慧治理 民生保障 …",
+          "目录名称 / 所属部门",
+          "选择框 目录名称 服务类型 所属单位 发布时间…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P41",
+        "pageName": "数据服务平台 - 场景管理",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 场景管理」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 已关联 未关联",
+          "10 条/页"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P42",
+        "pageName": "数据服务平台 - 服务交付",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务交付」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "序号 服务名称 接口来源 数据资源目录名称 数…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P43",
+        "pageName": "数据服务平台 - 服务交付",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务交付」相关的业务操作。",
+        "primaryTasks": [
+          "service-type",
+          "请输入",
+          "行政复议主表信息接口服务",
+          "api-type",
+          "return-type"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P44",
+        "pageName": "数据服务平台 - 服务注册",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务注册」相关的业务操作。",
+        "primaryTasks": [
+          "请输入",
+          "请选择 接口 库表 文件",
+          "序号 服务名称 服务类型 数据资源目录名称 业…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P45",
+        "pageName": "数据服务平台 - 服务注册新增",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 服务注册新增」相关的业务操作。",
+        "primaryTasks": [
+          "请输入目录名称",
+          "请输入",
+          "service-type",
+          "api-source",
+          "请选择"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P46",
+        "pageName": "智能问答助手 - 数据服务平台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「智能问答助手 - 数据服务平台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P47",
+        "pageName": "数据服务平台 - SQL开发",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - SQL开发」相关的业务操作。",
+        "primaryTasks": [
+          "运行SQL",
+          "enterprise_name credit_…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P48",
+        "pageName": "数据服务平台 - 运营看板",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 运营看板」相关的业务操作。",
+        "primaryTasks": [
+          "本月 上月 本季度 本年度",
+          "全部 市直部门 区县",
+          "部门名称 目录总数 已挂接目录数 挂接率 无条…",
+          "部门/地市名称 资源总数 库表资源数 文件资源…",
+          "部门/地市名称 资源被申请次数 被申请资源数 …"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P49",
+        "pageName": "数据服务平台 - 任务详情",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 任务详情」相关的业务操作。",
+        "primaryTasks": [
+          "目录名称 服务名称 服务类型 授权开始时间 授…",
+          "资源名称 资源类型 更新时间 操作 企业标签接…",
+          "姓名 账号 电话 单位名称 张三 zhangs…"
+        ],
+        "mainUser": ""
+      },
+      {
+        "pageKey": "P50",
+        "pageName": "数据服务平台 - 开发工作台",
+        "purpose": "帮助用户在 数据服务平台 20 yiyun 中完成与「数据服务平台 - 开发工作台」相关的业务操作。",
+        "primaryTasks": [],
+        "mainUser": ""
+      }
+    ],
+    "generatedAt": "2026-08-13T07:42:38Z",
+    "sources": []
+  },
+  "_draftCreatedAt": 1786956443383
+}
+</script>
+<script src="./prototype-annotator/runtime/markdown-renderer.js"></script>
+<script src="./prototype-annotator/runtime/mermaid-loader.js"></script>
+<script src="./prototype-annotator/annotations-data.js"></script>
+<script src="./prototype-annotator/runtime/prototype-annotator.js?v=20260901c"></script>
+<!-- /Prototype Annotator runtime -->
+</body>
+</html>

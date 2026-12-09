@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产平台 - 新增资产登记</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#194AD1] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据资产平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href='my_messages.html'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#194AD1] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- 左侧导航 -->
+        <aside class="w-[190px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+            <div id="developer-side-nav" class="py-4"></div>
+        </aside>
+
+        <script src="./developer_nav.js?v=20260831f"></script>
+
+        <!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden relative">
+            <div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+
+            <div class="h-[38px] px-6 bg-white border-b border-gray-100 flex items-center shrink-0">
+                <a href="asset_management.html?nav=asset-registration" class="text-[#194AD1] hover:opacity-80 transition-colors flex items-center gap-1 font-medium text-[15px]">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> 返回列表
+                </a>
+            </div>
+
+            <form id="registration-form" class="flex min-h-0 flex-1 flex-col" novalidate>
+                <div class="flex-1 overflow-y-auto p-3 space-y-3">
+                    <section class="asset-card" id="directory-section">
+                        <h1 id="registration-title">新增资产登记</h1>
+                        <div class="px-6 py-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h2 class="font-semibold"><span class="asset-required">*</span> 选择目录</h2>
+                                    <p id="selected-directory" class="mt-1 text-[#606266]">请选择一条已发布目录</p>
+                                </div>
+                                <button id="open-directory" type="button" class="asset-button asset-outline">选择目录</button>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="asset-card"><h2>基本信息</h2><div class="asset-grid">
+                        <label><span class="asset-required">*</span> 资产名称<input name="name" class="asset-field" required maxlength="100" type="text"></label>
+                        <label>资产编号<input name="code" class="asset-field" readonly placeholder="审核通过后自动生成" type="text"></label>
+                        <label><span class="asset-required">*</span> 资产分类<input name="category" class="asset-field" required placeholder="请输入资产分类名称" type="text"></label>
+                        <label><span class="asset-required">*</span> 分类代码<input name="categoryCode" class="asset-field" required placeholder="请输入对应分类代码" type="text"></label>
+                        <label><span class="asset-required">*</span> 数据形式<select name="type" class="asset-field" required><option value="">请选择</option><option>数据集</option><option>数据报表</option><option>数据接口</option><option>数据产品</option><option>其他</option></select></label>
+                        <label>取得日期<input name="acquiredOn" class="asset-field" type="date"></label>
+                        <label class="asset-wide">资产简介<textarea name="description" class="asset-field" rows="2"></textarea></label>
+                        <label class="asset-wide"><span class="asset-required">*</span> 资产范围<textarea name="scope" class="asset-field" required placeholder="说明本次纳入管理的数据范围" rows="2"></textarea></label>
+                        <label><span class="asset-required">*</span> 数据来源<input name="source" class="asset-field" required placeholder="填写来源单位、系统或取得方式" type="text"></label>
+                        <label>更新频率<input name="frequency" class="asset-field" type="text"></label>
+                        <label>数据规模<input name="size" class="asset-field" placeholder="例如 2 张表、12,000 条记录" type="text"></label>
+                        <label>统计日期<input name="sizeOn" class="asset-field" type="date"></label>
+                        <label>覆盖地域<input name="region" class="asset-field" type="text"></label></div></section>
+                    <section class="asset-card"><h2>权属与确认依据</h2><div class="asset-grid"><fieldset class="asset-wide"><legend><span class="asset-required">*</span> 权属类型</legend><div class="asset-options">
+        <label><input type="checkbox" name="rights" value="持有权"> 持有权</label>
+        <label><input type="checkbox" name="rights" value="使用权"> 使用权</label>
+        <label><input type="checkbox" name="rights" value="经营权"> 经营权</label>
+    </div></fieldset>
+                        <label class="asset-wide"><span class="asset-required">*</span> 权属依据<textarea name="responsibility" class="asset-field" required placeholder="说明取得、持有、使用或经营的依据" rows="2"></textarea></label>
+                        <label>是否已办理权属登记<select name="titleRegistered" class="asset-field"><option value="">请选择</option><option>是</option><option>否</option></select></label><div id="title-evidence" class="asset-grid asset-wide" hidden>
+                        <label>权属登记凭证或编号<input name="titleEvidence" class="asset-field" type="text"></label></div>
+                        <label class="asset-wide"><span class="asset-required">*</span> 用途及预期价值<textarea name="purpose" class="asset-field" required placeholder="说明服务场景或预期经济利益" rows="2"></textarea></label>
+                        <label class="asset-wide"><span class="asset-required">*</span> 资产确认依据<textarea name="confirmationBasis" class="asset-field" required placeholder="说明合同、生产记录、授权协议等证明材料" rows="2"></textarea></label><div class="asset-wide">
+                        <label>证明材料<input class="asset-field" id="asset-files" type="file" multiple></label>
+    <ul id="asset-attachments" class="mt-2 space-y-1 text-sm"></ul></div></div></section>
+                    <section class="asset-card"><h2>使用与管理</h2><div class="asset-grid">
+                        <label><span class="asset-required">*</span> 管理部门<input name="department" class="asset-field" required type="text"></label>
+                        <label><span class="asset-required">*</span> 管理人<input name="owner" class="asset-field" required type="text"></label>
+                        <label>使用单位<input name="usingOrganization" class="asset-field" type="text"></label>
+                        <label>使用责任主体<input name="useOwner" class="asset-field" type="text"></label>
+                        <label class="asset-wide">使用情况<textarea name="usage" class="asset-field" rows="2"></textarea></label></div></section>
+                    <section class="asset-card"><h2>财务信息</h2><div class="asset-grid">
+                        <label>财务入账状态<select name="accountingStatus" class="asset-field"><option value="">请选择</option><option>未入账</option><option>已入账</option></select></label><div id="financial-fields" class="asset-grid asset-wide" hidden>
+                        <label>会计科目<input name="accountingSubject" class="asset-field" type="text"></label>
+                        <label>资产原值（元）<input name="originalValue" class="asset-field" min="0" step="0.01" type="number"></label>
+                        <label>经费来源<input name="funding" class="asset-field" type="text"></label>
+                        <label>记账日期<input name="postingDate" class="asset-field" type="date"></label>
+                        <label>记账凭证号<input name="voucher" class="asset-field" type="text"></label>
+                        <label>财务负责人<input name="financeOwner" class="asset-field" type="text"></label>
+                        <label>摊销状态<select name="amortizationStatus" class="asset-field"><option value="">请选择</option><option>未摊销</option><option>摊销中</option><option>已摊销完毕</option><option>不适用</option></select></label>
+                        <label>摊销方法<input name="amortizationMethod" class="asset-field" type="text"></label>
+                        <label>摊销年限（月）<input name="amortizationMonths" class="asset-field" min="0" step="1" type="number"></label>
+                        <label>累计摊销（元）<input name="accumulatedAmortization" class="asset-field" min="0" step="0.01" type="number"></label>
+                        <label>资产净值（元）<input name="netValue" class="asset-field" min="0" step="0.01" type="number"></label></div></div></section>
+                    <section class="asset-card"><h2>授权信息</h2><div class="asset-grid">
+                        <label>是否被授权运营<select name="hasAuthorization" class="asset-field"><option value="">请选择</option><option>否</option><option>是</option></select></label>
+                        <label>是否已对外授权<select name="hasOutboundAuthorization" class="asset-field"><option value="">请选择</option><option>否</option><option>是</option></select></label><div id="authorization-fields" class="asset-grid asset-wide" hidden>
+                        <label><span class="asset-required">*</span> 授权运营主体<input name="authorizationParty" class="asset-field" required type="text"></label>
+                        <label><span class="asset-required">*</span> 授权起始日期<input name="authorizationStart" class="asset-field" required type="date"></label>
+                        <label><span class="asset-required">*</span> 授权终止日期<input name="authorizationEnd" class="asset-field" required type="date"></label>
+                        <label class="asset-wide">授权依据<textarea name="authorizationBasis" class="asset-field" rows="2"></textarea></label></div><div id="outbound-fields" class="asset-grid asset-wide" hidden>
+                        <label><span class="asset-required">*</span> 被授权方<input name="outboundParty" class="asset-field" required type="text"></label>
+                        <label><span class="asset-required">*</span> 授予权利<input name="outboundRights" class="asset-field" required type="text"></label>
+                        <label class="asset-wide"><span class="asset-required">*</span> 授权范围<textarea name="outboundScope" class="asset-field" required rows="2"></textarea></label>
+                        <label><span class="asset-required">*</span> 对外授权起始日期<input name="outboundStart" class="asset-field" required type="date"></label>
+                        <label><span class="asset-required">*</span> 对外授权终止日期<input name="outboundEnd" class="asset-field" required type="date"></label></div></div></section>
+                </div>
+                <div class="bg-white border-t border-gray-100 px-6 py-3 flex flex-wrap items-center justify-end gap-3 shrink-0">
+                    <p id="registration-error" role="alert" class="mr-auto text-sm text-red-600" hidden></p>
+                    <a class="asset-button" href="asset_management.html?nav=asset-registration">取消</a>
+                    <button type="submit" name="saveAction" value="草稿" class="asset-button asset-outline">保存草稿</button>
+                    <button type="submit" name="saveAction" value="待审核" class="asset-button asset-primary">提交审核</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <dialog id="directory-dialog" aria-labelledby="directory-title" class="asset-dialog rounded-lg bg-white text-[#303133] shadow-xl">
+        <div class="flex justify-between items-center px-6 py-4 border-b border-gray-100">
+            <h2 id="directory-title" class="text-base font-bold">选择已发布目录</h2>
+            <button id="directory-close" type="button" aria-label="关闭" class="h-7 w-7 rounded text-[#909399] hover:bg-gray-100"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div class="px-6 py-4">
+            <input id="directory-search" type="search" class="asset-field" aria-label="搜索目录" placeholder="按目录名称、代码或所属部门搜索">
+        </div>
+        <div class="max-h-[45vh] overflow-auto px-6 pb-4">
+            <table class="w-full text-sm text-left" aria-label="已发布目录列表">
+                <thead class="bg-gray-50 text-[#606266] sticky top-0">
+                    <tr><th class="p-3">目录代码</th><th class="p-3">目录名称</th><th class="p-3">所属部门</th><th class="p-3 w-[72px]">操作</th></tr>
+                </thead>
+                <tbody id="directory-results"></tbody>
+            </table>
+        </div>
+        <div id="directory-pager" class="flex items-center justify-between px-6 pb-2 text-sm text-[#606266]"></div>
+        <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
+            <button type="button" id="directory-cancel" class="asset-button">取消</button>
+            <button type="button" id="directory-confirm" class="asset-button asset-primary" disabled>确定</button>
+        </div>
+    </dialog>
+
+    <style>
+        [hidden] { display: none !important; }
+        .asset-card { border: 1px solid #f1f2f4; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px #0000000a; }
+        .asset-card > h1, .asset-card > h2 { padding: 14px 0; margin: 0 24px; border-bottom: 1px solid #f1f2f4; font-size: 16px; font-weight: 700; color: #303133; }
+        .asset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; padding: 18px 24px; color: #606266; }
+        .asset-grid .asset-grid { padding: 0; }
+        .asset-wide { grid-column: 1 / -1; }
+        .asset-field { display: block; width: 100%; margin-top: 6px; padding: 6px 10px; border: 1px solid #e5e7eb; border-radius: 6px; background: #fff; color: #303133; }
+        .asset-field[readonly] { background: #f9fafb; }
+        .asset-field:focus { outline: 1px solid #194ad1; border-color: #194ad1; }
+        .asset-field[aria-invalid="true"] { border-color: #dc2626; }
+        .asset-required { color: #ef4444; }
+        .asset-options { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 8px; }
+        .asset-options input, #directory-results input { accent-color: #194ad1; }
+        .asset-button { display: inline-flex; align-items: center; padding: 6px 15px; border: 1px solid #e5e7eb; border-radius: 6px; color: #606266; white-space: nowrap; }
+        .asset-button:hover { background: #f9fafb; }
+        .asset-outline { border-color: #194ad1; color: #194ad1; }
+        .asset-primary { border-color: #194ad1; background: #194ad1; color: #fff; }
+        .asset-primary:hover { background: #143fb2; }
+        .asset-button:disabled { background: #e5e7eb; color: #767a83; border-color: #e5e7eb; cursor: not-allowed; }
+        .asset-dialog { width: min(860px, 94vw); max-height: 90vh; margin: auto; padding: 0; }
+        .asset-dialog::backdrop { background: rgba(17, 24, 39, .42); }
+        @media (max-width: 760px) { .asset-grid { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+    <script src="./inventory_store.js"></script>
+    <script src="./published_catalog.js"></script>
+    <script src="./asset_store.js"></script>
+    <script src="./asset_register.js"></script>
+</body>
+</html>
