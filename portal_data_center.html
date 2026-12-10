@@ -17,6 +17,7 @@
     </style>
     <link rel="stylesheet" href="portal_data_center.css">
     <script src="portal_common.js"></script>
+    <link rel="stylesheet" href="portal_search.css">
 </head>
 <body class="catalog-page text-[14px] text-gray-700">
     <script>PortalCommon.renderHeader('data_center');</script>
@@ -26,26 +27,20 @@
             <div class="catalog-wrap">
                 <h1>资源中心</h1>
                 <div class="catalog-hero-actions">
-                    <div class="catalog-search">
-                        <!-- 关键词搜索 -->
-                        <div class="flex-1 relative">
-                            <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-[#909399]"></i>
-                            <input type="text" id="smart-search-input" placeholder="请输入关键词搜索数据目录..." oninput="smartSearch(this.value)" class="search-input w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none transition-all">
-                            <!-- 语义检索悬浮结果面板 -->
-                            <div id="smart-search-panel" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-xl shadow-2xl border border-gray-200 z-50 overflow-hidden">
-                                <div class="max-h-[360px] overflow-y-auto" id="smart-search-results"></div>
-                                <div class="px-4 py-3 border-t border-gray-100 bg-gray-50 text-xs text-[#909399] flex items-center gap-1.5">
-                                    <i class="fa-solid fa-wand-magic-sparkles text-[#194AD1]"></i>基于语义检索，实时匹配数据目录
-                                </div>
+                    <form id="resource-search-form" class="portal-search" role="search">
+                        <label class="portal-search-field">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" id="smart-search-input" placeholder="输入资源名称、关键词或提供部门" aria-label="搜索资源" oninput="smartSearch(this.value)">
+                        </label>
+                        <button type="submit" class="portal-search-button portal-search-submit">搜索</button>
+                        <button type="reset" class="portal-search-button portal-search-reset"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>重置</button>
+                        <div id="smart-search-panel" class="portal-search-results hidden bg-white rounded-xl shadow-2xl border border-gray-200 z-50 overflow-hidden">
+                            <div class="max-h-[360px] overflow-y-auto" id="smart-search-results"></div>
+                            <div class="px-4 py-3 border-t border-gray-100 bg-gray-50 text-xs text-[#909399] flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles text-[#194AD1]"></i>基于语义检索，实时匹配数据目录
                             </div>
                         </div>
-                        <button class="px-6 py-2.5 bg-[#194AD1] text-white rounded-lg hover:bg-[#143FB2] transition-colors text-sm font-medium flex items-center">
-                            <i class="fa-solid fa-search mr-2"></i>搜索
-                        </button>
-                        <button class="px-4 py-2.5 border border-gray-200 text-[#606266] rounded-lg hover:bg-gray-50 transition-colors text-sm flex items-center">
-                            <i class="fa-solid fa-rotate-right mr-2"></i>重置
-                        </button>
-                    </div>
+                    </form>
 
                 </div>
             </div>
@@ -682,7 +677,7 @@
             if (matched.length === 0) {
                 results.innerHTML = `<div class="px-4 py-10 text-center text-[#909399] text-sm">
                     <i class="fa-solid fa-circle-question text-2xl mb-2 block opacity-30"></i>
-                    未找到与「${q}」相关的数据目录
+                    未找到相关的数据目录
                 </div>`;
                 panel.classList.remove('hidden');
                 return;
@@ -705,14 +700,22 @@
             panel.classList.remove('hidden');
         }
 
-        // 点击空白处关闭搜索结果面板
-        document.addEventListener('click', function(e) {
-            const panel = document.getElementById('smart-search-panel');
-            const input = document.getElementById('smart-search-input');
-            if (panel && !e.target.closest('#smart-search-panel') && e.target !== input && e.target.closest('main') && !e.target.closest('.left-nav-btn')) {
-                panel.classList.add('hidden');
-            }
+        const resourceSearch = document.getElementById('resource-search-form');
+        const resourceKeyword = document.getElementById('smart-search-input');
+        const searchPanel = document.getElementById('smart-search-panel');
+        resourceSearch.addEventListener('submit', event => {
+            event.preventDefault();
+            smartSearch(resourceKeyword.value);
         });
+        resourceSearch.addEventListener('reset', () => smartSearch(''));
+        document.addEventListener('click', event => {
+            if (!resourceSearch.contains(event.target)) searchPanel.classList.add('hidden');
+        });
+        resourceSearch.addEventListener('keydown', event => {
+            if (event.key === 'Escape') searchPanel.classList.add('hidden');
+        });
+        resourceKeyword.value = new URLSearchParams(location.search).get('q') || '';
+        smartSearch(resourceKeyword.value);
 
         // 左侧分类 Tab 切换功能
         document.querySelectorAll('.left-nav-tab').forEach(btn => {

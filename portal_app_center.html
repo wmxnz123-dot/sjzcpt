@@ -119,29 +119,41 @@
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
     </style>
+    <link rel="stylesheet" href="portal_data_center.css">
+    <link rel="stylesheet" href="portal_search.css">
 </head>
-<body class="bg-[#f5f7fa] text-[14px] text-gray-700">
+<body class="catalog-page text-[14px] text-gray-700">
     <script>PortalCommon.renderHeader('app_center');</script>
 
     <main class="pt-16">
+        <section class="catalog-hero" style="background-image:url('images/banner_yyzx.png');">
+            <div class="catalog-wrap">
+                <h1>应用中心</h1>
+                <div class="catalog-hero-actions">
+                    <form id="app-search-form" class="portal-search" role="search">
+                        <label class="portal-search-field">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" id="search-input" placeholder="输入应用名称或关键词" aria-label="搜索应用和案例">
+                        </label>
+                        <button type="submit" class="portal-search-button portal-search-submit">搜索</button>
+                        <button type="reset" class="portal-search-button portal-search-reset"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>重置</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
         <div class="bg-white border-b border-gray-200 sticky top-16 z-40">
             <div class="max-w-[1440px] mx-auto px-6 py-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <h1 class="text-xl font-bold text-[#303133] mr-4">应用中心</h1>
                         <div class="flex items-center bg-gray-100/80 backdrop-blur rounded-xl p-1 shadow-sm">
-                            <button class="tab-btn tab-active px-5 py-2 rounded-lg text-sm font-medium transition-all" onclick="switchTab('hot')">
+                            <button class="tab-btn tab-active px-5 py-2 rounded-lg text-sm font-medium transition-all" onclick="switchTab('hot', this)">
                                 <i class="fa-solid fa-fire mr-2"></i>热门应用
                             </button>
-                            <button class="tab-btn tab-inactive px-5 py-2 rounded-lg text-sm font-medium transition-all" onclick="switchTab('case')">
+                            <button class="tab-btn tab-inactive px-5 py-2 rounded-lg text-sm font-medium transition-all" onclick="switchTab('case', this)">
                                 <i class="fa-solid fa-lightbulb mr-2"></i>创新案例
                             </button>
                         </div>
-                    </div>
-                    <div class="relative w-[320px]">
-                        <input type="text" id="search-input" placeholder="搜索应用名称..." 
-                            class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#194AD1] focus:ring-2 focus:ring-[#194AD1]/20 transition-all">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
                     </div>
                 </div>
             </div>
@@ -157,6 +169,7 @@
                 </button>
             </div>
 
+            <p id="app-search-empty" class="rounded-lg bg-white py-12 text-center text-[#606266]" hidden>没有找到匹配的内容，请尝试更换关键词。</p>
             <div class="space-y-4" id="hot-apps">
                     <!-- 热门应用 1 -->
                     <div class="hot-app-card app-card" onclick="event.target.tagName !== 'BUTTON' && event.target.tagName !== 'A' && openAppDetail('smart-approval')">
@@ -470,28 +483,56 @@
             dir.className = appSortAsc ? 'fa-solid fa-arrow-up-short-wide text-[#194AD1]' : 'fa-solid fa-arrow-down-short-wide text-[#194AD1]';
         }
 
-        function switchTab(tab) {
+        let currentAppTab = 'hot';
+        let appKeyword = '';
+        const appSearch = document.getElementById('app-search-form');
+        const appInput = document.getElementById('search-input');
+
+        function applyAppSearch() {
+            const cards = document.querySelectorAll('#' + currentAppTab + '-apps .app-card');
+            let count = 0;
+            for (const card of cards) {
+                const text = (card.textContent || '').toLowerCase();
+                const visible = !appKeyword || appKeyword.split(/\s+/).every(word => text.includes(word));
+                card.style.display = visible ? '' : 'none';
+                if (visible) count += 1;
+            }
+            document.getElementById('app-count').textContent = count;
+            document.getElementById('app-search-empty').hidden = count !== 0;
+        }
+
+        appSearch.addEventListener('submit', event => {
+            event.preventDefault();
+            appKeyword = appInput.value.trim().toLowerCase();
+            applyAppSearch();
+        });
+        appSearch.addEventListener('reset', () => {
+            appKeyword = '';
+            applyAppSearch();
+        });
+        applyAppSearch();
+
+        function switchTab(tab, current) {
+            currentAppTab = tab;
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.remove('tab-active');
                 btn.classList.add('tab-inactive');
             });
-            const current = event.currentTarget;
             current.classList.remove('tab-inactive');
             current.classList.add('tab-active');
             
             if (tab === 'hot') {
                 document.getElementById('hot-apps').classList.remove('hidden');
                 document.getElementById('case-apps').classList.add('hidden');
-                document.getElementById('app-count').textContent = '5';
                 document.getElementById('app-count-label').textContent = '个应用';
                 document.getElementById('app-sort-label').textContent = '发布时间';
             } else {
                 document.getElementById('hot-apps').classList.add('hidden');
                 document.getElementById('case-apps').classList.remove('hidden');
-                document.getElementById('app-count').textContent = '5';
                 document.getElementById('app-count-label').textContent = '个案例';
                 document.getElementById('app-sort-label').textContent = '更新时间';
             }
+            applyAppSearch();
         }
 
         function openAppDetail(appId) {

@@ -20,6 +20,7 @@
         .news-item { transition: all 0.3s ease; border: 1px solid #ebeef5; }
         .news-item:hover { border-color: #194AD1; }
     </style>
+    <link rel="stylesheet" href="portal_search.css">
 </head>
 <body class="portal-home text-[14px] text-gray-700">
     <script>PortalCommon.renderHeader('home');</script>
@@ -33,6 +34,14 @@
                 <p class="text-lg text-white/80 mb-8 leading-relaxed">
                     一站式数据服务平台，汇聚海量数据资源，提供高效数据处理能力，助力企业数字化转型与创新发展。
                 </p>
+                <form class="portal-search" action="portal_data_center.html" method="get" role="search">
+                    <label class="portal-search-field">
+                        <span class="sr-only">搜索资源</span>
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input name="q" type="search" placeholder="输入资源名称、关键词或提供部门" aria-label="搜索资源">
+                    </label>
+                    <button type="submit" class="portal-search-button portal-search-submit">搜索资源</button>
+                </form>
                 <ul class="space-y-3 text-white/80">
                     <li class="flex items-start gap-3">
                         <i class="fa-solid fa-check-circle text-[#60A5FA] mt-1"></i>
@@ -54,105 +63,31 @@
             </div>
         </section>
 
-        <section class="home-metrics home-wrap">
+        <section class="home-metrics">
             <div class="home-metrics-panel">
                 <div class="home-metrics-heading">
-                    <h3 class="text-white font-semibold text-lg">数据资源总览</h3>
-                    <i class="fa-solid fa-database text-white/60"></i>
+                    <span>更新于 2026-12-10</span>
                 </div>
                 <div class="home-metrics-grid">
                     <div class="home-metric">
-                        <div class="w-16 h-16 bg-blue-400/30 rounded-xl flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-layer-group text-white text-2xl"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-2xl font-bold text-white leading-tight">9261</div>
-                            <div class="text-white/70 text-sm truncate">数据资源目录</div>
-                        </div>
+                        <span class="home-metric-label"><i class="fa-solid fa-database"></i>数据目录数</span>
+                        <div class="home-metric-value">12,580<span>个</span></div>
+                        <div class="home-metric-delta">本月新增 <em>1,350</em></div>
                     </div>
                     <div class="home-metric">
-                        <div class="w-16 h-16 bg-green-400/30 rounded-xl flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-building text-white text-2xl"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-2xl font-bold text-white leading-tight">1914</div>
-                            <div class="text-white/70 text-sm truncate">部门资源目录</div>
-                        </div>
+                        <span class="home-metric-label"><i class="fa-solid fa-server"></i>数据服务数</span>
+                        <div class="home-metric-value">11,970<span>项</span></div>
+                        <div class="home-metric-delta">本月新增 <em>1,240</em></div>
                     </div>
                     <div class="home-metric">
-                        <div class="w-16 h-16 bg-purple-400/30 rounded-xl flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-city text-white text-2xl"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-2xl font-bold text-white leading-tight">7347</div>
-                            <div class="text-white/70 text-sm truncate">区县资源目录</div>
-                        </div>
+                        <span class="home-metric-label"><i class="fa-solid fa-layer-group"></i>数据资产数</span>
+                        <div class="home-metric-value">2,860<span>项</span></div>
+                        <div class="home-metric-delta">本月新增 <em>186</em></div>
                     </div>
                     <div class="home-metric">
-                        <div class="w-16 h-16 bg-cyan-400/30 rounded-xl flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-cube text-white text-2xl"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-2xl font-bold text-white leading-tight">80</div>
-                            <div class="text-white/70 text-sm truncate">基础资源目录</div>
-                        </div>
-                    </div>
-                    <div class="home-metric">
-                        <div class="w-16 h-16 bg-orange-400/30 rounded-xl flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-file-lines text-white text-2xl"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-2xl font-bold text-white leading-tight">155</div>
-                            <div class="text-white/70 text-sm truncate">事项资源目录</div>
-                        </div>
-                    </div>
-                    <div class="home-metric">
-                        <div class="w-16 h-16 bg-pink-400/30 rounded-xl flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-shapes text-white text-2xl"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-2xl font-bold text-white leading-tight">18</div>
-                            <div class="text-white/70 text-sm truncate">主题资源目录</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="home-section home-capabilities">
-            <div class="home-wrap">
-                <div class="home-section-head">
-                    <h2 class="text-3xl font-bold text-[#303133] mb-4">平台核心能力</h2>
-                    <p class="text-[#606266] text-lg">提供全方位的数据服务能力，满足企业多样化的数据需求</p>
-                </div>
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm card-hover group">
-                        <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-[#194AD1] transition-colors">
-                            <i class="fa-solid fa-magnifying-glass-chart text-[#194AD1] text-2xl group-hover:text-white transition-colors"></i>
-                        </div>
-                        <h3 class="text-lg font-semibold text-[#303133] mb-2">摸清家底</h3>
-                        <p class="text-[#606266] text-sm leading-relaxed">业务+技术双视角盘点</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm card-hover group">
-                        <div class="w-14 h-14 rounded-xl bg-green-50 flex items-center justify-center mb-5 group-hover:bg-[#36c2aa] transition-colors">
-                            <i class="fa-solid fa-shield-halved text-[#36c2aa] text-2xl group-hover:text-white transition-colors"></i>
-                        </div>
-                        <h3 class="text-lg font-semibold text-[#303133] mb-2">质量提升</h3>
-                        <p class="text-[#606266] text-sm leading-relaxed">监管+测试保障服务可用</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm card-hover group">
-                        <div class="w-14 h-14 rounded-xl bg-purple-50 flex items-center justify-center mb-5 group-hover:bg-[#7a6df4] transition-colors">
-                            <i class="fa-solid fa-user-check text-[#7a6df4] text-2xl group-hover:text-white transition-colors"></i>
-                        </div>
-                        <h3 class="text-lg font-semibold text-[#303133] mb-2">精准授权</h3>
-                        <p class="text-[#606266] text-sm leading-relaxed">场景化申请与精准授权</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm card-hover group">
-                        <div class="w-14 h-14 rounded-xl bg-orange-50 flex items-center justify-center mb-5 group-hover:bg-[#e6a23c] transition-colors">
-                            <i class="fa-solid fa-arrows-spin text-[#e6a23c] text-2xl group-hover:text-white transition-colors"></i>
-                        </div>
-                        <h3 class="text-lg font-semibold text-[#303133] mb-2">有序共享</h3>
-                        <p class="text-[#606266] text-sm leading-relaxed">需求驱动数据有序共享</p>
+                        <span class="home-metric-label"><i class="fa-solid fa-file-signature"></i>服务申请工单</span>
+                        <div class="home-metric-value">3,450<span>件</span></div>
+                        <div class="home-metric-delta">本月新增 <em>420</em></div>
                     </div>
                 </div>
             </div>
@@ -298,74 +233,6 @@
             </div>
         </section>
 
-        <section class="home-section home-scenes">
-            <div class="home-wrap">
-                <div class="home-section-head">
-                    <div>
-                        <h2 class="text-3xl font-bold text-[#303133] mb-2">热门应用场景</h2>
-                        <p class="text-[#606266]">覆盖多行业的典型应用场景解决方案</p>
-                    </div>
-                    <a href="portal_scene_center.html" class="px-5 py-2 border border-[#194AD1] text-[#194AD1] rounded-lg hover:bg-[#194AD1] hover:text-white transition-colors text-sm font-medium flex items-center">
-                        查看全部 <i class="fa-solid fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="home-scene group">
-                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Modern%20smart%20city%20digital%20dashboard%20with%20data%20visualization&image_size=landscape_4_3" alt="智慧城市" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="home-scene-shade"></div>
-                        <div class="home-scene-title">
-                            <div class="flex items-center gap-2 mb-1">
-                                <i class="fa-solid fa-city text-sm"></i>
-                            </div>
-                            <h3 class="text-lg font-semibold">城市数据治理</h3>
-                        </div>
-                        <div class="home-scene-description">
-                            <p class="text-white/90 text-sm leading-relaxed">整合城市多源数据资源，构建统一数据治理体系，为城市规划、交通治理、生态环保等领域提供智能化决策支撑。</p>
-                        </div>
-                    </div>
-                    <div class="home-scene group">
-                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Financial%20tech%20data%20analytics%20visualization%20with%20charts&image_size=landscape_4_3" alt="金融科技" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="home-scene-shade"></div>
-                        <div class="home-scene-title">
-                            <div class="flex items-center gap-2 mb-1">
-                                <i class="fa-solid fa-chart-line text-sm"></i>
-                            </div>
-                            <h3 class="text-lg font-semibold">智能风控</h3>
-                        </div>
-                        <div class="home-scene-description">
-                            <p class="text-white/90 text-sm leading-relaxed">基于多维金融数据构建风险评估模型，实现信贷风险识别、反欺诈分析与实时预警，全面提升金融机构风控能力。</p>
-                        </div>
-                    </div>
-                    <div class="home-scene group">
-                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Healthcare%20medical%20data%20management%20system%20interface&image_size=landscape_4_3" alt="医疗健康" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="home-scene-shade"></div>
-                        <div class="home-scene-title">
-                            <div class="flex items-center gap-2 mb-1">
-                                <i class="fa-solid fa-heart-pulse text-sm"></i>
-                            </div>
-                            <h3 class="text-lg font-semibold">健康数据服务</h3>
-                        </div>
-                        <div class="home-scene-description">
-                            <p class="text-white/90 text-sm leading-relaxed">汇聚居民健康档案、医疗服务与公共卫生数据，支撑医疗机构精准服务与卫生主管部门的科学监管决策。</p>
-                        </div>
-                    </div>
-                    <div class="home-scene group">
-                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Enterprise%20business%20intelligence%20dashboard%20analytics&image_size=landscape_4_3" alt="企业服务" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="home-scene-shade"></div>
-                        <div class="home-scene-title">
-                            <div class="flex items-center gap-2 mb-1">
-                                <i class="fa-solid fa-building-2 text-sm"></i>
-                            </div>
-                            <h3 class="text-lg font-semibold">企业画像</h3>
-                        </div>
-                        <div class="home-scene-description">
-                            <p class="text-white/90 text-sm leading-relaxed">整合工商、税务、信用等多维企业数据，构建全景企业画像，辅助政府部门精准监管与招商引资科学决策。</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <section class="home-section home-news home-soft">
             <div class="home-wrap">
                 <div class="home-section-head">
@@ -378,59 +245,47 @@
                     </a>
                 </div>
                 <div class="home-news-list">
-                    <a href="portal_work_dynamics.html" class="flex items-center gap-5 px-5 py-4 card-hover cursor-pointer">
-                        <div class="w-16 shrink-0 gradient-bg text-white rounded-lg overflow-hidden text-center">
-                            <div class="pt-2 pb-0.5 text-[22px] font-bold leading-none">01</div>
-                            <div class="pb-2 text-[11px] opacity-90">2026-08</div>
+                    <!-- 头条 -->
+                    <a href="portal_work_dynamics.html" class="home-news-feature">
+                        <span class="home-news-tag">置顶</span>
+                        <h3>数据服务平台 3.0 版本正式上线，全新智能编目能力发布</h3>
+                        <p>本次版本升级重点优化了智能编目能力，支持基于 AI 的自动目录编制与元数据自动补全，编目效率提升 60% 以上，进一步降低各部门数据供给门槛。</p>
+                        <div class="home-news-meta">
+                            <span><i class="fa-regular fa-calendar"></i>2026-08-01</span>
+                            <span><i class="fa-regular fa-eye"></i>1,286</span>
                         </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-2 mb-1">
-                                <h3 class="font-semibold text-[#303133] text-[15px] truncate">数据服务平台 3.0 版本正式上线，全新智能编目能力发布</h3>
-                                <span class="px-1.5 py-0.5 bg-red-500 text-white text-xs rounded shrink-0">置顶</span>
+                    </a>
+                    <!-- 列表 -->
+                    <div class="home-news-items">
+                        <a href="portal_work_dynamics.html">
+                            <span class="home-news-date"><b>28</b>2026-07</span>
+                            <div class="min-w-0">
+                                <h4 class="truncate">智能问答助手升级：支持自然语言查询数据资源</h4>
+                                <p class="truncate">已支持通过自然语言直接查询数据资源，快速定位所需的数据目录与服务接口。</p>
                             </div>
-                            <p class="text-[#606266] text-[13px] truncate">本次版本升级重点优化了智能编目能力，支持基于 AI 的自动目录编制与元数据自动补全...</p>
-                        </div>
-                    </a>
-                    <a href="portal_work_dynamics.html" class="flex items-center gap-5 px-5 py-4 card-hover cursor-pointer">
-                        <div class="w-16 shrink-0 gradient-bg text-white rounded-lg overflow-hidden text-center">
-                            <div class="pt-2 pb-0.5 text-[22px] font-bold leading-none">28</div>
-                            <div class="pb-2 text-[11px] opacity-90">2026-07</div>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <h3 class="font-semibold text-[#303133] text-[15px] truncate mb-1">智能问答助手升级：支持自然语言查询数据资源</h3>
-                            <p class="text-[#606266] text-[13px] truncate">智能问答助手现已支持通过自然语言直接查询数据资源，快速定位所需的数据目录与服务接口...</p>
-                        </div>
-                    </a>
-                    <a href="portal_work_dynamics.html" class="flex items-center gap-5 px-5 py-4 card-hover cursor-pointer">
-                        <div class="w-16 shrink-0 gradient-bg text-white rounded-lg overflow-hidden text-center">
-                            <div class="pt-2 pb-0.5 text-[22px] font-bold leading-none">20</div>
-                            <div class="pb-2 text-[11px] opacity-90">2026-07</div>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <h3 class="font-semibold text-[#303133] text-[15px] truncate mb-1">《数据要素市场化配置综合改革试点方案》政策解读</h3>
-                            <p class="text-[#606266] text-[13px] truncate">围绕数据要素市场化配置综合改革试点方案的核心要点进行解读...</p>
-                        </div>
-                    </a>
-                    <a href="portal_work_dynamics.html" class="flex items-center gap-5 px-5 py-4 card-hover cursor-pointer">
-                        <div class="w-16 shrink-0 gradient-bg text-white rounded-lg overflow-hidden text-center">
-                            <div class="pt-2 pb-0.5 text-[22px] font-bold leading-none">15</div>
-                            <div class="pb-2 text-[11px] opacity-90">2026-07</div>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <h3 class="font-semibold text-[#303133] text-[15px] truncate mb-1">数据创新应用大赛正式启动，诚邀各界参与</h3>
-                            <p class="text-[#606266] text-[13px] truncate">为挖掘数据创新应用潜力，推动数据要素价值释放，数据创新应用大赛现已开放报名...</p>
-                        </div>
-                    </a>
-                    <a href="portal_work_dynamics.html" class="flex items-center gap-5 px-5 py-4 card-hover cursor-pointer">
-                        <div class="w-16 shrink-0 gradient-bg text-white rounded-lg overflow-hidden text-center">
-                            <div class="pt-2 pb-0.5 text-[22px] font-bold leading-none">10</div>
-                            <div class="pb-2 text-[11px] opacity-90">2026-07</div>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <h3 class="font-semibold text-[#303133] text-[15px] truncate mb-1">关于平台数据安全管理体系认证的通知</h3>
-                            <p class="text-[#606266] text-[13px] truncate">为进一步加强数据安全防护能力，平台已完成数据安全管理体系认证升级...</p>
-                        </div>
-                    </a>
+                        </a>
+                        <a href="portal_work_dynamics.html">
+                            <span class="home-news-date"><b>20</b>2026-07</span>
+                            <div class="min-w-0">
+                                <h4 class="truncate">《数据要素市场化配置综合改革试点方案》政策解读</h4>
+                                <p class="truncate">围绕数据要素市场化配置综合改革试点方案的核心要点进行解读。</p>
+                            </div>
+                        </a>
+                        <a href="portal_work_dynamics.html">
+                            <span class="home-news-date"><b>15</b>2026-07</span>
+                            <div class="min-w-0">
+                                <h4 class="truncate">数据创新应用大赛正式启动，诚邀各界参与</h4>
+                                <p class="truncate">为挖掘数据创新应用潜力，推动数据要素价值释放，现已开放报名。</p>
+                            </div>
+                        </a>
+                        <a href="portal_work_dynamics.html">
+                            <span class="home-news-date"><b>10</b>2026-07</span>
+                            <div class="min-w-0">
+                                <h4 class="truncate">关于平台数据安全管理体系认证的通知</h4>
+                                <p class="truncate">为进一步加强数据安全防护能力，平台已完成数据安全管理体系认证升级。</p>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>

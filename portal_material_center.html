@@ -38,22 +38,28 @@
         .category-active { background: linear-gradient(135deg, #194AD1, #5a8bfb); color: white; }
         .category-inactive:hover { background: #f5f7fa; color: #194AD1; }
     </style>
+    <link rel="stylesheet" href="portal_data_center.css">
+    <link rel="stylesheet" href="portal_search.css">
 </head>
-<body class="bg-[#f5f7fa] text-[14px] text-gray-700">
+<body class="catalog-page text-[14px] text-gray-700">
     <script>PortalCommon.renderHeader('material_center');</script>
 
     <main class="pt-16">
-        <div class="bg-white border-b border-gray-200 sticky top-16 z-40">
-            <div class="max-w-[1440px] mx-auto px-6 py-4">
-                <div class="flex items-center justify-between">
-                    <h1 class="text-xl font-bold text-[#303133]">资料中心</h1>
-                    <div class="relative w-[320px]">
-                        <input type="text" placeholder="搜索资料名称..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm search-input focus:outline-none">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                    </div>
+        <section class="catalog-hero" style="background-image:url('images/banner_zlzx.png');">
+            <div class="catalog-wrap">
+                <h1>资料中心</h1>
+                <div class="catalog-hero-actions">
+                    <form class="portal-search" role="search" onsubmit="return false;">
+                        <label class="portal-search-field">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" placeholder="请输入关键词搜索资料" aria-label="搜索资料">
+                        </label>
+                        <button type="submit" class="portal-search-button portal-search-submit">搜索</button>
+                        <button type="reset" class="portal-search-button portal-search-reset"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>重置</button>
+                    </form>
                 </div>
             </div>
-        </div>
+        </section>
 
         <div class="max-w-[1440px] mx-auto px-6 py-6">
             <div class="flex gap-6">
